@@ -1,0 +1,139 @@
+/* ============ FUENTES ============ */
+@font-face { font-family: "ITC Garamond"; src: url("../assets/fonts/ITCGaramondStd-Lt.otf") format("opentype");  font-weight: 300; }
+@font-face { font-family: "ITC Garamond"; src: url("../assets/fonts/ITCGaramondStd-Bk.otf") format("opentype");  font-weight: 400; }
+@font-face { font-family: "ITC Garamond"; src: url("../assets/fonts/ITCGaramondStd-BkIta.otf") format("opentype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "ITC Garamond"; src: url("../assets/fonts/ITCGaramondStd-Bd.otf") format("opentype");  font-weight: 700; }
+
+@font-face { font-family: "EB Garamond"; src: url("../assets/fonts/EBGaramond-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "EB Garamond"; src: url("../assets/fonts/EBGaramond-Italic.ttf") format("truetype");  font-weight: 400; font-style: italic; }
+
+/* ============ TOKENS ============ */
+:root {
+  --bg: #030303;            /* negro de las ilustraciones: así no se nota el borde */
+  --serif-text: "EB Garamond", Garamond, Georgia, serif;   /* textos corridos */
+  --ink: #f4dfc8;           /* texto crema cálido */
+  --ink-soft: #bfa98f;
+  --line: rgba(244, 223, 200, .28);
+
+  /* acento por sección (del mapa de navegación) */
+  --c-poblamiento: #9a74c9;
+  --c-imperios: #86bd3f;
+  --c-argentina: #5fbf8a;
+  --c-conquista: #d4553a;
+  --c-actividades: #e8b84a;
+
+  --serif: "ITC Garamond", "Cormorant Garamond", Garamond, Georgia, serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); overflow: hidden; }   /* mismo negro que las ilustraciones: sin bordes visibles */
+body { font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+/* ============ ESCENARIO 1920x1080 ============ */
+#stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1920px; height: 1080px;
+  transform-origin: center center;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute; inset: 0;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .9s var(--ease), visibility 0s linear .9s;
+}
+.screen.is-active { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .9s var(--ease); }
+
+/* ============ BOTONES ============ */
+.btn {
+  font: 700 26px/1 var(--serif); letter-spacing: .28em; text-transform: uppercase;
+  color: var(--ink); background: transparent;
+  border: 2px solid var(--ink); padding: 22px 54px; cursor: pointer;
+  transition: background .3s, color .3s, letter-spacing .3s;
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--bg); letter-spacing: .34em; outline: none; }
+
+.ui {
+  position: absolute; z-index: 10; background: none; border: 0; cursor: pointer;
+  font: 400 22px/1 var(--serif-text); color: var(--ink-soft); letter-spacing: .08em;
+  transition: color .25s;
+}
+.ui:hover, .ui:focus-visible { color: var(--ink); outline: none; }
+.ui[hidden] { display: none; }
+.ui--back { left: 48px; top: 40px; }
+.ui--home { right: 48px; top: 40px; }
+.ui--skip { right: 48px; bottom: 40px; }
+.ui--next { right: 64px; top: 50%; margin-top: -48px; font-size: 96px; line-height: 1; padding: 0 12px; }
+.ui--dots { left: 0; right: 0; bottom: 48px; display: flex; justify-content: center; gap: 18px; }
+.ui--dots i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink-soft); }
+.ui--dots i.on { background: var(--ink); border-color: var(--ink); }
+
+/* ============ INICIO ============ */
+.screen--inicio { display: grid; place-items: center; background: var(--bg); }
+
+/* ============ INTRO: imagen que emerge de la oscuridad ============ */
+.screen--intro { background: var(--bg); }
+/* cada ilustración ya viene en un lienzo 16:9 con fondo negro */
+.intro__img { position: absolute; inset: 0; }
+.intro__img img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.05);
+  transition: opacity 2.6s var(--ease), transform 14s linear;
+}
+.screen--intro.is-active .intro__img img { opacity: 1; transform: scale(1); }
+
+.intro__txt {
+  position: absolute; left: 50%; top: 795px; width: 880px; transform: translateX(-50%);
+  text-align: center; font-family: var(--serif-text); font-weight: 400; font-size: 29px; line-height: 1.42; color: var(--ink);
+  text-wrap: balance;
+  opacity: 0; translate: 0 14px;
+  transition: opacity 2.4s var(--ease) .5s, translate 2.4s var(--ease) .5s;   /* entra casi a la par de la imagen (2.6s) */
+}
+.screen--intro.is-active .intro__txt { opacity: 1; translate: 0 0; }
+
+/* ============ TÍTULO ============ */
+.screen--titulo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; text-align: center;
+  background: radial-gradient(ellipse at 50% 45%, #2a1a12 0%, var(--bg) 62%); }
+.titulo__main { font: 700 132px/.95 var(--serif); letter-spacing: .06em; text-transform: uppercase;
+  text-shadow: 0 0 80px rgba(232, 150, 60, .35); }
+.titulo__sub { font: 400 26px/1 var(--serif-text); letter-spacing: .32em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 36px; }
+
+/* ============ MENÚ PRINCIPAL ============ */
+.screen--menu { display: flex; flex-direction: column; align-items: center; padding-top: 90px; }
+.menu__title { font: 400 24px/1 var(--serif-text); letter-spacing: .45em; text-transform: uppercase; color: var(--ink-soft); }
+.menu__cards { display: flex; gap: 36px; margin-top: 64px; }
+.card {
+  position: relative; width: 540px; height: 700px; overflow: hidden; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 48px 44px;
+  border-top: 6px solid var(--accent, var(--ink));
+  transition: transform .5s var(--ease), box-shadow .5s;
+}
+.card--1 { --accent: var(--c-poblamiento); }
+.card--2 { --accent: var(--c-imperios); }
+.card--3 { --accent: var(--c-conquista); }
+.card__bg { position: absolute; inset: 0; background-size: cover; background-position: center;
+  filter: saturate(.8) brightness(.55); transition: filter .5s, transform 1.2s var(--ease); }
+.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(16,15,13,.95) 8%, rgba(16,15,13,0) 60%); }
+.card > span:not(.card__bg) { position: relative; z-index: 1; }
+.card__num { font: 700 104px/1 var(--serif); color: var(--accent); }
+.card__name { font: 700 34px/1.15 var(--serif); letter-spacing: .05em; text-transform: uppercase; }
+.card:hover, .card:focus-visible { transform: translateY(-14px); box-shadow: 0 30px 70px rgba(0,0,0,.6); outline: none; }
+.card:hover .card__bg, .card:focus-visible .card__bg { filter: saturate(1.15) brightness(.85); transform: scale(1.06); }
+
+.menu__act {
+  position: absolute; right: 64px; bottom: 54px; cursor: pointer;
+  font: 700 24px/1 var(--serif); letter-spacing: .3em; text-transform: uppercase; color: var(--c-actividades);
+  border-bottom: 2px solid transparent; padding-bottom: 6px; transition: border-color .3s;
+}
+.menu__act:hover, .menu__act:focus-visible { border-color: var(--c-actividades); outline: none; }
+
+/* ============ PRÓXIMAMENTE ============ */
+.screen--pronto { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+.screen--pronto h2 { font: 700 60px/1.05 var(--serif); text-transform: uppercase; letter-spacing: .05em; }
+.screen--pronto p { font: italic 400 28px/1 var(--serif-text); color: var(--ink-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, .screen.is-active, .intro__img img, .intro__txt { transition-duration: .01s !important; transition-delay: 0s !important; }
+}

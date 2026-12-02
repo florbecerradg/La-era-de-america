@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Era de América</title>
+<meta name="description" content="Material multimedia interactivo: poblamiento de América, imperios y pueblos originarios. Taller de Diseño para la Educación, UAI.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Escenario fijo 1920x1080 que se escala para entrar en cualquier pantalla -->
+<div id="stage">
+
+  <!-- 00 INICIO -->
+  <section class="screen screen--inicio" data-screen="inicio">
+    <button class="btn btn--big" data-go="intro-1">Comenzar</button>
+  </section>
+
+  <!-- 01 INTRODUCCIÓN (5 pantallas: imagen que emerge de la oscuridad + texto) -->
+  <section class="screen screen--intro" data-screen="intro-1" data-group="intro" data-step="1">
+    <figure class="intro__img"><img src="assets/img/intro-01.jpg" alt="Un grupo de viajeros con abrigos de cuero cruza una llanura helada al amanecer, con mamuts a lo lejos."></figure>
+    <p class="intro__txt">Miles de años antes de la conquista, cuando enormes extensiones de hielo cubrían la Tierra, los primeros viajeros llegaron a América. Una tierra inmensa, habitada por criaturas colosales.</p>
+  </section>
+
+  <section class="screen screen--intro" data-screen="intro-2" data-group="intro" data-step="2">
+    <figure class="intro__img"><img src="assets/img/intro-02.jpg" alt="Gran ciudad maya con pirámides, mercado y campos de maíz, vista desde una colina."></figure>
+    <p class="intro__txt">Pasaron milenios. Aquellos viajeros aprendieron los secretos de la tierra, levantaron grandes ciudades y construyeron poderosos imperios entre selvas, montañas y lagos.</p>
+  </section>
+
+  <section class="screen screen--intro" data-screen="intro-3" data-group="intro" data-step="3">
+    <figure class="intro__img"><img src="assets/img/intro-03.jpg" alt="Una serpiente emplumada de jade atraviesa el cielo estrellado sobre una selva; un anciano la mira desde un templo."></figure>
+    <p class="intro__txt">América fue testigo de grandes batallas, de pueblos capaces de descifrar los secretos de las estrellas y de dioses que, según sus creencias, gobernaban la naturaleza y el cosmos.</p>
+  </section>
+
+  <section class="screen screen--intro" data-screen="intro-4" data-group="intro" data-step="4">
+    <figure class="intro__img"><img src="assets/img/intro-04.jpg" alt="Vista aérea de un bosque nevado de noche: un grupo de personas rodea una fogata."></figure>
+    <p class="intro__txt">Y así, generación tras generación, los pueblos de América se extendieron hasta los confines del continente, donde el frío, el viento y la inmensidad de la naturaleza dieron origen a culturas extraordinarias.</p>
+  </section>
+
+  <section class="screen screen--intro" data-screen="intro-5" data-group="intro" data-step="5">
+    <figure class="intro__img"><img src="assets/img/intro-05.jpg" alt="Tres carabelas en el horizonte al atardecer, vistas desde una playa tropical."></figure>
+    <!-- TEXTO PROVISORIO: en la maquetación esta pantalla repite el texto de la anterior -->
+    <p class="intro__txt">Pero todo lo que sube, tiene que bajar. Y un día, en el horizonte, aparecieron las primeras velas anunciando su caída. Pero primero, hay que empezar por el principio.</p>
+  </section>
+
+  <!-- 02 TÍTULO -->
+  <section class="screen screen--titulo" data-screen="titulo">
+    <h1 class="titulo__main">La Era<br>de América</h1>
+    <p class="titulo__sub">Imperios americanos y pueblos argentinos</p>
+    <button class="btn btn--big" data-go="menu">Empezar</button>
+  </section>
+
+  <!-- 02 MENÚ PRINCIPAL -->
+  <section class="screen screen--menu" data-screen="menu">
+    <h2 class="menu__title">Elegí tu camino</h2>
+    <nav class="menu__cards">
+      <a class="card card--1" data-go="poblamiento" tabindex="0" role="button">
+        <span class="card__bg" style="background-image:url(assets/img/intro-01.jpg)"></span>
+        <span class="card__num">1</span>
+        <span class="card__name">El poblamiento<br>del continente</span>
+      </a>
+      <a class="card card--2" data-go="imperios" tabindex="0" role="button">
+        <span class="card__bg" style="background-image:url(assets/img/intro-02.jpg)"></span>
+        <span class="card__num">2</span>
+        <span class="card__name">Imperios y pueblos<br>americanos</span>
+      </a>
+      <a class="card card--3" data-go="conquista" tabindex="0" role="button">
+        <span class="card__bg" style="background-image:url(assets/img/intro-05.jpg)"></span>
+        <span class="card__num">3</span>
+        <span class="card__name">La conquista</span>
+      </a>
+    </nav>
+    <!-- NOMBRE PROVISORIO: la alumna quiere un nombre épico, no "Actividades" -->
+    <a class="menu__act" data-go="actividades" tabindex="0" role="button">Actividades</a>
+  </section>
+
+  <!-- Secciones aún sin construir -->
+  <section class="screen screen--pronto" data-screen="poblamiento"><h2>El poblamiento del continente</h2><p>Próximamente</p></section>
+  <section class="screen screen--pronto" data-screen="imperios"><h2>Imperios y pueblos americanos</h2><p>Próximamente</p></section>
+  <section class="screen screen--pronto" data-screen="conquista"><h2>La conquista</h2><p>Próximamente</p></section>
+  <section class="screen screen--pronto" data-screen="actividades"><h2>Actividades</h2><p>Próximamente</p></section>
+
+  <!-- Controles globales -->
+  <button class="ui ui--back" id="ui-back" aria-label="Volver" hidden>‹ Volver</button>
+  <button class="ui ui--skip" id="ui-skip" hidden>Saltar introducción ›</button>
+  <button class="ui ui--next" id="ui-next" aria-label="Siguiente" hidden>›</button>
+  <div class="ui ui--dots" id="ui-dots" hidden></div>
+  <button class="ui ui--home" id="ui-home" aria-label="Menú principal" hidden>Menú</button>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
