@@ -9,7 +9,6 @@
   screens.forEach(function (s) { byId[s.dataset.screen] = s; });
 
   var ui = {
-    back: document.getElementById("ui-back"),
     skip: document.getElementById("ui-skip"),
     prev: document.getElementById("ui-prev"),
     next: document.getElementById("ui-next"),
@@ -45,9 +44,28 @@
   whoosh.preload = "auto";
   whoosh.volume = 0.9;
 
+  /* sube o baja el volumen de a poco; al llegar a 0 pausa, así el corte no es abrupto */
+  var FADE_OUT = 1200, FADE_IN = 500;
+  function fade(audio, to, ms) {
+    clearInterval(audio.fadeTimer);
+    var from = audio.volume, start = Date.now();
+    audio.fadeTimer = setInterval(function () {
+      var t = Math.min(1, (Date.now() - start) / ms);
+      audio.volume = from + (to - from) * t;
+      if (t === 1) {
+        clearInterval(audio.fadeTimer);
+        if (to === 0) audio.pause();
+      }
+    }, 40);
+  }
+
   function updateSfx(id) {
-    whoosh.pause();
-    if (id !== "titulo" || muted) return;
+    if (id !== "titulo" || muted) {
+      if (!whoosh.paused) fade(whoosh, 0, FADE_OUT);
+      return;
+    }
+    clearInterval(whoosh.fadeTimer);
+    whoosh.volume = 0.9;
     whoosh.currentTime = 0;
     var p = whoosh.play();
     if (p && p.catch) p.catch(function () {});
@@ -56,13 +74,15 @@
   function updateMusic(id) {
     var withMusic = introIds.indexOf(id) !== -1 || id === "titulo" || id === "login" || id === "menu";
     if (!withMusic || muted) {
-      music.pause();                                 /* al volver al menú retoma donde estaba */
+      if (!music.paused) fade(music, 0, FADE_OUT);   /* al volver al menú retoma donde estaba */
       return;
     }
     if (music.paused) {                              /* sigue sin cortarse entre pantallas */
+      music.volume = 0;
       var p = music.play();
       if (p && p.catch) p.catch(function () {});
     }
+    fade(music, 0.6, FADE_IN);                       /* también frena un fade out a medias */
   }
 
   /* ---------- escalado ---------- */
@@ -98,7 +118,6 @@
     ui.prev.hidden = !inIntro || id === introIds[0];
     ui.dots.hidden = !inIntro;
     ui.mute.hidden = id === "inicio";
-    ui.back.hidden = ["inicio", "intro-1", "titulo", "menu"].indexOf(id) !== -1;
     ui.home.hidden = ["inicio", "titulo", "login"].indexOf(id) !== -1 || inIntro;
     if (inIntro) {
       var n = introIds.indexOf(id);
@@ -161,7 +180,6 @@
   });
   ui.next.addEventListener("click", next);
   ui.prev.addEventListener("click", prevIntro);
-  ui.back.addEventListener("click", back);
   /* para probar las animaciones del botón de menú: agregar ?menu=2 o ?menu=3 a la dirección */
   var anim = /[?&]menu=([123])/.exec(location.search);
   if (anim) ui.home.dataset.anim = anim[1];
@@ -174,7 +192,7 @@
     ui.mute.setAttribute("aria-pressed", muted);
     ui.mute.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar sonido");
     updateMusic(current);
-    if (muted) whoosh.pause();
+    if (muted && !whoosh.paused) fade(whoosh, 0, FADE_OUT);
   });
 
   /* clic en la imagen de la intro también avanza */

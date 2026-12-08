@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <defs>
     <style>
       .cls-1 {
         fill: none;
-      }
-
-      .cls-1, .cls-2 {
         stroke: #fad078;
         stroke-miterlimit: 10;
-        stroke-width: 11px;
+        stroke-width: 16px;
       }
     </style>
   </defs>
-  <polygon class="cls-2" points="81.07 140.48 81.07 256.95 138.45 256.95 291.25 349.5 291.25 48.51 138.45 141.63 81.07 140.48"/>
-  <line class="cls-1" x1="337.53" y1="49.66" x2="72.37" y2="310.82"/>
+  <polygon class="cls-1" points="61.63 137.36 61.63 269.82 126.88 269.82 300.64 375.06 300.64 32.78 126.88 138.68 61.63 137.36"/>
+  <line class="cls-1" x1="363.18" y1="43" x2="61.63" y2="339.99"/>
 </svg>

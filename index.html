@@ -6,7 +6,7 @@
 <title>La Era de América</title>
 <meta name="description" content="Material multimedia interactivo: poblamiento de América, imperios y pueblos originarios. Taller de Diseño para la Educación, UAI.">
 <!-- ?v= cambia con cada actualización, para que el navegador no use una versión guardada -->
-<link rel="stylesheet" href="css/styles.css?v=4">
+<link rel="stylesheet" href="css/styles.css?v=9">
 </head>
 <body>
 
@@ -66,9 +66,14 @@
 
   <!-- 02 PANTALLA DE LOGEO: propósito del juego + apodo -->
   <section class="screen screen--login" data-screen="login">
-    <h2 class="login__title">Antes de empezar tu viaje</h2>
-    <!-- TEXTO PROVISORIO armado a partir del mapa de navegación -->
-    <p class="login__txt">Acá vas a aprender, ganar conocimiento y ponerlo a prueba. Recorré los tres niveles y conseguí las 3 monedas: ellas abren la puerta del reto final. Cuando empiece, un cronómetro va a medir cuánto tardás en responder preguntas, resolver la sopa de letras y unir imágenes.</p>
+    <h2 class="login__title">Tu misión empieza</h2>
+    <p class="login__txt">Recorré los tres niveles y reuní las tres monedas para desbloquear el reto final.</p>
+    <div class="login__monedas">
+      <img src="assets/icons/moneda-poblamiento-de-america.svg" alt="Moneda de El poblamiento del continente">
+      <img src="assets/icons/moneda-imperios-americanos.svg" alt="Moneda de Imperios americanos">
+      <img src="assets/icons/moneda-pueblos-del-sur.svg" alt="Moneda de Pueblos del Sur">
+    </div>
+    <p class="login__txt login__txt--cierre">Investigá, aprendé y demostrá lo que sabés.</p>
     <form class="login__form" id="login-form" autocomplete="off">
       <label class="login__label" for="nick">Tu apodo</label>
       <input class="login__input" id="nick" type="text" maxlength="16" placeholder="Escribí tu apodo" required>
@@ -122,8 +127,7 @@
   <section class="screen screen--pronto" data-screen="actividades"><h2>Actividades</h2><p>Próximamente</p></section>
 
   <!-- Controles globales -->
-  <button class="ui ui--back" id="ui-back" aria-label="Volver" hidden>‹ Volver</button>
-  <!-- botón "saltar intro": SVG en línea para que use la tipografía de la página -->
+    <!-- botón "saltar intro": SVG en línea para que use la tipografía de la página -->
   <button class="ui ui--skip" id="ui-skip" aria-label="Saltar introducción" hidden>
     <svg viewBox="0 0 630 159.66" aria-hidden="true">
       <path class="skip__caja" d="M581.85,128.69H51.45c-8.37-8.38-13.07-13.07-21.44-21.45v-57.98c8.37-8.37,13.07-13.07,21.44-21.44h530.4c8.38,8.37,13.07,13.07,21.45,21.44v57.98C594.92,115.62,590.23,120.31,581.85,128.69Z"/>
@@ -150,13 +154,13 @@
     </svg>
   </button>
   <button class="ui ui--mute" id="ui-mute" aria-label="Silenciar sonido" aria-pressed="false" hidden>
-    <img class="ico-default snd-si" src="assets/icons/sonido-si-default.svg" alt="">
-    <img class="ico-active snd-si" src="assets/icons/sonido-si-active.svg" alt="">
-    <img class="ico-default snd-no" src="assets/icons/sonido-no-default.svg" alt="">
-    <img class="ico-active snd-no" src="assets/icons/sonido-no-active.svg" alt="">
+    <img class="ico-default snd-si" src="assets/icons/sonido-si-default.svg?v=5" alt="">
+    <img class="ico-active snd-si" src="assets/icons/sonido-si-active.svg?v=5" alt="">
+    <img class="ico-default snd-no" src="assets/icons/sonido-no-default.svg?v=5" alt="">
+    <img class="ico-active snd-no" src="assets/icons/sonido-no-active.svg?v=5" alt="">
   </button>
 </div>
 
-<script src="js/app.js?v=4"></script>
+<script src="js/app.js?v=9"></script>
 </body>
 </html>
