@@ -19,7 +19,14 @@
 
   var introIds = screens.filter(function (s) { return s.dataset.group === "intro"; })
                         .map(function (s) { return s.dataset.screen; });
-  introIds.forEach(function () { ui.dots.appendChild(document.createElement("i")); });
+  /* un punto por pantalla de la intro: al tocarlo se va directo a esa */
+  introIds.forEach(function (id, i) {
+    var dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", "Ir a la pantalla " + (i + 1));
+    dot.addEventListener("click", function () { go(id); });
+    ui.dots.appendChild(dot);
+  });
 
   var history = [];
   var current = null;
@@ -110,6 +117,14 @@
     if (prev) go(prev, { back: true });
   }
 
+  /* flecha izquierda: siempre la pantalla anterior, aunque se haya llegado saltando con los puntos */
+  function prevIntro() {
+    var i = introIds.indexOf(current);
+    if (i < 1) return;
+    if (history[history.length - 1] === introIds[i - 1]) back();
+    else go(introIds[i - 1], { back: true });
+  }
+
   /* ---------- eventos ---------- */
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-go]");
@@ -137,13 +152,15 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.target.closest && e.target.closest("input, form, .login__guest")) return;  /* dejar escribir */
+    /* Enter o espacio sobre un control: lo activa el propio botón */
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest(".ui")) return;
     var t = e.target.closest && e.target.closest("[data-go]");
     if ((e.key === "Enter" || e.key === " ") && t) { e.preventDefault(); go(t.dataset.go); return; }
     if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
     if (e.key === "ArrowLeft" || e.key === "Escape") back();
   });
   ui.next.addEventListener("click", next);
-  ui.prev.addEventListener("click", back);
+  ui.prev.addEventListener("click", prevIntro);
   ui.back.addEventListener("click", back);
   /* para probar las animaciones del botón de menú: agregar ?menu=2 o ?menu=3 a la dirección */
   var anim = /[?&]menu=([123])/.exec(location.search);
