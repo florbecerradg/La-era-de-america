@@ -1,2 +1,5 @@
 # Material de trabajo (originales pesados, maquetaciones, fuentes sueltas). La web usa las copias optimizadas de assets/.
 recursos/
+
+# acceso local para probar la web
+abrir-web.bat

@@ -9,7 +9,7 @@
 </head>
 <body>
 
-<!-- Escenario fijo 1920x1080 que se escala para entrar en cualquier pantalla -->
+<!-- Escenario de 1920 de ancho (alto 905 a 1080) que se escala para entrar en cualquier pantalla -->
 <div id="stage">
 
   <!-- 00 INICIO -->
@@ -48,46 +48,88 @@
   <section class="screen screen--titulo" data-screen="titulo">
     <h1 class="titulo__main">La Era<br>de América</h1>
     <p class="titulo__sub">Imperios americanos y pueblos argentinos</p>
-    <button class="btn btn--big" data-go="menu">Empezar</button>
+    <button class="btn btn--big" data-go="login">Empezar</button>
+  </section>
+
+  <!-- 02 PANTALLA DE LOGEO: propósito del juego + apodo -->
+  <section class="screen screen--login" data-screen="login">
+    <h2 class="login__title">Antes de empezar tu viaje</h2>
+    <!-- TEXTO PROVISORIO armado a partir del mapa de navegación -->
+    <p class="login__txt">Acá vas a aprender, ganar conocimiento y ponerlo a prueba. Recorré los tres niveles y conseguí las 3 monedas: ellas abren la puerta del reto final. Cuando empiece, un cronómetro va a medir cuánto tardás en responder preguntas, resolver la sopa de letras y unir imágenes.</p>
+    <form class="login__form" id="login-form" autocomplete="off">
+      <label class="login__label" for="nick">Tu apodo</label>
+      <input class="login__input" id="nick" type="text" maxlength="16" placeholder="Escribí tu apodo" required>
+      <button class="btn btn--big" type="submit">Empezar</button>
+    </form>
+    <button class="login__guest" id="login-guest" type="button">No quiero participar, entro como invitado</button>
   </section>
 
   <!-- 02 MENÚ PRINCIPAL -->
   <section class="screen screen--menu" data-screen="menu">
+    <p class="menu__player" id="menu-player"></p>
     <h2 class="menu__title">Elegí tu camino</h2>
     <nav class="menu__cards">
       <a class="card card--1" data-go="poblamiento" tabindex="0" role="button">
         <span class="card__bg" style="background-image:url(assets/img/intro-01.jpg)"></span>
+        <span class="card__coin" aria-label="Moneda sin conseguir"></span>
         <span class="card__num">1</span>
         <span class="card__name">El poblamiento<br>del continente</span>
       </a>
       <a class="card card--2" data-go="imperios" tabindex="0" role="button">
         <span class="card__bg" style="background-image:url(assets/img/intro-02.jpg)"></span>
+        <span class="card__coin" aria-label="Moneda sin conseguir"></span>
         <span class="card__num">2</span>
-        <span class="card__name">Imperios y pueblos<br>americanos</span>
+        <span class="card__name">Imperios<br>americanos</span>
       </a>
-      <a class="card card--3" data-go="conquista" tabindex="0" role="button">
-        <span class="card__bg" style="background-image:url(assets/img/intro-05.jpg)"></span>
+      <a class="card card--3" data-go="sur" tabindex="0" role="button">
+        <span class="card__bg" style="background-image:url(assets/img/intro-04.jpg)"></span>
+        <span class="card__coin" aria-label="Moneda sin conseguir"></span>
         <span class="card__num">3</span>
-        <span class="card__name">La conquista</span>
+        <span class="card__name">Pueblos<br>del Sur</span>
       </a>
     </nav>
     <!-- NOMBRE PROVISORIO: la alumna quiere un nombre épico, no "Actividades" -->
-    <a class="menu__act" data-go="actividades" tabindex="0" role="button">Actividades</a>
+    <span class="menu__act" id="menu-act" tabindex="0" role="button" aria-disabled="true">
+      <img src="assets/icons/actividades-default.svg" alt="">
+      <span class="menu__act-nombre">Actividades</span>
+      <span class="menu__act-nota">Se abren con las 3 monedas</span>
+    </span>
   </section>
 
   <!-- Secciones aún sin construir -->
   <section class="screen screen--pronto" data-screen="poblamiento"><h2>El poblamiento del continente</h2><p>Próximamente</p></section>
-  <section class="screen screen--pronto" data-screen="imperios"><h2>Imperios y pueblos americanos</h2><p>Próximamente</p></section>
-  <section class="screen screen--pronto" data-screen="conquista"><h2>La conquista</h2><p>Próximamente</p></section>
+  <section class="screen screen--pronto" data-screen="imperios"><h2>Imperios americanos</h2><p>Próximamente</p></section>
+  <section class="screen screen--pronto" data-screen="sur"><h2>Pueblos del Sur</h2><p>Próximamente</p></section>
   <section class="screen screen--pronto" data-screen="actividades"><h2>Actividades</h2><p>Próximamente</p></section>
 
   <!-- Controles globales -->
   <button class="ui ui--back" id="ui-back" aria-label="Volver" hidden>‹ Volver</button>
-  <button class="ui ui--skip" id="ui-skip" hidden>Saltar introducción ›</button>
-  <button class="ui ui--next" id="ui-next" aria-label="Siguiente" hidden>›</button>
+  <!-- botón "saltar intro": SVG en línea para que use la tipografía de la página -->
+  <button class="ui ui--skip" id="ui-skip" aria-label="Saltar introducción" hidden>
+    <svg viewBox="0 0 630 159.66" aria-hidden="true">
+      <path class="skip__caja" d="M581.85,128.69H51.45c-8.37-8.38-13.07-13.07-21.44-21.45v-57.98c8.37-8.37,13.07-13.07,21.44-21.44h530.4c8.38,8.37,13.07,13.07,21.45,21.44v57.98C594.92,115.62,590.23,120.31,581.85,128.69Z"/>
+      <text class="skip__txt" x="82" y="99" textLength="430" lengthAdjust="spacingAndGlyphs">SALTAR INTRO</text>
+      <polygon class="skip__flecha" points="566.87 78.25 545.81 99.01 535.29 99.01 556.34 78.25 535.29 57.49 545.81 57.49 566.87 78.25"/>
+    </svg>
+  </button>
+  <button class="ui ui--arrow ui--prev" id="ui-prev" aria-label="Anterior" hidden>
+    <img class="ico-default" src="assets/icons/flecha-izquierda-default.svg" alt="">
+    <img class="ico-active" src="assets/icons/flecha-izquierda-active.svg" alt="">
+  </button>
+  <button class="ui ui--arrow ui--next" id="ui-next" aria-label="Siguiente" hidden>
+    <img class="ico-default" src="assets/icons/flecha-derecha-default.svg" alt="">
+    <img class="ico-active" src="assets/icons/flecha-derecha-active.svg" alt="">
+  </button>
   <div class="ui ui--dots" id="ui-dots" hidden></div>
-  <button class="ui ui--home" id="ui-home" aria-label="Menú principal" hidden>Menú</button>
-  <button class="ui ui--mute" id="ui-mute" aria-label="Silenciar o activar sonido" hidden>Sonido: sí</button>
+  <button class="ui ui--home" id="ui-home" aria-label="Menú principal" hidden>
+    <img src="assets/icons/menu-oscuro.svg" alt="">
+  </button>
+  <button class="ui ui--mute" id="ui-mute" aria-label="Silenciar sonido" aria-pressed="false" hidden>
+    <img class="ico-default snd-si" src="assets/icons/sonido-si-default.svg" alt="">
+    <img class="ico-active snd-si" src="assets/icons/sonido-si-active.svg" alt="">
+    <img class="ico-default snd-no" src="assets/icons/sonido-no-default.svg" alt="">
+    <img class="ico-active snd-no" src="assets/icons/sonido-no-active.svg" alt="">
+  </button>
 </div>
 
 <script src="js/app.js"></script>

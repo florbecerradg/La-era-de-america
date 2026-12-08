@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #030303;
+        stroke-miterlimit: 10;
+        stroke-width: 12px;
+      }
+    </style>
+  </defs>
+  <polyline class="cls-1" points="324.36 162.34 324.36 347.25 235.68 347.25 235.68 243.28 165.3 243.28 165.3 347.25 76.97 347.25 78.18 157.75"/>
+  <polyline class="cls-1" points="42.31 192.97 200.49 52.75 358.35 192.41"/>
+</svg>

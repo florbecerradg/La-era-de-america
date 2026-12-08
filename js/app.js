@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var W = 1920, H = 1080;
+  var W = 1920, H_MIN = 905, H_MAX = 1080;   /* 905 = proporción de la grilla */
   var stage = document.getElementById("stage");
   var screens = Array.prototype.slice.call(document.querySelectorAll(".screen"));
   var byId = {};
@@ -11,6 +11,7 @@
   var ui = {
     back: document.getElementById("ui-back"),
     skip: document.getElementById("ui-skip"),
+    prev: document.getElementById("ui-prev"),
     next: document.getElementById("ui-next"),
     dots: document.getElementById("ui-dots"),
     home: document.getElementById("ui-home")
@@ -27,13 +28,26 @@
   var muted = false;
   ui.mute = document.getElementById("ui-mute");
 
-  /* música de fondo: intro, título y menú principal */
+  /* música de fondo: intro, título, logeo y menú principal */
   var music = new Audio("assets/audio/musica.mp3");
   music.loop = true;
   music.volume = 0.6;
 
+  /* efecto: whoosh cuando aparece el título */
+  var whoosh = new Audio("assets/audio/sfx/whoosh-titulo.mp3");
+  whoosh.preload = "auto";
+  whoosh.volume = 0.9;
+
+  function updateSfx(id) {
+    whoosh.pause();
+    if (id !== "titulo" || muted) return;
+    whoosh.currentTime = 0;
+    var p = whoosh.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
   function updateMusic(id) {
-    var withMusic = introIds.indexOf(id) !== -1 || id === "titulo" || id === "menu";
+    var withMusic = introIds.indexOf(id) !== -1 || id === "titulo" || id === "login" || id === "menu";
     if (!withMusic || muted) {
       music.pause();                                 /* al volver al menú retoma donde estaba */
       return;
@@ -48,7 +62,10 @@
   function fit() {
     /* clientWidth/Height es más confiable que innerWidth/innerHeight (falla en algunos modos móviles/emulados) */
     var de = document.documentElement;
-    var k = Math.min(de.clientWidth / W, de.clientHeight / H);
+    var h = Math.round(Math.min(H_MAX, Math.max(H_MIN, W * de.clientHeight / de.clientWidth)));
+    var k = Math.min(de.clientWidth / W, de.clientHeight / h);
+    stage.style.height = h + "px";
+    stage.style.setProperty("--off", (h - H_MIN) / 2 + "px");
     stage.style.transform = "translate(-50%, -50%) scale(" + k + ")";
   }
   window.addEventListener("resize", fit);
@@ -63,6 +80,7 @@
     current = id;
     byId[id].classList.add("is-active");
     updateMusic(id);
+    updateSfx(id);
     updateUI(id);
   }
 
@@ -70,10 +88,11 @@
     var inIntro = introIds.indexOf(id) !== -1;
     ui.skip.hidden = !inIntro;
     ui.next.hidden = !inIntro;
+    ui.prev.hidden = !inIntro || id === introIds[0];
     ui.dots.hidden = !inIntro;
     ui.mute.hidden = id === "inicio";
-    ui.back.hidden = id === "inicio" || id === "intro-1" || id === "titulo";
-    ui.home.hidden = ["inicio", "titulo", "menu"].indexOf(id) !== -1 || inIntro;
+    ui.back.hidden = ["inicio", "intro-1", "titulo", "menu"].indexOf(id) !== -1;
+    ui.home.hidden = ["inicio", "titulo", "login"].indexOf(id) !== -1 || inIntro;
     if (inIntro) {
       var n = introIds.indexOf(id);
       Array.prototype.forEach.call(ui.dots.children, function (d, i) { d.classList.toggle("on", i === n); });
@@ -96,21 +115,49 @@
     var t = e.target.closest("[data-go]");
     if (t) { go(t.dataset.go); return; }
   });
+  /* ---------- logeo: apodo o invitado ---------- */
+  var nickInput = document.getElementById("nick");
+  var player = document.getElementById("menu-player");
+  var menu = byId.menu;
+  try { nickInput.value = localStorage.getItem("era-nick") || ""; } catch (err) {}
+
+  function enter(nick) {                              /* nick vacío = invitado */
+    menu.classList.toggle("is-guest", !nick);
+    player.textContent = nick ? "Jugador: " + nick : "Modo invitado";
+    go("menu");
+  }
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nick = nickInput.value.trim();
+    if (!nick) { nickInput.value = ""; nickInput.reportValidity(); return; }
+    try { localStorage.setItem("era-nick", nick); } catch (err) {}
+    enter(nick);
+  });
+  document.getElementById("login-guest").addEventListener("click", function () { enter(""); });
+
   document.addEventListener("keydown", function (e) {
+    if (e.target.closest && e.target.closest("input, form, .login__guest")) return;  /* dejar escribir */
     var t = e.target.closest && e.target.closest("[data-go]");
     if ((e.key === "Enter" || e.key === " ") && t) { e.preventDefault(); go(t.dataset.go); return; }
     if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
     if (e.key === "ArrowLeft" || e.key === "Escape") back();
   });
   ui.next.addEventListener("click", next);
+  ui.prev.addEventListener("click", back);
   ui.back.addEventListener("click", back);
+  /* para probar las animaciones del botón de menú: agregar ?menu=2 o ?menu=3 a la dirección */
+  var anim = /[?&]menu=([123])/.exec(location.search);
+  if (anim) ui.home.dataset.anim = anim[1];
   ui.skip.addEventListener("click", function () { go("titulo"); });
   ui.home.addEventListener("click", function () { go("menu"); });
   ui.mute.addEventListener("click", function (e) {
     e.stopPropagation();
     muted = !muted;
-    ui.mute.textContent = muted ? "Sonido: no" : "Sonido: sí";
+    ui.mute.classList.toggle("is-muted", muted);
+    ui.mute.setAttribute("aria-pressed", muted);
+    ui.mute.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar sonido");
     updateMusic(current);
+    if (muted) whoosh.pause();
   });
 
   /* clic en la imagen de la intro también avanza */
