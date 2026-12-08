@@ -6,7 +6,7 @@
 <title>La Era de América</title>
 <meta name="description" content="Material multimedia interactivo: poblamiento de América, imperios y pueblos originarios. Taller de Diseño para la Educación, UAI.">
 <!-- ?v= cambia con cada actualización, para que el navegador no use una versión guardada -->
-<link rel="stylesheet" href="css/styles.css?v=3">
+<link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
 
@@ -141,7 +141,13 @@
   </button>
   <div class="ui ui--dots" id="ui-dots" hidden></div>
   <button class="ui ui--home" id="ui-home" aria-label="Menú principal" hidden>
-    <img src="assets/icons/menu-oscuro.svg" alt="">
+    <svg viewBox="0 0 180 86" aria-hidden="true">
+      <path class="menu-caja" d="M2.25,-20V52L35,83.75H145L177.75,52V-20"/>
+      <g class="menu-casa" transform="translate(63.4 21.4) scale(.133)">
+        <polyline points="324.36 162.34 324.36 347.25 235.68 347.25 235.68 243.28 165.3 243.28 165.3 347.25 76.97 347.25 78.18 157.75"/>
+        <polyline points="42.31 192.97 200.49 52.75 358.35 192.41"/>
+      </g>
+    </svg>
   </button>
   <button class="ui ui--mute" id="ui-mute" aria-label="Silenciar sonido" aria-pressed="false" hidden>
     <img class="ico-default snd-si" src="assets/icons/sonido-si-default.svg" alt="">
@@ -151,6 +157,6 @@
   </button>
 </div>
 
-<script src="js/app.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
