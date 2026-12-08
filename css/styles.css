@@ -65,6 +65,7 @@ body { font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: ant
 .ui--back { left: 48px; top: 40px; }
 .ui--home { right: 48px; top: 40px; }
 .ui--skip { right: 48px; bottom: 40px; }
+.ui--mute { left: 48px; bottom: 40px; }
 .ui--next { right: 64px; top: 50%; margin-top: -48px; font-size: 96px; line-height: 1; padding: 0 12px; }
 .ui--dots { left: 0; right: 0; bottom: 48px; display: flex; justify-content: center; gap: 18px; }
 .ui--dots i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink-soft); }
@@ -96,8 +97,29 @@ body { font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: ant
 /* ============ TÍTULO ============ */
 .screen--titulo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; text-align: center;
   background: radial-gradient(ellipse at 50% 45%, #2a1a12 0%, var(--bg) 62%); }
-.titulo__main { font: 700 132px/.95 var(--serif); letter-spacing: .06em; text-transform: uppercase;
-  text-shadow: 0 0 80px rgba(232, 150, 60, .35); }
+/* Título animado: degradado radial que nace en el centro y se expande hacia afuera */
+@property --revelar { syntax: "<percentage>"; inherits: false; initial-value: 130%; }
+@property --onda    { syntax: "<length>";     inherits: false; initial-value: 0px; }
+
+.titulo__main {
+  font: 700 132px/.95 var(--serif); letter-spacing: .06em; text-transform: uppercase;
+  padding: .18em .2em .08em;                       /* aire para que no se corte la tilde de la É */
+  color: transparent;
+  background-image: repeating-radial-gradient(circle at 50% 55%,
+    #fff3df calc(var(--onda) + 0px),
+    #f2b65a calc(var(--onda) + 110px),
+    #c4572e calc(var(--onda) + 220px),
+    #f2b65a calc(var(--onda) + 330px),
+    #fff3df calc(var(--onda) + 440px));
+  -webkit-background-clip: text; background-clip: text;   /* sin sombra: con la máscara dibujaba un rectángulo */
+}
+.screen--titulo.is-active .titulo__main {
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, #000 var(--revelar), transparent calc(var(--revelar) + 22%));
+          mask-image: radial-gradient(ellipse at 50% 55%, #000 var(--revelar), transparent calc(var(--revelar) + 22%));
+  animation: titulo-aparece 2.4s var(--ease) both, titulo-onda 5s linear infinite;
+}
+@keyframes titulo-aparece { from { --revelar: -22%; } to { --revelar: 130%; } }
+@keyframes titulo-onda    { from { --onda: 0px; }    to { --onda: 440px; } }
 .titulo__sub { font: 400 26px/1 var(--serif-text); letter-spacing: .32em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 36px; }
 
 /* ============ MENÚ PRINCIPAL ============ */
@@ -135,5 +157,6 @@ body { font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: ant
 .screen--pronto p { font: italic 400 28px/1 var(--serif-text); color: var(--ink-soft); }
 
 @media (prefers-reduced-motion: reduce) {
+  .screen--titulo.is-active .titulo__main { animation: none; }
   .screen, .screen.is-active, .intro__img img, .intro__txt { transition-duration: .01s !important; transition-delay: 0s !important; }
 }

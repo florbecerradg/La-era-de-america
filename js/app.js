@@ -23,6 +23,27 @@
   var history = [];
   var current = null;
 
+  /* ---------- audio ---------- */
+  var muted = false;
+  ui.mute = document.getElementById("ui-mute");
+
+  /* música de fondo: intro, título y menú principal */
+  var music = new Audio("assets/audio/musica.mp3");
+  music.loop = true;
+  music.volume = 0.6;
+
+  function updateMusic(id) {
+    var withMusic = introIds.indexOf(id) !== -1 || id === "titulo" || id === "menu";
+    if (!withMusic || muted) {
+      music.pause();                                 /* al volver al menú retoma donde estaba */
+      return;
+    }
+    if (music.paused) {                              /* sigue sin cortarse entre pantallas */
+      var p = music.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+
   /* ---------- escalado ---------- */
   function fit() {
     /* clientWidth/Height es más confiable que innerWidth/innerHeight (falla en algunos modos móviles/emulados) */
@@ -41,6 +62,7 @@
     if (current) byId[current].classList.remove("is-active");
     current = id;
     byId[id].classList.add("is-active");
+    updateMusic(id);
     updateUI(id);
   }
 
@@ -49,6 +71,7 @@
     ui.skip.hidden = !inIntro;
     ui.next.hidden = !inIntro;
     ui.dots.hidden = !inIntro;
+    ui.mute.hidden = id === "inicio";
     ui.back.hidden = id === "inicio" || id === "intro-1" || id === "titulo";
     ui.home.hidden = ["inicio", "titulo", "menu"].indexOf(id) !== -1 || inIntro;
     if (inIntro) {
@@ -83,6 +106,12 @@
   ui.back.addEventListener("click", back);
   ui.skip.addEventListener("click", function () { go("titulo"); });
   ui.home.addEventListener("click", function () { go("menu"); });
+  ui.mute.addEventListener("click", function (e) {
+    e.stopPropagation();
+    muted = !muted;
+    ui.mute.textContent = muted ? "Sonido: no" : "Sonido: sí";
+    updateMusic(current);
+  });
 
   /* clic en la imagen de la intro también avanza */
   document.querySelectorAll(".screen--intro").forEach(function (s) { s.addEventListener("click", next); });
