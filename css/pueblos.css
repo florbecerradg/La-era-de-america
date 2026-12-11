@@ -1,0 +1,47 @@
+/* ============ PUEBLOS DEL SUR: mapa interactivo y juego de rascar ============ */
+/* medidas de la maqueta; grilla: columnas de 72 con medianil de 33 desde 189 */
+.sur { position: absolute; left: 0; top: var(--off); width: 1920px; height: 905px; }
+.sur__mapa { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sur__mapa.jugando { touch-action: none; cursor: crosshair; }
+
+/* panel: columnas 1 a 3 (282 px) */
+.sur__panel { position: absolute; left: var(--margen); top: 0; width: 282px; z-index: 1; }
+.sur__title { position: absolute; left: 0; top: 163px; width: 282px; font: 700 46px/43px var(--serif-text); letter-spacing: .08em; text-transform: uppercase; color: var(--oro); }
+.sur__btn { font: 700 16px/1 var(--serif-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: transparent;
+  border: 1px solid var(--c, var(--oro)); cursor: pointer; outline: none; transition: background .25s, color .25s; }
+.sur__btn:hover, .sur__btn:focus-visible, .sur__btn[aria-pressed="true"] { background: var(--c, var(--oro)); color: var(--bg); }
+.sur__btn--jugar, .sur__btn--explorar { position: absolute; left: 0; width: 282px; height: 40px; }
+.sur__btn--jugar { top: 299px; }
+.sur__btn--explorar { top: 413px; }
+.sur__ayuda { position: absolute; left: 0; top: 347px; width: 220px; font: 400 14px/18px var(--serif-text); letter-spacing: .06em; color: var(--ink-soft); }
+.sur__pueblos { position: absolute; left: 0; top: 477px; width: 282px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sur__pueblos .sur__btn { font-size: 13px; letter-spacing: .06em; padding: 10px 4px; }
+.sur__pueblos[hidden] { display: none; }
+
+.sur__zona, .sur__marca { cursor: pointer; outline: none; }
+.sur__zona { transition: fill-opacity .35s; }
+.sur__marca:focus-visible circle { stroke-width: 5px; }
+
+/* ficha: columnas 11 a 15 (492 px) */
+.sur__ficha { position: absolute; left: 1239px; top: 108px; width: 492px; height: 632px; overflow: hidden; z-index: 1;
+  border: 3px solid var(--c, var(--oro)); background: #0b0807; padding: 28px 18px; font: 400 24px/34px var(--serif-text);
+  clip-path: inset(0 100% 0 0); opacity: 0; pointer-events: none;
+  transition: clip-path .45s var(--ease), opacity .2s; }
+.sur__ficha.abierta { clip-path: inset(0 0 0 0); opacity: 1; pointer-events: auto; }
+.sur__ficha > * { opacity: 0; translate: -14px 0; transition: opacity .35s, translate .35s; }
+.sur__ficha.abierta > * { opacity: 1; translate: 0 0; }
+.sur__ficha.abierta > :nth-child(1) { transition-delay: .2s; }
+.sur__ficha.abierta > :nth-child(2) { transition-delay: .3s; }
+.sur__ficha.abierta > :nth-child(3) { transition-delay: .4s; }
+.sur__ficha.abierta > :nth-child(4) { transition-delay: .5s; }
+.sur__ficha.abierta > :nth-child(5) { transition-delay: .6s; }
+.sur__ficha h3 { font: 700 40px/1.15 var(--serif); letter-spacing: .08em; text-transform: uppercase; color: var(--c, var(--oro)); }
+.sur__ficha p { margin-top: 18px; }
+.sur__ficha em { display: block; color: var(--ink-soft); }
+.sur__ficha .sur__btn { margin: 18px 12px 0 0; font-size: 18px; padding: 12px 18px; }
+.sur__barra { height: 16px; margin-top: 18px; border: 1px solid var(--oro); }
+.sur__barra i { display: block; width: 0; height: 100%; background: var(--c); transition: width .2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sur__ficha, .sur__ficha > * { transition-duration: .01s !important; transition-delay: 0s !important; }
+}

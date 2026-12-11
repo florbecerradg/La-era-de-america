@@ -13,7 +13,7 @@
     prev: document.getElementById("ui-prev"),
     next: document.getElementById("ui-next"),
     dots: document.getElementById("ui-dots"),
-    home: document.getElementById("ui-home")
+    menu: document.getElementById("ui-menu")
   };
 
   var introIds = screens.filter(function (s) { return s.dataset.group === "intro"; })
@@ -118,7 +118,10 @@
     ui.prev.hidden = !inIntro || id === introIds[0];
     ui.dots.hidden = !inIntro;
     ui.mute.hidden = id === "inicio";
-    ui.home.hidden = ["inicio", "titulo", "login"].indexOf(id) !== -1 || inIntro;
+    ui.menu.hidden = id === "inicio";
+    /* si se llega al menú principal sin pasar por el logeo, entra como invitado */
+    var jugador = document.getElementById("menu-player");
+    if (id === "menu" && !jugador.textContent) { byId.menu.classList.add("is-guest"); jugador.textContent = "Modo invitado"; }
     if (inIntro) {
       var n = introIds.indexOf(id);
       Array.prototype.forEach.call(ui.dots.children, function (d, i) { d.classList.toggle("on", i === n); });
@@ -155,10 +158,20 @@
   var menu = byId.menu;
   try { nickInput.value = localStorage.getItem("era-nick") || ""; } catch (err) {}
 
+  var stageFade = document.getElementById("fundido");
+  var entering = false;
   function enter(nick) {                              /* nick vacío = invitado */
+    if (entering) return;                             /* evita doble clic durante el fundido */
+    entering = true;
     menu.classList.toggle("is-guest", !nick);
     player.textContent = nick ? "Jugador: " + nick : "Modo invitado";
-    go("menu");
+    stageFade.classList.add("is-on");
+    setTimeout(function () {
+      stage.classList.add("en-fundido");
+      go("menu");
+      stageFade.classList.remove("is-on");
+      setTimeout(function () { stage.classList.remove("en-fundido"); entering = false; }, 500);
+    }, 500);
   }
   document.getElementById("login-form").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -180,11 +193,7 @@
   });
   ui.next.addEventListener("click", next);
   ui.prev.addEventListener("click", prevIntro);
-  /* para probar las animaciones del botón de menú: agregar ?menu=2 o ?menu=3 a la dirección */
-  var anim = /[?&]menu=([123])/.exec(location.search);
-  if (anim) ui.home.dataset.anim = anim[1];
   ui.skip.addEventListener("click", function () { go("titulo"); });
-  ui.home.addEventListener("click", function () { go("menu"); });
   ui.mute.addEventListener("click", function (e) {
     e.stopPropagation();
     muted = !muted;

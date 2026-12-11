@@ -6,12 +6,16 @@
 <title>La Era de América</title>
 <meta name="description" content="Material multimedia interactivo: poblamiento de América, imperios y pueblos originarios. Taller de Diseño para la Educación, UAI.">
 <!-- ?v= cambia con cada actualización, para que el navegador no use una versión guardada -->
-<link rel="stylesheet" href="css/styles.css?v=9">
+<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/pueblos.css?v=3">
+<link rel="stylesheet" href="css/menu.css?v=2">
 </head>
 <body>
 
 <!-- Escenario de 1920 de ancho (alto 905 a 1080) que se escala para entrar en cualquier pantalla -->
 <div id="stage">
+
+  <div class="fundido" id="fundido" aria-hidden="true"></div>
 
   <!-- 00 INICIO -->
   <section class="screen screen--inicio" data-screen="inicio">
@@ -120,10 +124,24 @@
     </span>
   </section>
 
+  <!-- 03 PUEBLOS DEL SUR: mapa interactivo y juego de rascar -->
+  <section class="screen screen--sur" data-screen="sur">
+    <div class="sur">
+      <svg class="sur__mapa" id="sur-mapa" viewBox="0 0 1920 905" role="group" aria-label="Mapa de los territorios de nueve pueblos originarios"></svg>
+      <div class="sur__panel">
+        <h2 class="sur__title">Pueblos<br>del Sur</h2>
+        <button type="button" class="sur__btn sur__btn--jugar" id="sur-jugar" aria-pressed="false">Rascá en el mapa</button>
+        <p class="sur__ayuda" id="sur-ayuda">Pasá el cursor sobre el mapa y descubrí quiénes vivieron allí</p>
+        <button type="button" class="sur__btn sur__btn--explorar" id="sur-explorar" aria-pressed="false">Explorar</button>
+        <div class="sur__pueblos" id="sur-pueblos" aria-label="Elegí un pueblo" hidden></div>
+      </div>
+      <div class="sur__ficha" id="sur-ficha" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- Secciones aún sin construir -->
   <section class="screen screen--pronto" data-screen="poblamiento"><h2>El poblamiento del continente</h2><p>Próximamente</p></section>
   <section class="screen screen--pronto" data-screen="imperios"><h2>Imperios americanos</h2><p>Próximamente</p></section>
-  <section class="screen screen--pronto" data-screen="sur"><h2>Pueblos del Sur</h2><p>Próximamente</p></section>
   <section class="screen screen--pronto" data-screen="actividades"><h2>Actividades</h2><p>Próximamente</p></section>
 
   <!-- Controles globales -->
@@ -144,15 +162,20 @@
     <img class="ico-active" src="assets/icons/flecha-derecha-active.svg" alt="">
   </button>
   <div class="ui ui--dots" id="ui-dots" hidden></div>
-  <button class="ui ui--home" id="ui-home" aria-label="Menú principal" hidden>
-    <svg viewBox="0 0 180 86" aria-hidden="true">
-      <path class="menu-caja" d="M2.25,-20V52L35,83.75H145L177.75,52V-20"/>
-      <g class="menu-casa" transform="translate(63.4 21.4) scale(.133)">
-        <polyline points="324.36 162.34 324.36 347.25 235.68 347.25 235.68 243.28 165.3 243.28 165.3 347.25 76.97 347.25 78.18 157.75"/>
-        <polyline points="42.31 192.97 200.49 52.75 358.35 192.41"/>
-      </g>
-    </svg>
-  </button>
+  <!-- menú hamburguesa: acceso a todas las partes -->
+  <button type="button" class="ui ui--burger" id="ui-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-panel" hidden><i></i><i></i><i></i><i></i></button>
+  <div class="nav-velo" id="nav-velo" aria-hidden="true"></div>
+  <nav class="nav-panel" id="nav-panel" aria-label="Menú del material">
+    <button type="button" class="nav-item" data-go="inicio">Inicio</button>
+    <button type="button" class="nav-item" data-go="intro-1">Introducción</button>
+    <button type="button" class="nav-item" data-go="titulo">Portada</button>
+    <button type="button" class="nav-item" data-go="login">Tu misión</button>
+    <button type="button" class="nav-item" data-go="menu">Elegí tu camino</button>
+    <button type="button" class="nav-item" data-go="poblamiento" style="--c: var(--c-poblamiento)">1 · El poblamiento</button>
+    <button type="button" class="nav-item" data-go="imperios" style="--c: var(--c-imperios)">2 · Imperios americanos</button>
+    <button type="button" class="nav-item" data-go="sur" style="--c: var(--c-sur)">3 · Pueblos del Sur</button>
+    <button type="button" class="nav-item" aria-disabled="true" style="--c: var(--c-actividades)">Actividades<small>Se abren con las 3 monedas</small></button>
+  </nav>
   <button class="ui ui--mute" id="ui-mute" aria-label="Silenciar sonido" aria-pressed="false" hidden>
     <img class="ico-default snd-si" src="assets/icons/sonido-si-default.svg?v=5" alt="">
     <img class="ico-active snd-si" src="assets/icons/sonido-si-active.svg?v=5" alt="">
@@ -161,6 +184,10 @@
   </button>
 </div>
 
-<script src="js/app.js?v=9"></script>
+<script src="js/app.js?v=12"></script>
+<script src="js/menu.js?v=1"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="js/pueblos.js?v=3"></script>
 </body>
 </html>

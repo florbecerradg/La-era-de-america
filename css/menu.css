@@ -1,0 +1,51 @@
+/* ============ MENÚ HAMBURGUESA (en todas las pantallas, salvo el inicio) ============ */
+.ui--burger { left: var(--margen); top: calc(var(--off) + 28px); width: 48px; height: 34px; padding: 0; z-index: 42; }
+.ui--burger i { position: absolute; left: 0; width: 48px; height: 3px; background: var(--oro);
+  transition: top .35s var(--ease), rotate .35s var(--ease), opacity .25s, width .3s var(--ease); }
+.ui--burger i:nth-child(1) { top: 0; }
+.ui--burger i:nth-child(2) { top: 10px; }
+.ui--burger i:nth-child(3) { top: 20px; }
+.ui--burger i:nth-child(4) { top: 30px; }
+.ui--burger:hover i:nth-child(even), .ui--burger:focus-visible i:nth-child(even) { width: 34px; }
+/* abierto: las cuatro rayas forman una cruz */
+.ui--burger[aria-expanded="true"] i { width: 48px; top: 15px; }
+.ui--burger[aria-expanded="true"] i:nth-child(1), .ui--burger[aria-expanded="true"] i:nth-child(4) { opacity: 0; }
+.ui--burger[aria-expanded="true"] i:nth-child(2) { rotate: 45deg; }
+.ui--burger[aria-expanded="true"] i:nth-child(3) { rotate: -45deg; }
+
+.nav-velo { position: absolute; inset: 0; z-index: 40; background: rgba(3, 3, 3, .65); opacity: 0; visibility: hidden;
+  transition: opacity .4s, visibility 0s linear .4s; }
+/* panel: ocupa 4 columnas de la grilla más el margen, y se despliega desde la izquierda */
+.nav-panel { position: absolute; left: 0; top: 0; bottom: 0; z-index: 41; width: 576px; background: #0b0807;
+  border-right: 2px solid var(--oro); padding: calc(var(--off) + 100px) 0 30px;
+  clip-path: inset(0 100% 0 0); visibility: hidden;
+  transition: clip-path .55s var(--ease), visibility 0s linear .55s; }
+.nav-abierto .nav-velo { opacity: 1; visibility: visible; transition: opacity .4s; }
+.nav-abierto .nav-panel { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .55s var(--ease); }
+
+.nav-item { --c: var(--oro); position: relative; display: block; width: 100%; border: 0; background: transparent; cursor: pointer; outline: none;
+  text-align: left; padding: 17px 24px 17px var(--margen); color: var(--ink);
+  font: 700 23px/1.2 var(--serif); letter-spacing: .12em; text-transform: uppercase;
+  opacity: 0; translate: -40px 0; transition: opacity .35s, translate .45s var(--ease), color .3s, letter-spacing .3s; }
+/* el color de la sección barre el renglón de izquierda a derecha */
+.nav-item::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c); scale: 0 1; transform-origin: left; transition: scale .4s var(--ease); }
+.nav-panel { isolation: isolate; }
+.nav-item::after { content: ""; position: absolute; left: calc(var(--margen) - 28px); top: 50%; width: 10px; height: 10px; margin-top: -5px; rotate: 45deg; background: var(--c); transition: background .3s; }
+.nav-item:hover, .nav-item:focus-visible { color: var(--bg); letter-spacing: .17em; }
+.nav-item:hover::before, .nav-item:focus-visible::before { scale: 1 1; }
+.nav-item:hover::after, .nav-item:focus-visible::after { background: var(--bg); }
+.nav-item[aria-current="page"] { color: var(--c); }
+.nav-item[aria-current="page"]:hover, .nav-item[aria-current="page"]:focus-visible { color: var(--bg); }
+.nav-item[aria-disabled="true"] { cursor: not-allowed; color: var(--ink-soft); }
+.nav-item small { display: block; font: italic 400 17px/1.2 var(--serif-text); letter-spacing: 0; text-transform: none; }
+
+.nav-abierto .nav-item { opacity: 1; translate: 0 0; transition-delay: calc(var(--i) * 45ms + 120ms), calc(var(--i) * 45ms + 120ms), 0s, 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-velo, .nav-panel, .nav-item, .nav-item::before, .ui--burger i { transition-duration: .01s !important; transition-delay: 0s !important; }
+}
+.nav-item[aria-disabled="true"]:hover, .nav-item[aria-disabled="true"]:focus-visible { color: var(--ink-soft); letter-spacing: .12em; }
+.nav-item[aria-disabled="true"]:hover::before { scale: 0 1; }
+.nav-item[aria-disabled="true"]:focus-visible::before { scale: 0 1; }
+.nav-item[aria-disabled="true"]:focus-visible { box-shadow: inset 0 0 0 2px var(--c); }
+.nav-item[aria-disabled="true"]:hover::after, .nav-item[aria-disabled="true"]:focus-visible::after { background: var(--c); }
