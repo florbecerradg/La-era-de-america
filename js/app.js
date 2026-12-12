@@ -118,7 +118,7 @@
     ui.prev.hidden = !inIntro || id === introIds[0];
     ui.dots.hidden = !inIntro;
     ui.mute.hidden = id === "inicio";
-    ui.menu.hidden = id === "inicio";
+    ui.menu.hidden = inIntro || ["inicio", "titulo", "login"].indexOf(id) !== -1;   /* aparece al llegar al menú principal */
     /* si se llega al menú principal sin pasar por el logeo, entra como invitado */
     var jugador = document.getElementById("menu-player");
     if (id === "menu" && !jugador.textContent) { byId.menu.classList.add("is-guest"); jugador.textContent = "Modo invitado"; }

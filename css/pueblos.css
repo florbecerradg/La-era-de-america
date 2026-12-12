@@ -12,9 +12,9 @@
 .sur__btn:hover, .sur__btn:focus-visible, .sur__btn[aria-pressed="true"] { background: var(--c, var(--oro)); color: var(--bg); }
 .sur__btn--jugar, .sur__btn--explorar { position: absolute; left: 0; width: 282px; height: 40px; }
 .sur__btn--jugar { top: 299px; }
-.sur__btn--explorar { top: 413px; }
-.sur__ayuda { position: absolute; left: 0; top: 347px; width: 220px; font: 400 14px/18px var(--serif-text); letter-spacing: .06em; color: var(--ink-soft); }
-.sur__pueblos { position: absolute; left: 0; top: 477px; width: 282px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sur__btn--explorar { top: 654px; }
+.sur__ayuda { position: absolute; left: 0; top: 350px; width: 282px; font: 400 14.5px/21px var(--serif-text); letter-spacing: .04em; color: var(--ink); }
+.sur__pueblos { position: absolute; left: 0; top: 403px; width: 282px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .sur__pueblos .sur__btn { font-size: 13px; letter-spacing: .06em; padding: 10px 4px; }
 .sur__pueblos[hidden] { display: none; }
 

@@ -206,6 +206,8 @@ var Z = [
     btnExplorar.setAttribute("aria-pressed", nuevo === "explorar");
     btnJugar.setAttribute("aria-pressed", nuevo === "jugar");
     lista.hidden = !jugando;
+    ayuda.textContent = jugando ? "Elegí un pueblo y pasá el cursor por el mapa para descubrir dónde habitaban:"
+                                : "Pasá el cursor sobre el mapa y descubrí quiénes vivieron allí";
     svg.classed("jugando", jugando);
     borrarGuia();
     capaZonas.selectAll("*").remove();
