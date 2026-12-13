@@ -7,9 +7,9 @@
 <meta name="description" content="Material multimedia interactivo: poblamiento de América, imperios y pueblos originarios. Taller de Diseño para la Educación, UAI.">
 <!-- ?v= cambia con cada actualización, para que el navegador no use una versión guardada -->
 <link rel="stylesheet" href="css/styles.css?v=13">
-<link rel="stylesheet" href="css/pueblos.css?v=10">
+<link rel="stylesheet" href="css/pueblos.css?v=11">
 <link rel="stylesheet" href="css/menu.css?v=3">
-<link rel="stylesheet" href="css/fichas.css?v=7">
+<link rel="stylesheet" href="css/fichas.css?v=9">
 </head>
 <body>
 
@@ -133,7 +133,7 @@
         <h2 class="sur__title">Pueblos<br>del Sur</h2>
         <button type="button" class="sur__btn sur__btn--jugar" id="sur-jugar" aria-pressed="false">Rascá en el mapa</button>
         <p class="sur__ayuda" id="sur-ayuda">Elegí un pueblo y pasá el cursor por el mapa para descubrir dónde habitaban:</p>
-        <div class="sur__pueblos" id="sur-pueblos" aria-label="Elegí un pueblo" hidden></div>
+        <div class="sur__pueblos" id="sur-lista" aria-label="Elegí un pueblo" hidden></div>
         <button type="button" class="sur__btn sur__btn--explorar" id="sur-explorar" aria-pressed="false">Explorar</button>
       </div>
       <div class="sur__ficha" id="sur-ficha" aria-live="polite"></div>
@@ -142,11 +142,17 @@
 
   <!-- Secciones aún sin construir -->
   <section class="screen screen--pronto" data-screen="poblamiento"><h2>El poblamiento del continente</h2><p>Próximamente</p></section>
-  <section class="screen screen--pronto" data-screen="imperios"><h2>Imperios americanos</h2><p>El mapa interactivo llega pronto. Mientras tanto, elegí un imperio:</p>
-    <div class="imperios__lista">
-      <button type="button" data-fade="i-mayas">Mayas</button>
-      <button type="button" data-fade="i-aztecas">Aztecas</button>
-      <button type="button" data-fade="i-incas">Incas</button>
+  <section class="screen screen--sur screen--imperios" data-screen="imperios">
+    <div class="sur">
+      <svg class="sur__mapa" id="imp-mapa" viewBox="0 0 1920 905" role="group" aria-label="Mapa de los territorios de mayas, aztecas e incas"></svg>
+      <div class="sur__panel">
+        <h2 class="sur__title">Imperios<br>de América</h2>
+        <button type="button" class="sur__btn sur__btn--jugar" id="imp-jugar" aria-pressed="false">Rascá en el mapa</button>
+        <p class="sur__ayuda" id="imp-ayuda">Elegí un imperio y pasá el cursor por el mapa para descubrir dónde se desarrolló:</p>
+        <div class="sur__pueblos" id="imp-lista" aria-label="Elegí un imperio" hidden></div>
+        <button type="button" class="sur__btn sur__btn--explorar" id="imp-explorar" aria-pressed="false">Explorar</button>
+      </div>
+      <div class="sur__ficha" id="imp-ficha" aria-live="polite"></div>
     </div>
   </section>
   <section class="screen screen--pronto" data-screen="actividades"><h2>Actividades</h2><p>Próximamente</p></section>
@@ -196,6 +202,8 @@
 <script src="js/menu.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
-<script src="js/pueblos.js?v=12"></script>
+<script src="js/mapa.js?v=2"></script>
+<script src="js/pueblos.js?v=13"></script>
+<script src="js/imperios.js?v=1"></script>
 </body>
 </html>

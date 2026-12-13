@@ -26,7 +26,10 @@
 
 .fm__titulo { position: absolute; left: 0; right: 0; top: 66px; text-align: center; font: 400 134px/170px var(--serif);
   background: linear-gradient(175deg, #f3d491 20%, #c89443 80%); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .65)); }
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .9)) drop-shadow(0 0 20px rgba(0, 0, 0, .85)); }
+/* sombra difusa detrás del nombre, para que se lea sobre fotos claras */
+.fm::before { content: ""; position: absolute; left: 340px; top: 6px; width: 1240px; height: 290px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(3, 3, 3, .72), rgba(3, 3, 3, .5) 55%, transparent); }
 
 /* ficha técnica (columnas 6 a 10) */
 .fm__ficha { position: absolute; left: 714px; top: 250px; width: 492px; padding: 1.5px; background: var(--oro);
@@ -78,8 +81,4 @@
   .screen--ficha.is-active .fm__circulo, .screen--ficha.is-active .fm__nombre, .screen--ficha.is-active .fm__linea path { animation-duration: .01s !important; animation-delay: 0s !important; }
 }
 
-/* acceso provisorio a los imperios hasta que esté el mapa interactivo */
-.imperios__lista { display: flex; gap: 33px; margin-top: 30px; }
-.imperios__lista button { width: 282px; height: 60px; cursor: pointer; background: transparent; border: 1px solid var(--oro);
   font: 700 22px/1 var(--serif-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
-.imperios__lista button:hover, .imperios__lista button:focus-visible { background: var(--oro); color: var(--bg); }
