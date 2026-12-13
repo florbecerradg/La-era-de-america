@@ -1,17 +1,8 @@
 /* ============ MENÚ HAMBURGUESA (en todas las pantallas, salvo el inicio) ============ */
-.ui--burger { left: var(--margen); top: calc(var(--off) + 28px); width: 48px; height: 34px; padding: 0; z-index: 42; }
-.ui--burger i { position: absolute; left: 0; width: 48px; height: 3px; background: var(--oro);
-  transition: top .35s var(--ease), rotate .35s var(--ease), opacity .25s, width .3s var(--ease); }
-.ui--burger i:nth-child(1) { top: 0; }
-.ui--burger i:nth-child(2) { top: 10px; }
-.ui--burger i:nth-child(3) { top: 20px; }
-.ui--burger i:nth-child(4) { top: 30px; }
-.ui--burger:hover i:nth-child(even), .ui--burger:focus-visible i:nth-child(even) { width: 34px; }
-/* abierto: las cuatro rayas forman una cruz */
-.ui--burger[aria-expanded="true"] i { width: 48px; top: 15px; }
-.ui--burger[aria-expanded="true"] i:nth-child(1), .ui--burger[aria-expanded="true"] i:nth-child(4) { opacity: 0; }
-.ui--burger[aria-expanded="true"] i:nth-child(2) { rotate: 45deg; }
-.ui--burger[aria-expanded="true"] i:nth-child(3) { rotate: -45deg; }
+/* el dibujo y sus tres formas (rayas, abanico, cruz) se animan en js/menu.js */
+.ui--burger { left: calc(var(--margen) - 7px); top: calc(var(--off) + 21px); width: 62px; height: 48px; padding: 0; z-index: 42; }
+.ui--burger svg { display: block; width: 100%; height: 100%; overflow: visible;
+  fill: none; stroke: var(--oro); stroke-width: 13.5px; stroke-linecap: round; }
 
 .nav-velo { position: absolute; inset: 0; z-index: 40; background: rgba(3, 3, 3, .65); opacity: 0; visibility: hidden;
   transition: opacity .4s, visibility 0s linear .4s; }
@@ -42,7 +33,7 @@
 .nav-abierto .nav-item { opacity: 1; translate: 0 0; transition-delay: calc(var(--i) * 45ms + 120ms), calc(var(--i) * 45ms + 120ms), 0s, 0s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-velo, .nav-panel, .nav-item, .nav-item::before, .ui--burger i { transition-duration: .01s !important; transition-delay: 0s !important; }
+  .nav-velo, .nav-panel, .nav-item, .nav-item::before { transition-duration: .01s !important; transition-delay: 0s !important; }
 }
 .nav-item[aria-disabled="true"]:hover, .nav-item[aria-disabled="true"]:focus-visible { color: var(--ink-soft); letter-spacing: .12em; }
 .nav-item[aria-disabled="true"]:hover::before { scale: 0 1; }
