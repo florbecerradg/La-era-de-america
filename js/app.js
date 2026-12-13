@@ -49,18 +49,6 @@
   whoosh.preload = "auto";
   whoosh.volume = 0.9;
 
-  /* efecto: soplo corto y grave al posar el mouse en un botón redondo */
-  var soplo = new Audio("assets/audio/sfx/soplo.mp3");
-  soplo.preload = "auto";
-  soplo.volume = 0.7;
-  document.addEventListener("pointerover", function (e) {
-    var b = e.target.closest && e.target.closest(".fm__circulo");
-    if (!b || muted || e.pointerType === "touch" || b.contains(e.relatedTarget)) return;
-    soplo.currentTime = 0;
-    var p = soplo.play();
-    if (p && p.catch) p.catch(function () {});
-  });
-
   /* sube o baja el volumen de a poco; al llegar a 0 pausa, así el corte no es abrupto */
   var FADE_OUT = 1200, FADE_IN = 500;
   function fade(audio, to, ms) {
