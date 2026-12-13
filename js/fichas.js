@@ -29,36 +29,36 @@
 
   var PUEBLOS = [
     { id: "diaguitas", n: "Diaguitas", zona: "Noroeste argentino", territorio: "Valles y laderas de cerros",
-      estilo: "Sedentario, con agricultura y pastoreo", periodo: DESDE_ANTES, botones: "aldeas riego organizacion creencias artesanias conquista hoy" },
+      estilo: "Sedentario, con agricultura y pastoreo", periodo: DESDE_ANTES, botones: "aldeas riego organizacion creencias artesanias hoy" },
     { id: "huarpes", n: "Huarpes", zona: "Cuyo (Mendoza, San Juan y San Luis)", territorio: "Zonas áridas cercanas a ríos y lagunas",
       estilo: "Sedentario y agrícola", periodo: DESDE_ANTES,
-      botones: "riego aldeas conquista hoy" },
+      botones: "riego aldeas hoy" },
     { id: "comechingones", n: "Comechingones", zona: "Sierras de Córdoba y San Luis", territorio: "Sierras con aldeas y casas-pozo",
-      estilo: "Sedentario, con agricultura y cría de llamas", periodo: DESDE_ANTES, botones: "aldeas cria vida conquista hoy" },
+      estilo: "Sedentario, con agricultura y cría de llamas", periodo: DESDE_ANTES, botones: "aldeas cria vida hoy" },
     { id: "guaranies", n: "Guaraníes", zona: "Misiones, Corrientes y delta del Paraná", territorio: "Selvas y orillas de ríos",
-      estilo: "Agrícola, con pesca, caza y recolección", periodo: DESDE_ANTES, botones: "pesca aldeas vestimenta musica conquista hoy" },
+      estilo: "Agrícola, con pesca, caza y recolección", periodo: DESDE_ANTES, botones: "pesca aldeas vestimenta musica hoy" },
     { id: "qom", n: "Qom (tobas)", zona: "Región chaqueña", territorio: "Bosques y orillas de ríos",
-      estilo: "Caza, pesca y recolección", periodo: DESDE_ANTES, botones: "caza artesanias organizacion conquista hoy" },
+      estilo: "Caza, pesca y recolección", periodo: DESDE_ANTES, botones: "caza artesanias organizacion hoy" },
     { id: "wichis", n: "Wichís", zona: "Región chaqueña (Salta, Formosa y Chaco)", territorio: "Bosques y orillas de ríos",
-      estilo: "Caza, pesca y recolección", periodo: DESDE_ANTES, botones: "caza artesanias organizacion conquista hoy" },
+      estilo: "Caza, pesca y recolección", periodo: DESDE_ANTES, botones: "caza artesanias organizacion hoy" },
     { id: "tehuelches", n: "Tehuelches", zona: "Patagonia, del río Negro al estrecho de Magallanes", territorio: "Meseta patagónica",
-      estilo: "Nómade, con caza y recolección", periodo: DESDE_ANTES, botones: "caza organizacion conquista hoy" },
+      estilo: "Nómade, con caza y recolección", periodo: DESDE_ANTES, botones: "caza organizacion hoy" },
     { id: "selknam", n: "Selk’nam", zona: "Isla Grande de Tierra del Fuego", territorio: "Interior de la isla",
-      estilo: "Nómade, con caza de guanacos y zorros", periodo: DESDE_ANTES, botones: "caza aldeas conquista hoy" },
+      estilo: "Nómade, con caza de guanacos y zorros", periodo: DESDE_ANTES, botones: "caza aldeas hoy" },
     { id: "yamanas", n: "Yámanas", zona: "Tierra del Fuego y canal Beagle", territorio: "Costas e islas del extremo sur",
       estilo: "Desplazamientos en canoa, caza marina y recolección",
-      periodo: "Presencia documentada antes de la llegada europea", botones: "vida transporte caza conquista hoy" }
+      periodo: "Presencia documentada antes de la llegada europea", botones: "vida transporte caza hoy" }
   ];
 
   var IMPERIOS = [
     { id: "mayas", n: "Mayas", zona: "Península de Yucatán y parte de Centroamérica",
       territorio: "Zonas selváticas con ciudades independientes", estilo: "Sedentario, con agricultura e intercambio",
-      periodo: "Apogeo entre 200 y 900 d. C.", botones: "ciudades riego organizacion creencias saberes conquista hoy" },
+      periodo: "Apogeo entre 200 y 900 d. C.", botones: "ciudades riego organizacion creencias saberes hoy" },
     { id: "aztecas", n: "Aztecas", zona: "Valle de México", territorio: "Lago Texcoco y su entorno",
-      estilo: "Urbano y agrícola, con mercados y cultivos en chinampas", periodo: "Imperio del siglo XV a 1521 d. C.", botones: "ciudades riego organizacion creencias saberes conquista hoy" },
+      estilo: "Urbano y agrícola, con mercados y cultivos en chinampas", periodo: "Imperio del siglo XV a 1521 d. C.", botones: "ciudades riego organizacion creencias saberes hoy" },
     { id: "incas", n: "Incas", zona: "Andes, del actual Ecuador al norte de Argentina y Chile",
       territorio: "Montañas y valles andinos", estilo: "Agrícola y pastoril, con cultivos en terrazas",
-      periodo: "Expansión y conquista del imperio entre los siglos XV y XVI", botones: "ciudades riego organizacion creencias saberes conquista hoy" }
+      periodo: "Expansión y conquista del imperio entre los siglos XV y XVI", botones: "ciudades riego organizacion creencias saberes hoy" }
   ];
 
   /* medidas tomadas del diseño (1920 x 905) */
