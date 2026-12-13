@@ -6,10 +6,11 @@
 <title>La Era de América</title>
 <meta name="description" content="Material multimedia interactivo: poblamiento de América, imperios y pueblos originarios. Taller de Diseño para la Educación, UAI.">
 <!-- ?v= cambia con cada actualización, para que el navegador no use una versión guardada -->
-<link rel="stylesheet" href="css/styles.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=14">
 <link rel="stylesheet" href="css/pueblos.css?v=13">
 <link rel="stylesheet" href="css/menu.css?v=3">
 <link rel="stylesheet" href="css/fichas.css?v=11">
+<link rel="stylesheet" href="css/secciones.css?v=5">
 </head>
 <body>
 
@@ -186,6 +187,7 @@
     <button type="button" class="nav-item" data-go="sur" style="--c: var(--c-sur)">3 · Pueblos del Sur</button>
     <button type="button" class="nav-item" aria-disabled="true" style="--c: var(--c-actividades)">Actividades<small>Se abren con las 3 monedas</small></button>
   </nav>
+  <p class="ui-tema" id="ui-tema" hidden><span></span><span aria-hidden="true"></span></p>
   <button class="ui ui--mute" id="ui-mute" aria-label="Silenciar sonido" aria-pressed="false" hidden>
     <img class="ico-default snd-si" src="assets/icons/sonido-si-default.svg?v=5" alt="">
     <img class="ico-active snd-si" src="assets/icons/sonido-si-active.svg?v=5" alt="">
@@ -194,8 +196,9 @@
   </button>
 </div>
 
-<script src="js/fichas.js?v=9"></script>
-<script src="js/app.js?v=20"></script>
+<script src="js/fichas.js?v=11"></script>
+<script src="js/secciones.js?v=6"></script>
+<script src="js/app.js?v=21"></script>
 <script src="js/menu.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>

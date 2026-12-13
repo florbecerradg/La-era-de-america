@@ -260,3 +260,13 @@ body { font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: ant
   .screen--titulo.is-active .titulo__main { animation: none; }
   .screen, .screen.is-active, .intro__img img, .intro__txt { transition-duration: .01s !important; transition-delay: 0s !important; }
 }
+
+/* nombre de la música que suena, al lado del botón de sonido */
+.ui-tema { position: absolute; left: 236px; bottom: 72px; z-index: 6; display: flex; width: 250px; height: 36px; margin: 0; overflow: hidden;
+  pointer-events: none; font: italic 400 18px/36px var(--serif-text); color: var(--oro); white-space: nowrap; text-shadow: 0 1px 4px #000;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.ui-tema[hidden] { display: none; }
+.ui-tema span { flex: none; padding-right: 48px; animation: tema-pasa 14s linear infinite; }
+@keyframes tema-pasa { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .ui-tema span { animation: none; } .ui-tema span + span { display: none; } }

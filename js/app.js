@@ -77,7 +77,18 @@
   }
 
   /* qué música le toca a cada pantalla (ninguna = null) */
+  var propias = {};                                  /* música de cada pueblo, declarada en sus pantallas */
   function pista(id) {
+    var d = byId[id] && byId[id].dataset;
+    if (d && d.pista) {
+      if (!propias[d.pista]) {
+        var a = new Audio(d.pista);
+        a.loop = true;
+        a.volume = 0;
+        propias[d.pista] = { audio: a, volumen: +d.volumen };
+      }
+      return propias[d.pista].audio;
+    }
     if (introIds.indexOf(id) !== -1 || id === "titulo" || id === "login" || id === "menu") return music;
     if (id === "sur" || id === "imperios" || (byId[id] && byId[id].dataset.group === "ficha")) return mapa;
     return null;
@@ -85,7 +96,10 @@
 
   function updateMusic(id) {
     var toca = pista(id);
-    [[music, 0.6], [mapa, 0.12]].forEach(function (par) {
+    var todas = [[music, 0.6], [mapa, 0.12]].concat(Object.keys(propias).map(function (k) {
+      return [propias[k].audio, propias[k].volumen];
+    }));
+    todas.forEach(function (par) {
       var audio = par[0];
       if (audio !== toca || muted) {
         if (!audio.paused) fade(audio, 0, FADE_OUT);   /* al volver retoma donde estaba */
@@ -109,6 +123,15 @@
     ui.mute.setAttribute("aria-disabled", sinMusica);
     ui.mute.setAttribute("aria-pressed", muted);
     ui.mute.setAttribute("aria-label", sinMusica ? "Esta pantalla no tiene música" : muted ? "Activar sonido" : "Silenciar sonido");
+    nombreDelTema(id);
+  }
+
+  /* al lado del botón de sonido, el nombre de lo que suena pasa como en una lista de reproducción */
+  var tema = document.getElementById("ui-tema");
+  function nombreDelTema(id) {
+    var cancion = !muted && byId[id] && byId[id].dataset.cancion;
+    tema.hidden = !cancion;
+    if (cancion) Array.prototype.forEach.call(tema.querySelectorAll("span"), function (s) { s.textContent = "♪ " + cancion; });
   }
 
   /* ---------- escalado ---------- */

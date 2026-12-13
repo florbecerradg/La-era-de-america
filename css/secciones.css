@@ -1,0 +1,86 @@
+/* ============ SECCIONES DE CADA PUEBLO ============ */
+/* medidas del diseño "BASE para secciones de cada pueblo" (1920 x 905) */
+.screen--seccion { background: var(--bg); overflow: hidden; }
+
+/* foto y puntos comparten un lienzo 16:9 centrado, así cada punto queda siempre sobre su objeto */
+.sec__escena { position: absolute; left: 0; top: 50%; width: 1920px; height: 1080px; translate: 0 -50%; }
+.sec__fondo { position: absolute; inset: 0; background: var(--bg) center / cover no-repeat; }
+.sec__escena--puntos { pointer-events: none; z-index: 1; }
+.sec__velo { position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(3, 3, 3, .88), rgba(3, 3, 3, .68) 28%, transparent 54%),
+  linear-gradient(transparent 70%, rgba(3, 3, 3, .65)); }
+.sec__velo--galeria { background: rgba(3, 3, 3, .78); }
+
+.sec { position: absolute; left: 0; top: var(--off); width: 1920px; height: 905px; pointer-events: none; z-index: 2; }
+.sec button { pointer-events: auto; }
+.sec__pueblo { position: absolute; left: var(--margen); top: 122px; margin: 0; font: 400 80px/96px var(--serif);
+  background: linear-gradient(175deg, #f3d491 20%, #c89443 80%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, .9)) drop-shadow(0 3px 4px rgba(0, 0, 0, .6)); }
+.sec__icono { position: absolute; left: var(--margen); top: 240px; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%;
+  border: 2px solid transparent; background: linear-gradient(#d7ac5e 28%, #b17f2d) padding-box, linear-gradient(#e9c377, #a87828) border-box;
+  box-shadow: inset 0 0 4px 1px rgba(62, 40, 8, .7), 0 4px 10px rgba(0, 0, 0, .55); }
+.sec__icono span { width: 46px; height: 40px; background: #1d140a;
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.sec__titulo { position: absolute; left: 294px; top: 244px; width: 470px; margin: 0; font: 700 28px/34px var(--serif); color: #fff; }
+.sec__texto { position: absolute; left: 294px; top: 290px; width: 440px; margin: 0; font: 400 21px/29px var(--serif-text); color: var(--ink);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .9); }
+.sec__volver { right: var(--margen); width: 210px; }
+
+/* flechas entre secciones: la primera no tiene "anterior" y la última no tiene "siguiente" */
+.sec__flecha { position: absolute; top: 429px; width: 48px; height: 62px; padding: 0; border: 0; background: none; cursor: pointer; }
+.sec__flecha--ant { left: var(--margen); }
+.sec__flecha--sig { right: var(--margen); }
+.sec__flecha svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .8)); }
+.sec__flecha path { fill: rgba(3, 3, 3, .35); stroke: #f0d08a; stroke-width: 3px; stroke-linejoin: round; transition: fill .25s; }
+.sec__flecha:hover path, .sec__flecha:focus-visible path { fill: #f0d08a; }
+
+/* punto para descubrir, igual que los marcadores del mapa: círculo oscuro con aro del color del pueblo.
+   Al posarse se rellena; al hacer clic queda fijo, con una cruz para cerrarlo */
+.sec__punto { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border-radius: 50%; cursor: pointer; outline: none;
+  pointer-events: auto; border: 3px solid var(--pc); background: rgba(3, 3, 3, .82); box-shadow: 0 3px 8px rgba(0, 0, 0, .55);
+  transition: scale .25s var(--ease), background .25s; }
+.sec__punto::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--pc); animation: sec-latido 2.4s ease-out infinite; }
+.sec__punto span::before, .sec__punto span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
+  border-radius: 7px; background: var(--pc); transition: width .25s, height .25s, margin .25s, rotate .25s var(--ease), background .25s; }
+.sec__punto:hover, .sec__punto:focus-visible { scale: 1.15; background: var(--pc); }
+.sec__punto:hover span::before, .sec__punto:hover span::after,
+.sec__punto:focus-visible span::before, .sec__punto:focus-visible span::after { background: #fff; }
+.sec__punto.fijo { background: var(--pc); border-color: #fff; }
+.sec__punto.fijo::after { display: none; }
+.sec__punto.fijo span::before, .sec__punto.fijo span::after { width: 22px; height: 4px; margin: -2px 0 0 -11px; background: #fff; rotate: 45deg; }
+.sec__punto.fijo span::after { rotate: -45deg; }
+@keyframes sec-latido { from { scale: 1; opacity: .55; } 70%, to { scale: 1.55; opacity: 0; } }
+
+/* cartel emergente con esquinas cortadas y brillo del color del pueblo */
+.sec__cartel { position: absolute; width: 300px; z-index: 2; opacity: 0; visibility: hidden; translate: 0 12px;
+  filter: drop-shadow(0 0 14px var(--pc)); transition: opacity .25s, translate .3s var(--ease), visibility 0s .25s; }
+.sec__cartel.abierto { opacity: 1; visibility: visible; translate: 0 0; pointer-events: auto; transition: opacity .25s, translate .3s var(--ease); }
+.sec__cartel > div { padding: 2px; background: var(--pc);
+  clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px); }
+.sec__cartel h4, .sec__cartel p { margin: 0; background: rgba(12, 8, 6, .94); padding: 0 22px; }
+.sec__cartel h4 { padding-top: 16px; font: 400 26px/30px var(--serif); color: var(--pc);
+  clip-path: polygon(19px 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 0 100%, 0 19px); }
+.sec__cartel p { padding-top: 6px; padding-bottom: 18px; font: 400 18px/24px var(--serif-text); color: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 19px), calc(100% - 19px) 100%, 19px 100%, 0 calc(100% - 19px)); }
+.sec__lineas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.sec__lineas line { stroke: var(--pc); stroke-width: 3px; opacity: 0; transition: opacity .25s; }
+.sec__lineas line.abierto { opacity: 1; }
+
+/* galería de "Su vida hoy" */
+.sec__foto { position: absolute; width: 450px; height: 285px; margin: 0; display: grid; place-items: center; overflow: hidden;
+  border: 3px solid var(--pc); background: #16100c; box-shadow: 0 10px 24px rgba(0, 0, 0, .6); }
+.sec__foto span { font: italic 400 20px/1 var(--serif-text); color: var(--ink-soft); }
+.sec__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.sec__foto figcaption { position: absolute; left: 0; bottom: 0; padding: 2px 8px; font: 400 11px/14px var(--serif-text); color: #fff; background: rgba(3, 3, 3, .7); }
+
+/* después del fundido a negro aparecen la foto, los textos y los botones */
+.screen--seccion.is-active .sec > * { animation: sec-entra .6s var(--ease) .35s both; }
+.screen--seccion.is-active .sec__punto, .screen--seccion.is-active .sec__foto { animation: sec-aparece .5s ease .8s both; }
+@keyframes sec-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes sec-aparece { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen--seccion.is-active .sec > *, .screen--seccion.is-active .sec__punto, .screen--seccion.is-active .sec__foto { animation-duration: .01s !important; animation-delay: 0s !important; }
+  .sec__punto::after { animation: none; }
+}

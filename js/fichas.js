@@ -141,7 +141,7 @@
   var reloj;
   document.addEventListener("click", function (e) {
     var c = e.target.closest(".fm__circulo");
-    if (!c) return;
+    if (!c || c.dataset.fade) return;                /* los que ya tienen sección navegan solos */
     var aviso = c.closest(".fm").querySelector(".fm__aviso");
     aviso.textContent = c.getAttribute("aria-label") + " · Próximamente";
     aviso.classList.add("on");
