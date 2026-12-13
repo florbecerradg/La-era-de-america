@@ -15,47 +15,56 @@ var Z = [
     r:[[[-66.3,-24.3],[-65.6,-25.2],[-65.5,-26.8],[-65.9,-28.4],[-66.2,-29.6],[-67.3,-30.7],[-68.8,-30.6],[-69.4,-29],[-68.6,-27.2],[-67.6,-25.5],[-66.8,-24.4]],[[-71.4,-27],[-69.6,-26.8],[-69.5,-28.5],[-69.9,-30],[-70.3,-31.9],[-71.7,-32.1],[-71.5,-29.5]]],
     m:[[-67.5,-27.8],[-70.8,-29.6]],
     donde:'Noroeste argentino (valles Calchaquíes, Catamarca, La Rioja, norte de San Juan) y Norte Chico de Chile, de Copiapó a Choapa.',
-    dato:'Vivían a ambos lados de los Andes y compartían la lengua cacán.' },
+    dato:'Vivían a ambos lados de los Andes y compartían la lengua cacán.',
+    texto:'Eran un pueblo originario del <strong>noroeste</strong> de lo que hoy es la Argentina. Vivían en aldeas entre cerros, cultivaban maíz y zapallo, y usaban lana de llama para tejer su ropa.' },
   { n:'Huarpes', c:'#9a74c9',
     r:[[[-69.6,-30.2],[-68.3,-30.2],[-67.5,-31.2],[-66.5,-32],[-65.4,-32.5],[-65.6,-33.6],[-67,-34.6],[-69.6,-34.8],[-70,-33.5],[-70,-31.5]]],
     m:[[-68.3,-32.8]],
     donde:'Cuyo: del río Jáchal al río Diamante, y de los Andes al valle de Conlara.',
-    dato:'Su centro eran las lagunas de Guanacache. Hablaban allentiac y millcayac.' },
+    dato:'Su centro eran las lagunas de Guanacache. Hablaban allentiac y millcayac.',
+    texto:'Eran un pueblo originario de <strong>Cuyo</strong>, una región donde llovía poco. Vivían en casas de piedra o excavadas en parte en la tierra, y llevaban agua de los ríos por canales para regar sus cultivos de maíz y zapallo.' },
   { n:'Comechingones', c:'#d98aa8',
     r:[[[-64.9,-29.7],[-64,-30.1],[-63.9,-31.4],[-64.1,-32.8],[-64.7,-33.4],[-65.5,-33],[-65.6,-32.2],[-65.4,-31],[-65.3,-30.2]]],
     m:[[-64.7,-31.6]],
     donde:'Sierras de Córdoba y norte de San Luis.',
-    dato:'Se dividían en dos grupos: hênîa al norte y kâmîare al sur.' },
+    dato:'Se dividían en dos grupos: hênîa al norte y kâmîare al sur.',
+    texto:'Eran un pueblo originario de las sierras de lo que hoy son <strong>Córdoba y San Luis</strong>. Vivían en aldeas, cultivaban maíz, zapallo y maní, y criaban llamas.' },
   { n:'Guaraníes', c:'#86bd3f',
     r:[[[-57.6,-20],[-55.5,-20.6],[-53,-22],[-51,-22.7],[-47.5,-23.4],[-46,-24],[-48.5,-26],[-48.8,-28.5],[-50.5,-30.5],[-52.3,-32.2],[-53.6,-32.6],[-55.5,-31.4],[-57.4,-30.4],[-58.5,-28.5],[-58.7,-27.3],[-57.9,-25.8],[-57.7,-24],[-57.9,-22]],[[-64.3,-18.3],[-63,-18.5],[-62.9,-20.5],[-63.3,-22],[-64.3,-22.2],[-64.7,-20]],[[-59.7,-32.9],[-58.4,-33],[-58.3,-34.3],[-58.9,-34.4],[-59.8,-33.7]]],
     m:[[-53,-26],[-63.8,-20.2],[-59,-33.7]],
     donde:'Paraguay, noreste argentino, sur de Brasil, norte de Uruguay, delta del Paraná y este de Bolivia (chiriguanos).',
-    dato:'Habitaban las selvas junto a los ríos Paraná, Paraguay y Uruguay.' },
+    dato:'Habitaban las selvas junto a los ríos Paraná, Paraguay y Uruguay.',
+    texto:'Eran un pueblo originario que vivía entre <strong>selvas y ríos</strong>, en zonas de lo que hoy son la Argentina y otros países vecinos. Cultivaban mandioca y maíz, pescaban desde canoas y hacían música con flautas, tambores y maracas.' },
   { n:'Qom (tobas)', c:'#e8b84a',
     r:[[[-64.2,-22.6],[-63,-22.5],[-61.5,-23.4],[-59.3,-23.6],[-57.8,-24.3],[-58,-25.3],[-58.4,-26.8],[-59.2,-28.5],[-60.2,-29.5],[-61.5,-28.5],[-62,-26.5],[-63,-25],[-64,-23.8]]],
     m:[[-60.5,-26.5]],
     donde:'Gran Chaco, a lo largo de los ríos Bermejo y Pilcomayo.',
-    dato:'En el siglo XVII incorporaron el caballo.' },
+    dato:'En el siglo XVII incorporaron el caballo.',
+    texto:'Eran un pueblo originario de la <strong>región chaqueña</strong>. Pescaban con grandes redes en los ríos, cazaban animales como vizcachas y patos, y preparaban harina con frutos del algarrobo.' },
   { n:'Wichís', c:'#4fb3a0',
     r:[[[-64.6,-21.2],[-63.3,-21],[-62,-21.8],[-60.8,-23],[-61.3,-24.2],[-62.6,-24.8],[-64,-24.2],[-64.7,-23]]],
     m:[[-62.8,-22.7]],
     donde:'Oeste del Chaco, entre los ríos Pilcomayo y Bermejo, en Argentina y Bolivia.',
-    dato:'En Bolivia se los conoce como weenhayek.' },
+    dato:'En Bolivia se los conoce como weenhayek.',
+    texto:'Eran un pueblo originario de los bosques y las orillas de los ríos del <strong>Chaco</strong>. Se alimentaban de lo que cazaban, pescaban y recolectaban, y tejían canastos y telas con las fibras de una planta llamada chaguar.' },
   { n:'Tehuelches', c:'#6f9fd8',
     r:[[[-71.4,-40],[-68.5,-38.9],[-66,-39.8],[-62.8,-40.5],[-63.5,-42.5],[-64.5,-44.5],[-65.5,-47],[-67,-49.5],[-68.3,-52.3],[-69.5,-52.6],[-70.8,-53.2],[-71.3,-53.7],[-72.5,-52.5],[-72.6,-50.5],[-72.3,-48],[-71.9,-46],[-71.7,-44],[-71.7,-42]]],
     m:[[-69,-46]],
     donde:'Patagonia, desde los ríos Negro y Limay hasta el estrecho de Magallanes, en Argentina y Chile.',
-    dato:'Eran nómadas y cazaban guanacos. Las fuentes no coinciden en si llegaban a la región pampeana.' },
+    dato:'Eran nómadas y cazaban guanacos. Las fuentes no coinciden en si llegaban a la región pampeana.',
+    texto:'Eran un pueblo originario de la <strong>Patagonia</strong>. Se trasladaban en grupos por la meseta para cazar guanacos y ñandúes, y también recolectaban raíces para comer.' },
   { n:"Selk'nam", c:'#f08a5d',
     r:[[[-70.6,-52.6],[-68.4,-52.4],[-67.3,-53.9],[-66.6,-54.5],[-67.8,-54.6],[-69.5,-54.4],[-70.8,-54],[-70.6,-53.2]]],
     m:[[-68.9,-53.5]],
     donde:'Norte y centro de la Isla Grande de Tierra del Fuego, en Argentina y Chile.',
-    dato:'Cazaban guanacos en grupo. También se los llamó onas.' },
+    dato:'Cazaban guanacos en grupo. También se los llamó onas.',
+    texto:'Eran un pueblo originario del interior de la Isla Grande de <strong>Tierra del Fuego</strong>. Cazaban guanacos con arco y flecha y usaban sus pieles para hacer mantos y refugios que los protegían del frío.' },
   { n:'Yámanas', c:'#f4dfc8',
     r:[[[-71.9,-54.3],[-70,-54.7],[-68.5,-54.75],[-67,-54.85],[-66.2,-55],[-66.2,-55.7],[-67.2,-56],[-68.5,-56.1],[-70.5,-55.6],[-72.1,-54.9]]],
     m:[[-68.6,-55.35]],
     donde:'Canal Beagle e islas hasta el cabo de Hornos.',
-    dato:'Eran canoeros: cazaban lobos marinos y aves, y recolectaban moluscos.' }
+    dato:'Eran canoeros: cazaban lobos marinos y aves, y recolectaban moluscos.',
+    texto:'Eran un pueblo originario de las costas e islas del <strong>extremo sur</strong>. Se movían entre las islas en canoas hechas con corteza de árbol, cazaban lobos marinos y juntaban mariscos para comer.' }
 ];
 
   /* medidas sobre el lienzo de 1920 x 905 de la maqueta */
@@ -107,19 +116,32 @@ var Z = [
   function menuDe(z) {
     return "p-" + z.n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(" ")[0].replace(/[^a-z]/g, "");
   }
-  function conocer(z) {                                  /* botón al ganar el juego de rascar */
-    return '<button type="button" class="sur__btn" data-fade="' + menuDe(z) + '">Conocer más</button>';
+  function mas(z) {                                      /* botón "+" de la placa: abre el menú del pueblo */
+    var claro = z.c === "#f4dfc8" ? ' style="--signo:#0b0807;--encima:#fff"' : "";
+    return '<button type="button" class="sur__mas" data-fade="' + menuDe(z) + '" aria-label="Ir al menú de ' + z.n.replace("'", "&#39;") + '"' + claro + '>' +
+      '<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 14v28M14 28h28"/></svg></button>';
   }
 
   /* explorando: clic en la zona o en el "+" abre el menú del pueblo.
      En pantalla táctil, el primer toque muestra la ficha y el segundo abre el menú. */
   var tocando = false, desde = 0;
   document.addEventListener("pointerdown", function (e) { tocando = e.pointerType === "touch"; }, true);
+  var pendiente;
+  function asomar(i, ancla) {
+    clearTimeout(pendiente);
+    if (modo === "explorar" && activo !== null && activo !== i && !tocando) {
+      pendiente = setTimeout(function () { mostrar(i, ancla); }, 220);
+    } else mostrar(i, ancla);
+  }
+  function quitar() { clearTimeout(pendiente); }
   function elegir(i, ancla) {
     if (modo !== "explorar") return;
-    if (activo !== i) { mostrar(i, ancla); return; }
-    if (tocando && Date.now() - desde < 500) return;
-    tocando = false;
+    quitar();
+    if (tocando) {
+      if (activo !== i) { mostrar(i, ancla); return; }
+      if (Date.now() - desde < 500) return;
+      tocando = false;
+    }
     if (window.eraIr) window.eraIr(menuDe(Z[i]));
   }
 
@@ -142,7 +164,7 @@ var Z = [
     ficha.classed("abierta", false);
     var z = Z[i];
     trazarGuia(ancla, z.c, function () {
-      abrirFicha("<h3>" + z.n + "</h3><p>" + z.donde + "</p><p><em>" + z.dato + "</em></p><p><em>Ubicación aproximada.</em></p>" + foto(z), z.c);
+      abrirFicha("<h3>" + z.n + "</h3>" + '<div class="sur__texto"><p>' + z.texto + "</p></div>" + foto(z) + mas(z), z.c);
     });
   }
   function ocultar() {
@@ -217,9 +239,10 @@ var Z = [
     capaCubierta.transition().duration(900).attr("opacity", 0).on("end", function () { capaCubierta.style("display", "none"); });
     ficha.classed("abierta", false);
     trazarGuia(z.centros[0], z.c, function () {
-      abrirFicha("<h3>¡Lo lograste!</h3><p><strong>" + z.n + "</strong></p><p>" + z.donde + "</p><p><em>" + z.dato + "</em></p>" +
-        '<div><button type="button" class="sur__btn" id="sur-otra">Jugar de nuevo</button>' + conocer(z) + '</div>', z.c);
-      document.getElementById("sur-otra").onclick = function () { empezar(i); };
+      abrirFicha('<div class="sur__logro"><p><strong>¡Lo lograste!</strong></p><p>encontraste a los</p></div>' +
+        '<h3' + (z.n.length > 10 ? ' class="largo"' : '') + '>' + z.n + '</h3>' +
+        '<div class="sur__texto"><p>' + z.texto + '</p></div>' +
+        foto(z) + mas(z), z.c);
     });
   }
 
@@ -245,14 +268,29 @@ var Z = [
     Z.forEach(function (z, i) {
       z.d.forEach(function (d, k) {
         capaZonas.append("path").attr("class", "sur__zona").attr("data-i", i).attr("d", d).attr("fill", z.c).attr("fill-opacity", 0.62)
-          .on("pointerenter", function () { mostrar(i, z.centros[k]); })
+          .on("pointerenter", function () { asomar(i, z.centros[k]); })
+          .on("pointerleave", quitar)
           .on("click", function () { elegir(i, z.centros[k]); });
       });
     });
   }
 
   /* ---------- armado del mapa ---------- */
+  /* islas que no van en este mapa: Juan Fernández (frente a Chile) y Georgias del Sur */
+  function limpiar(topo, obj) {
+    function fuera(arcs) {
+      var g = d3.geoCentroid(topojson.feature(topo, { type: "Polygon", arcs: arcs }));
+      return (g[0] < -76.5 && g[1] > -40 && g[1] < -20) || (g[0] > -40 && g[0] < -25 && g[1] < -50);
+    }
+    obj.geometries.forEach(function (g) {
+      if (g.type === "MultiPolygon") g.arcs = g.arcs.filter(function (a) { return !fuera(a); });
+      else if (g.type === "Polygon" && fuera(g.arcs)) { g.type = "MultiPolygon"; g.arcs = []; }
+    });
+  }
+
   function armar(mundo, arg) {
+    limpiar(mundo, mundo.objects.countries);
+    limpiar(arg, arg.objects.arg);
     var paises = topojson.feature(mundo, mundo.objects.countries);
     tierraD = paises.features
       .filter(function (f) { return ["032", "068", "076", "152", "600", "858", "238", "604"].indexOf(f.id) !== -1; })
@@ -296,10 +334,11 @@ var Z = [
     Z.forEach(function (z, i) {
       z.m.forEach(function (pt) {
         var p = proj(pt);
-        var ver = function () { mostrar(i, p); };
+        var ver = function () { asomar(i, p); };
         var g = capaMarcas.append("g").attr("class", "sur__marca").attr("tabindex", 0).attr("role", "button").attr("aria-label", z.n)
           .attr("data-i", i).style("--c", z.c)
           .on("pointerenter focus", ver)
+          .on("pointerleave", quitar)
           .on("click", function () { elegir(i, p); });
         g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 12).attr("fill", "#030303").attr("stroke", z.c).attr("stroke-width", 2);
         g.append("text").attr("x", p[0]).attr("y", p[1] + 5).attr("text-anchor", "middle").attr("font-size", 15).attr("font-weight", 700).attr("fill", z.c).text(i + 1);
