@@ -79,7 +79,7 @@
   /* qué música le toca a cada pantalla (ninguna = null) */
   function pista(id) {
     if (introIds.indexOf(id) !== -1 || id === "titulo" || id === "login" || id === "menu") return music;
-    if (id === "sur" || id === "imperios") return mapa;
+    if (id === "sur" || id === "imperios" || (byId[id] && byId[id].dataset.group === "ficha")) return mapa;
     return null;
   }
 

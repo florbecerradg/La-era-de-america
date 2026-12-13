@@ -45,15 +45,19 @@
 /* círculos: 1 columna + 2 medianiles = 138 px */
 .fm__nodo { position: absolute; width: 138px; height: 138px; }
 .fm__circulo { display: grid; place-items: center; width: 138px; height: 138px; padding: 0; border-radius: 50%; cursor: pointer; outline: none;
-  opacity: 0; border: 2.5px solid #a87a30; background: linear-gradient(170deg, #e0b364, #b07f2f);
-  box-shadow: inset 0 0 0 4px rgba(255, 226, 160, .45), inset 0 0 0 6px rgba(120, 82, 24, .35), 0 7px 15px rgba(0, 0, 0, .55);
+  opacity: 0; border: 4px solid transparent;
+  /* aro en degradé y centro hundido, como el botón del diseño */
+  background: linear-gradient(#d7ac5e 28%, #b17f2d) padding-box, linear-gradient(#e9c377, #a87828) border-box;
+  box-shadow: inset 0 0 6px 1px rgba(62, 40, 8, .75), 0 7px 15px rgba(0, 0, 0, .55);
   transition: box-shadow .3s, filter .3s, scale .3s var(--ease); }
 .fm__circulo span { width: 98px; height: 82px; background: #1d140a;
   -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-position: center; mask-position: center; }
+/* medidas propias de "Saberes y creaciones": un poco más chico y subido */
+.fm__circulo span[data-icono="saberes"] { width: 93px; height: 75px; translate: 0 -8px; }
 /* al posarse, el botón se ilumina */
 .fm__circulo:hover, .fm__circulo:focus-visible { filter: brightness(1.18) saturate(1.15); scale: 1.07;
-  box-shadow: inset 0 0 0 4px rgba(255, 240, 196, .8), inset 0 0 0 6px rgba(190, 132, 40, .5),
+  box-shadow: inset 0 0 6px 1px rgba(62, 40, 8, .6),
               0 0 0 4px rgba(250, 208, 120, .45), 0 0 36px 11px rgba(250, 190, 80, .7); }
 .fm__nombre { position: absolute; left: -15px; width: 168px; top: 156px; text-align: center; text-wrap: balance; opacity: 0;
   font: 700 21px/23px var(--serif); color: #efca80; text-shadow: 0 2px 6px rgba(0, 0, 0, .85); }
