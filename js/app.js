@@ -39,6 +39,11 @@
   music.loop = true;
   music.volume = 0.6;
 
+  /* música de los mapas interactivos, muy baja */
+  var mapa = new Audio("assets/audio/mapa.mp3");
+  mapa.loop = true;
+  mapa.volume = 0;
+
   /* efecto: whoosh cuando aparece el título */
   var whoosh = new Audio("assets/audio/sfx/whoosh-titulo.mp3");
   whoosh.preload = "auto";
@@ -71,18 +76,39 @@
     if (p && p.catch) p.catch(function () {});
   }
 
+  /* qué música le toca a cada pantalla (ninguna = null) */
+  function pista(id) {
+    if (introIds.indexOf(id) !== -1 || id === "titulo" || id === "login" || id === "menu") return music;
+    if (id === "sur" || id === "imperios") return mapa;
+    return null;
+  }
+
   function updateMusic(id) {
-    var withMusic = introIds.indexOf(id) !== -1 || id === "titulo" || id === "login" || id === "menu";
-    if (!withMusic || muted) {
-      if (!music.paused) fade(music, 0, FADE_OUT);   /* al volver al menú retoma donde estaba */
-      return;
-    }
-    if (music.paused) {                              /* sigue sin cortarse entre pantallas */
-      music.volume = 0;
-      var p = music.play();
-      if (p && p.catch) p.catch(function () {});
-    }
-    fade(music, 0.6, FADE_IN);                       /* también frena un fade out a medias */
+    var toca = pista(id);
+    [[music, 0.6], [mapa, 0.12]].forEach(function (par) {
+      var audio = par[0];
+      if (audio !== toca || muted) {
+        if (!audio.paused) fade(audio, 0, FADE_OUT);   /* al volver retoma donde estaba */
+        return;
+      }
+      if (audio.paused) {                              /* sigue sin cortarse entre pantallas */
+        audio.volume = 0;
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      fade(audio, par[1], FADE_IN);                    /* también frena un fade out a medias */
+    });
+    iconoSonido(id);
+  }
+
+  /* el icono muestra "sin sonido" si se silenció o si la pantalla no tiene música */
+  function iconoSonido(id) {
+    var sinMusica = !pista(id);
+    ui.mute.classList.toggle("is-muted", muted || sinMusica);
+    ui.mute.classList.toggle("sin-musica", sinMusica);
+    ui.mute.setAttribute("aria-disabled", sinMusica);
+    ui.mute.setAttribute("aria-pressed", muted);
+    ui.mute.setAttribute("aria-label", sinMusica ? "Esta pantalla no tiene música" : muted ? "Activar sonido" : "Silenciar sonido");
   }
 
   /* ---------- escalado ---------- */
@@ -99,12 +125,18 @@
   fit();
 
   /* ---------- navegación ---------- */
+  function cargarFondo(id) {                          /* las fotos se piden recién al usarlas */
+    var f = byId[id] && byId[id].querySelector("[data-fondo]");
+    if (f && !f.style.backgroundImage) f.style.backgroundImage = "url(" + f.dataset.fondo + ")";
+  }
+
   function go(id, opts) {
     if (!byId[id] || id === current) return;
     opts = opts || {};
     if (current && !opts.back) history.push(current);
     if (current) byId[current].classList.remove("is-active");
     current = id;
+    cargarFondo(id);
     byId[id].classList.add("is-active");
     updateMusic(id);
     updateSfx(id);
@@ -118,7 +150,8 @@
     ui.prev.hidden = !inIntro || id === introIds[0];
     ui.dots.hidden = !inIntro;
     ui.mute.hidden = id === "inicio";
-    ui.menu.hidden = inIntro || ["inicio", "titulo", "login"].indexOf(id) !== -1;   /* aparece al llegar al menú principal */
+    /* aparece al llegar al menú principal; en los menús de pueblos e imperios ese lugar es del botón Volver */
+    ui.menu.hidden = inIntro || ["inicio", "titulo", "login"].indexOf(id) !== -1;
     /* si se llega al menú principal sin pasar por el logeo, entra como invitado */
     var jugador = document.getElementById("menu-player");
     if (id === "menu" && !jugador.textContent) { byId.menu.classList.add("is-guest"); jugador.textContent = "Modo invitado"; }
@@ -151,6 +184,8 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-go]");
     if (t) { go(t.dataset.go); return; }
+    var f = e.target.closest("[data-fade]");
+    if (f) fadeTo(f.dataset.fade);
   });
   /* ---------- logeo: apodo o invitado ---------- */
   var nickInput = document.getElementById("nick");
@@ -159,19 +194,25 @@
   try { nickInput.value = localStorage.getItem("era-nick") || ""; } catch (err) {}
 
   var stageFade = document.getElementById("fundido");
-  var entering = false;
-  function enter(nick) {                              /* nick vacío = invitado */
-    if (entering) return;                             /* evita doble clic durante el fundido */
-    entering = true;
-    menu.classList.toggle("is-guest", !nick);
-    player.textContent = nick ? "Jugador: " + nick : "Modo invitado";
+  var fundiendo = false;
+  function fadeTo(id) {
+    if (fundiendo || !byId[id] || id === current) return;   /* evita doble clic durante el fundido */
+    fundiendo = true;
+    cargarFondo(id);
     stageFade.classList.add("is-on");
     setTimeout(function () {
       stage.classList.add("en-fundido");
-      go("menu");
+      go(id);
       stageFade.classList.remove("is-on");
-      setTimeout(function () { stage.classList.remove("en-fundido"); entering = false; }, 500);
+      setTimeout(function () { stage.classList.remove("en-fundido"); fundiendo = false; }, 500);
     }, 500);
+  }
+  window.eraIr = fadeTo;                              /* lo usa el mapa de pueblos */
+  function enter(nick) {                              /* nick vacío = invitado */
+    if (fundiendo) return;
+    menu.classList.toggle("is-guest", !nick);
+    player.textContent = nick ? "Jugador: " + nick : "Modo invitado";
+    fadeTo("menu");
   }
   document.getElementById("login-form").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -186,6 +227,7 @@
     if (e.target.closest && e.target.closest("input, form, .login__guest")) return;  /* dejar escribir */
     /* Enter o espacio sobre un control: lo activa el propio botón */
     if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest(".ui")) return;
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("button:not([data-go])")) return;
     var t = e.target.closest && e.target.closest("[data-go]");
     if ((e.key === "Enter" || e.key === " ") && t) { e.preventDefault(); go(t.dataset.go); return; }
     if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
@@ -196,10 +238,8 @@
   ui.skip.addEventListener("click", function () { go("titulo"); });
   ui.mute.addEventListener("click", function (e) {
     e.stopPropagation();
+    if (!pista(current)) return;
     muted = !muted;
-    ui.mute.classList.toggle("is-muted", muted);
-    ui.mute.setAttribute("aria-pressed", muted);
-    ui.mute.setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar sonido");
     updateMusic(current);
     if (muted && !whoosh.paused) fade(whoosh, 0, FADE_OUT);
   });

@@ -103,8 +103,33 @@ var Z = [
       .on("end", alTerminar);
   }
 
+  /* acceso al menú de cada pueblo (las pantallas las arma fichas.js) */
+  function menuDe(z) {
+    return "p-" + z.n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(" ")[0].replace(/[^a-z]/g, "");
+  }
+  function conocer(z) {                                  /* botón al ganar el juego de rascar */
+    return '<button type="button" class="sur__btn" data-fade="' + menuDe(z) + '">Conocer más</button>';
+  }
+
+  /* explorando: clic en la zona o en el "+" abre el menú del pueblo.
+     En pantalla táctil, el primer toque muestra la ficha y el segundo abre el menú. */
+  var tocando = false, desde = 0;
+  document.addEventListener("pointerdown", function (e) { tocando = e.pointerType === "touch"; }, true);
+  function elegir(i, ancla) {
+    if (modo !== "explorar") return;
+    if (activo !== i) { mostrar(i, ancla); return; }
+    if (tocando && Date.now() - desde < 500) return;
+    tocando = false;
+    if (window.eraIr) window.eraIr(menuDe(Z[i]));
+  }
+
   /* ---------- explorar ---------- */
+  /* foto al pie de la placa: assets/img/pueblos/<pueblo>1.jpg (si no existe, no se muestra) */
+  function foto(z) {
+    return '<img class="sur__foto" src="assets/img/pueblos/' + menuDe(z).slice(2) + '1.jpg" alt="' + z.n.replace("'", "&#39;") + '" onerror="this.remove()">';
+  }
   function pintar(i) {
+    capaMarcas.selectAll(".sur__marca").classed("mas", function () { return i !== null && +this.dataset.i === i; });
     capaZonas.selectAll(".sur__zona").attr("fill-opacity", function () {
       return i === null ? 0.62 : +this.dataset.i === i ? 0.95 : 0.2;
     });
@@ -112,11 +137,12 @@ var Z = [
   function mostrar(i, ancla) {
     if (modo !== "explorar" || activo === i) return;
     activo = i;
+    desde = Date.now();
     pintar(i);
     ficha.classed("abierta", false);
     var z = Z[i];
     trazarGuia(ancla, z.c, function () {
-      abrirFicha("<h3>" + z.n + "</h3><p>" + z.donde + "</p><p><em>" + z.dato + "</em></p><p><em>Ubicación aproximada.</em></p>", z.c);
+      abrirFicha("<h3>" + z.n + "</h3><p>" + z.donde + "</p><p><em>" + z.dato + "</em></p><p><em>Ubicación aproximada.</em></p>" + foto(z), z.c);
     });
   }
   function ocultar() {
@@ -192,7 +218,7 @@ var Z = [
     ficha.classed("abierta", false);
     trazarGuia(z.centros[0], z.c, function () {
       abrirFicha("<h3>¡Lo lograste!</h3><p><strong>" + z.n + "</strong></p><p>" + z.donde + "</p><p><em>" + z.dato + "</em></p>" +
-        '<div><button type="button" class="sur__btn" id="sur-otra">Jugar de nuevo</button></div>', z.c);
+        '<div><button type="button" class="sur__btn" id="sur-otra">Jugar de nuevo</button>' + conocer(z) + '</div>', z.c);
       document.getElementById("sur-otra").onclick = function () { empezar(i); };
     });
   }
@@ -213,12 +239,14 @@ var Z = [
     capaZonas.selectAll("*").remove();
     capaCubierta.interrupt().attr("opacity", 1).style("display", "none");
     capaMarcas.style("display", jugando ? "none" : null);
+    capaMarcas.selectAll(".sur__marca").classed("mas", false);
     ficha.classed("abierta", false);
     if (jugando) { empezar(0); return; }
     Z.forEach(function (z, i) {
       z.d.forEach(function (d, k) {
         capaZonas.append("path").attr("class", "sur__zona").attr("data-i", i).attr("d", d).attr("fill", z.c).attr("fill-opacity", 0.62)
-          .on("pointerenter click", function () { mostrar(i, z.centros[k]); });
+          .on("pointerenter", function () { mostrar(i, z.centros[k]); })
+          .on("click", function () { elegir(i, z.centros[k]); });
       });
     });
   }
@@ -270,9 +298,12 @@ var Z = [
         var p = proj(pt);
         var ver = function () { mostrar(i, p); };
         var g = capaMarcas.append("g").attr("class", "sur__marca").attr("tabindex", 0).attr("role", "button").attr("aria-label", z.n)
-          .on("pointerenter click focus", ver);
+          .attr("data-i", i).style("--c", z.c)
+          .on("pointerenter focus", ver)
+          .on("click", function () { elegir(i, p); });
         g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 12).attr("fill", "#030303").attr("stroke", z.c).attr("stroke-width", 2);
         g.append("text").attr("x", p[0]).attr("y", p[1] + 5).attr("text-anchor", "middle").attr("font-size", 15).attr("font-weight", 700).attr("fill", z.c).text(i + 1);
+        g.append("path").attr("class", "sur__signo").attr("d", "M" + (p[0] - 7) + " " + p[1] + "h14M" + p[0] + " " + (p[1] - 7) + "v14");
       });
     });
 

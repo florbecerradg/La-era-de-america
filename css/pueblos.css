@@ -21,6 +21,13 @@
 .sur__zona, .sur__marca { cursor: pointer; outline: none; }
 .sur__zona { transition: fill-opacity .35s; }
 .sur__marca:focus-visible circle { stroke-width: 5px; }
+/* al posarse, el número se transforma en un "+" */
+.sur__marca circle { transition: fill .25s, r .25s var(--ease); }
+.sur__marca text, .sur__signo { transform-box: fill-box; transform-origin: center; transition: opacity .25s, rotate .35s var(--ease), scale .35s var(--ease); }
+.sur__signo { fill: none; stroke: #030303; stroke-width: 3.5px; stroke-linecap: round; opacity: 0; rotate: -90deg; scale: .3; pointer-events: none; }
+.sur__marca.mas circle { fill: var(--c); r: 16px; }
+.sur__marca.mas text { opacity: 0; rotate: 90deg; scale: .3; }
+.sur__marca.mas .sur__signo { opacity: 1; rotate: 0deg; scale: 1; }
 
 /* ficha: columnas 11 a 15 (492 px) */
 .sur__ficha { position: absolute; left: 1239px; top: 108px; width: 492px; height: 632px; overflow: hidden; z-index: 1;
@@ -35,6 +42,10 @@
 .sur__ficha.abierta > :nth-child(3) { transition-delay: .4s; }
 .sur__ficha.abierta > :nth-child(4) { transition-delay: .5s; }
 .sur__ficha.abierta > :nth-child(5) { transition-delay: .6s; }
+/* foto del pueblo al pie de la placa: ocupa el lugar que deja el texto */
+.sur__ficha:has(.sur__foto) { display: flex; flex-direction: column; padding-bottom: 24px; }
+.sur__ficha .sur__foto { flex: 1 1 0; min-height: 0; max-height: 280px; width: 100%; margin-top: auto; object-fit: cover; }
+.sur__ficha p + .sur__foto { margin-top: auto; }
 .sur__ficha h3 { font: 700 40px/1.15 var(--serif); letter-spacing: .08em; text-transform: uppercase; color: var(--c, var(--oro)); }
 .sur__ficha p { margin-top: 18px; }
 .sur__ficha em { display: block; color: var(--ink-soft); }

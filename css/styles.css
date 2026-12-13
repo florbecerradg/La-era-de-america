@@ -92,6 +92,7 @@ body { font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: ant
 .ui--mute { left: 187px; bottom: 72px; width: 36px; height: 36px; padding: 0; }
 .ui--mute .snd-no, .ui--mute.is-muted .snd-si { display: none; }
 .ui--mute.is-muted .snd-no { display: block; }
+.ui--mute.sin-musica { cursor: default; }
 .ui--mute { transition: transform .2s; }
 .ui--mute:hover, .ui--mute:focus-visible { transform: scale(1.25); }
 

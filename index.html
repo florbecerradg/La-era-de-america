@@ -6,9 +6,10 @@
 <title>La Era de América</title>
 <meta name="description" content="Material multimedia interactivo: poblamiento de América, imperios y pueblos originarios. Taller de Diseño para la Educación, UAI.">
 <!-- ?v= cambia con cada actualización, para que el navegador no use una versión guardada -->
-<link rel="stylesheet" href="css/styles.css?v=12">
-<link rel="stylesheet" href="css/pueblos.css?v=6">
+<link rel="stylesheet" href="css/styles.css?v=13">
+<link rel="stylesheet" href="css/pueblos.css?v=8">
 <link rel="stylesheet" href="css/menu.css?v=3">
+<link rel="stylesheet" href="css/fichas.css?v=6">
 </head>
 <body>
 
@@ -141,7 +142,13 @@
 
   <!-- Secciones aún sin construir -->
   <section class="screen screen--pronto" data-screen="poblamiento"><h2>El poblamiento del continente</h2><p>Próximamente</p></section>
-  <section class="screen screen--pronto" data-screen="imperios"><h2>Imperios americanos</h2><p>Próximamente</p></section>
+  <section class="screen screen--pronto" data-screen="imperios"><h2>Imperios americanos</h2><p>El mapa interactivo llega pronto. Mientras tanto, elegí un imperio:</p>
+    <div class="imperios__lista">
+      <button type="button" data-fade="i-mayas">Mayas</button>
+      <button type="button" data-fade="i-aztecas">Aztecas</button>
+      <button type="button" data-fade="i-incas">Incas</button>
+    </div>
+  </section>
   <section class="screen screen--pronto" data-screen="actividades"><h2>Actividades</h2><p>Próximamente</p></section>
 
   <!-- Controles globales -->
@@ -184,10 +191,11 @@
   </button>
 </div>
 
-<script src="js/app.js?v=13"></script>
+<script src="js/fichas.js?v=6"></script>
+<script src="js/app.js?v=17"></script>
 <script src="js/menu.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
-<script src="js/pueblos.js?v=6"></script>
+<script src="js/pueblos.js?v=9"></script>
 </body>
 </html>

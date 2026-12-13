@@ -1,0 +1,81 @@
+/* ============ MENÚS DE PUEBLOS E IMPERIOS ============ */
+/* medidas del diseño (1920 x 905); grilla: columnas de 72 con medianil de 33 desde 189 */
+.screen--ficha { background: var(--bg); }
+
+/* foto de fondo de borde a borde; el único oscurecido es el de abajo (.fm__velo) */
+.fm__fondo { position: absolute; inset: 0; background: var(--bg) center / cover no-repeat; }
+/* fundido a negro en la parte inferior, para que los textos tengan contraste */
+.fm__velo { position: absolute; left: 0; right: 0; bottom: 0; height: 60%;
+  background: linear-gradient(transparent, rgba(3, 3, 3, .55) 40%, rgba(3, 3, 3, .88) 72%, var(--bg)); }
+.fm { position: absolute; left: 0; top: var(--off); width: 1920px; height: 905px; }
+
+/* anterior y volver al mapa apilados a la izquierda, siguiente a la derecha; la hamburguesa va arriba */
+.fm__nav { position: absolute; top: 102px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; outline: none; z-index: 2; }
+.fm__ant { left: var(--margen); width: 156px; }
+.fm__volver { left: var(--margen); top: 145px; width: 210px; }
+.fm__sig { right: var(--margen); width: 156px; }
+.fm__nav svg { display: block; width: 100%; height: 100%; }
+.fm__caja { fill: rgba(3, 3, 3, .85); stroke: var(--oro); stroke-width: 2px; transition: fill .25s; }
+.fm__flecha { fill: none; stroke: var(--oro); stroke-width: 3.5px; transition: stroke .25s, translate .25s var(--ease); }
+.fm__nav text { fill: #fff; font: 700 19px var(--serif-text); transition: fill .25s; }
+.fm__nav:hover .fm__caja, .fm__nav:focus-visible .fm__caja { fill: var(--oro); }
+.fm__nav:hover text, .fm__nav:focus-visible text { fill: var(--bg); }
+.fm__nav:hover .fm__flecha, .fm__nav:focus-visible .fm__flecha { stroke: var(--bg); }
+.fm__ant:hover .fm__flecha, .fm__volver:hover .fm__flecha { translate: -5px 0; }
+.fm__sig:hover .fm__flecha { translate: 5px 0; }
+
+.fm__titulo { position: absolute; left: 0; right: 0; top: 66px; text-align: center; font: 400 134px/170px var(--serif);
+  background: linear-gradient(175deg, #f3d491 20%, #c89443 80%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .65)); }
+
+/* ficha técnica (columnas 6 a 10) */
+.fm__ficha { position: absolute; left: 714px; top: 250px; width: 492px; padding: 1.5px; background: var(--oro);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px); }
+.fm__ficha dl { background: #0e0a07; padding: 6px 24px; font: 400 16px/19px var(--serif);
+  clip-path: polygon(17.4px 0, calc(100% - 17.4px) 0, 100% 17.4px, 100% calc(100% - 17.4px), calc(100% - 17.4px) 100%, 17.4px 100%, 0 calc(100% - 17.4px), 0 17.4px); }
+.fm__ficha dl div { padding: 5px 0; border-bottom: 1px solid rgba(250, 208, 120, .25); }
+.fm__ficha dl div:last-child { border-bottom: 0; }
+.fm__ficha dt { display: inline; font-weight: 700; color: var(--oro); }
+.fm__ficha dt::after { content: " ·"; }
+.fm__ficha dd { display: inline; margin-left: .35em; }
+
+.fm__linea { position: absolute; inset: 0; width: 1920px; height: 905px; fill: none; stroke: #f5cf86; stroke-width: 4px; pointer-events: none; }
+.fm__linea path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+
+/* círculos: 1 columna + 2 medianiles = 138 px */
+.fm__nodo { position: absolute; width: 138px; height: 138px; }
+.fm__circulo { display: grid; place-items: center; width: 138px; height: 138px; padding: 0; border-radius: 50%; cursor: pointer; outline: none;
+  opacity: 0; border: 2.5px solid #a87a30; background: linear-gradient(170deg, #e0b364, #b07f2f);
+  box-shadow: inset 0 0 0 4px rgba(255, 226, 160, .45), inset 0 0 0 6px rgba(120, 82, 24, .35), 0 7px 15px rgba(0, 0, 0, .55);
+  transition: box-shadow .3s, filter .3s, scale .3s var(--ease); }
+.fm__circulo span { width: 98px; height: 82px; background: #1d140a;
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center; }
+/* al posarse, el botón se ilumina */
+.fm__circulo:hover, .fm__circulo:focus-visible { filter: brightness(1.18) saturate(1.15); scale: 1.07;
+  box-shadow: inset 0 0 0 4px rgba(255, 240, 196, .8), inset 0 0 0 6px rgba(190, 132, 40, .5),
+              0 0 0 4px rgba(250, 208, 120, .45), 0 0 36px 11px rgba(250, 190, 80, .7); }
+.fm__nombre { position: absolute; left: -15px; width: 168px; top: 156px; text-align: center; text-wrap: balance; opacity: 0;
+  font: 700 21px/23px var(--serif); color: #efca80; text-shadow: 0 2px 6px rgba(0, 0, 0, .85); }
+
+.fm__aviso { position: absolute; left: 0; right: 0; top: 836px; text-align: center; opacity: 0; transition: opacity .3s;
+  font: italic 400 22px/1 var(--serif-text); color: var(--ink); pointer-events: none; }
+.fm__aviso.on { opacity: 1; }
+
+/* entrada: círculos de izquierda a derecha, la línea los va uniendo y cada nombre baja después de su círculo */
+.screen--ficha.is-active .fm__circulo { animation: fm-circulo .55s cubic-bezier(.3, 1.4, .6, 1) both; }
+.screen--ficha.is-active .fm__linea path { animation-name: fm-linea; animation-timing-function: linear; animation-fill-mode: both; }
+.screen--ficha.is-active .fm__nombre { animation: fm-nombre .45s var(--ease) both; }
+@keyframes fm-circulo { from { opacity: 0; transform: scale(.35); } to { opacity: 1; transform: none; } }
+@keyframes fm-linea   { to { stroke-dashoffset: 0; } }
+@keyframes fm-nombre  { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen--ficha.is-active .fm__circulo, .screen--ficha.is-active .fm__nombre, .screen--ficha.is-active .fm__linea path { animation-duration: .01s !important; animation-delay: 0s !important; }
+}
+
+/* acceso provisorio a los imperios hasta que esté el mapa interactivo */
+.imperios__lista { display: flex; gap: 33px; margin-top: 30px; }
+.imperios__lista button { width: 282px; height: 60px; cursor: pointer; background: transparent; border: 1px solid var(--oro);
+  font: 700 22px/1 var(--serif-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.imperios__lista button:hover, .imperios__lista button:focus-visible { background: var(--oro); color: var(--bg); }
