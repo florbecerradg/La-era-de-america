@@ -85,3 +85,6 @@
 /* mapa de imperios: mismo diseño; título algo más chico para que entre en 3 columnas, y lista en una columna */
 .screen--imperios .sur__title { font-size: 39px; line-height: 40px; }
 .screen--imperios .sur__pueblos { grid-template-columns: 1fr; }
+
+/* crédito de la foto, debajo de ella y sin pisar el botón "+" */
+.sur__ficha .sur__credito { margin: 6px 68px 0 0; font: 400 11px/14px var(--serif-text); color: var(--ink-soft); }

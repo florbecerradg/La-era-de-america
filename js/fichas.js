@@ -126,7 +126,7 @@
         var espera = INICIO + i * PASO;
         html += '<div class="fm__nodo" style="left:' + (p[i].x - D / 2) + 'px;top:' + (p[i].y - D / 2) + 'px">' +
           '<button type="button" class="fm__circulo" style="animation-delay:' + espera + 's" aria-label="' + b[1] + '">' +
-          '<span data-icono="' + b[0] + '" style="-webkit-mask-image:url(assets/icons/temas/' + b[0] + '.svg?v=2);mask-image:url(assets/icons/temas/' + b[0] + '.svg?v=2)"></span></button>' +
+          '<span data-icono="' + b[0] + '" style="-webkit-mask-image:url(assets/icons/temas/' + b[0] + '.svg?v=3);mask-image:url(assets/icons/temas/' + b[0] + '.svg?v=3)"></span></button>' +
           '<p class="fm__nombre" style="animation-delay:' + (espera + 0.4) + 's">' + b[1] + '</p></div>';
       });
       s.innerHTML = html + '<p class="fm__aviso" role="status"></p></div>';

@@ -70,7 +70,8 @@ window.mapaInteractivo = function (cfg) {
   }
   /* foto al pie de la placa: <carpeta>/<nombre>1.jpg (si no existe, no se muestra) */
   function foto(z) {
-    return '<img class="sur__foto" src="' + cfg.fotos + slug(z) + '1.jpg" alt="' + nombre(z) + '" onerror="this.remove()">';
+    return '<img class="sur__foto" src="' + cfg.fotos + slug(z) + '1.jpg" alt="' + nombre(z) + '" onerror="this.remove()">' +
+      (z.credito ? '<p class="sur__credito">' + z.credito + '</p>' : "");
   }
 
   /* explorando: clic en la zona o en el "+" abre el menú.
