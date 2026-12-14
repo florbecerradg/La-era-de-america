@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="css/pueblos.css?v=13">
 <link rel="stylesheet" href="css/menu.css?v=3">
 <link rel="stylesheet" href="css/fichas.css?v=11">
-<link rel="stylesheet" href="css/secciones.css?v=5">
+<link rel="stylesheet" href="css/secciones.css?v=9">
+<link rel="stylesheet" href="css/monedas.css?v=2">
 </head>
 <body>
 
@@ -120,7 +121,7 @@
     </nav>
     <!-- NOMBRE PROVISORIO: la alumna quiere un nombre épico, no "Actividades" -->
     <span class="menu__act" id="menu-act" tabindex="0" role="button" aria-disabled="true">
-      <img src="assets/icons/actividades-default.svg" alt="">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><defs><clipPath id="act-clip"><rect class="act__carga" id="act-carga" x="0" y="20" width="400" height="322"/></clipPath></defs><path fill="none" stroke="#fad078" stroke-width="10" stroke-miterlimit="10" d="M112.87,155.6c-10.32-16.87-29.08-14.29-29.08-14.29v114.71s76.78-28.83,116.32,28.67c39.55-57.5,116.33-28.67,116.33-28.67v-114.71s-20.62-1.94-29.09,14.29"/><path fill="none" stroke="#fad078" stroke-width="10" stroke-miterlimit="10" d="M200.22,274.61v-126.29s-20.98-46.9-87.35-34.75v113.77s50.66-17.49,87.35,54.46"/><path fill="none" stroke="#fad078" stroke-width="10" stroke-miterlimit="10" d="M200.22,274.61v-126.29s20.76-47.84,87.13-35.68v114.7s-50.44-17.49-87.13,54.46"/><path fill="#fad078" d="M229.16,84.23c-22.67,3.53-25.53,6.38-29.05,29.05-3.52-22.67-6.38-25.52-29.04-29.05,22.66-3.52,25.52-6.37,29.04-29.04C203.63,77.86,206.49,80.71,229.16,84.23Z"/><path fill="none" stroke="#fad078" stroke-width="10" stroke-miterlimit="10" d="M322.26,342H77.74c-20.4-20.4-31.83-31.84-52.23-52.23V78.79c20.4-20.4,31.83-31.83,52.23-52.23h244.52c20.4,20.4,31.83,31.83,52.23,52.23v210.98L322.26,342Z"/><g clip-path="url(#act-clip)"><path fill="#fad078" stroke="#fad078" stroke-width="10" d="M322.26,342H77.74c-20.4-20.4-31.83-31.84-52.23-52.23V78.79c20.4-20.4,31.83-31.83,52.23-52.23h244.52c20.4,20.4,31.83,31.83,52.23,52.23v210.98L322.26,342Z"/><path fill="none" stroke="#14100c" stroke-width="10" stroke-miterlimit="10" d="M112.87,155.6c-10.32-16.87-29.08-14.29-29.08-14.29v114.71s76.78-28.83,116.32,28.67c39.55-57.5,116.33-28.67,116.33-28.67v-114.71s-20.62-1.94-29.09,14.29"/><path fill="none" stroke="#14100c" stroke-width="10" stroke-miterlimit="10" d="M200.22,274.61v-126.29s-20.98-46.9-87.35-34.75v113.77s50.66-17.49,87.35,54.46"/><path fill="none" stroke="#14100c" stroke-width="10" stroke-miterlimit="10" d="M200.22,274.61v-126.29s20.76-47.84,87.13-35.68v114.7s-50.44-17.49-87.13,54.46"/><path fill="#14100c" d="M229.16,84.23c-22.67,3.53-25.53,6.38-29.05,29.05-3.52-22.67-6.38-25.52-29.04-29.05,22.66-3.52,25.52-6.37,29.04-29.04C203.63,77.86,206.49,80.71,229.16,84.23Z"/></g></svg>
       <span class="menu__act-nombre">Actividades</span>
       <span class="menu__act-nota">Se abren con las 3 monedas</span>
     </span>
@@ -158,7 +159,22 @@
   </section>
   <section class="screen screen--pronto" data-screen="actividades"><h2>Actividades</h2><p>Próximamente</p></section>
 
+  <!-- Moneda conseguida (la completa js/monedas.js) -->
+  <section class="screen screen--moneda" data-screen="moneda">
+    <h2 class="login__title" id="moneda-titulo"></h2>
+    <div class="moneda" id="moneda-img" role="img"><div class="moneda__giro"></div></div>
+    <p class="login__txt" id="moneda-texto"></p>
+    <button class="boton-oro" type="button" data-fade="menu" aria-label="Siguiente">
+      <svg viewBox="0 0 526.38 159.66" aria-hidden="true">
+        <path class="boton-oro__caja" d="M477.3,129.76H62.52l-21.44-21.45v-57.98c8.37-8.37,13.07-13.07,21.44-21.44h414.78l21.44,21.44v57.98L477.3,129.76Z"/>
+        <text class="boton-oro__txt" x="248" y="99" text-anchor="middle">SIGUIENTE</text>
+        <polygon class="boton-oro__flecha" points="467.15 79.95 446.09 100.71 435.57 100.71 456.62 79.95 435.57 59.18 446.09 59.18 467.15 79.95"/>
+      </svg>
+    </button>
+  </section>
+
   <!-- Controles globales -->
+  <button type="button" class="ui ui--moneda" id="ui-moneda" aria-label="Conseguir la moneda" hidden><img src="assets/icons/flecha-derecha-default.svg" alt=""></button>
     <!-- botón "saltar intro": SVG en línea para que use la tipografía de la página -->
   <button class="ui ui--skip" id="ui-skip" aria-label="Saltar introducción" hidden>
     <svg viewBox="0 0 630 159.66" aria-hidden="true">
@@ -185,7 +201,7 @@
     <button type="button" class="nav-item" data-go="poblamiento" style="--c: var(--c-poblamiento)">1 · El poblamiento</button>
     <button type="button" class="nav-item" data-go="imperios" style="--c: var(--c-imperios)">2 · Imperios americanos</button>
     <button type="button" class="nav-item" data-go="sur" style="--c: var(--c-sur)">3 · Pueblos del Sur</button>
-    <button type="button" class="nav-item" aria-disabled="true" style="--c: var(--c-actividades)">Actividades<small>Se abren con las 3 monedas</small></button>
+    <button type="button" class="nav-item" id="nav-actividades" aria-disabled="true" style="--c: var(--c-actividades)">Actividades<small>Se abren con las 3 monedas</small></button>
   </nav>
   <p class="ui-tema" id="ui-tema" hidden><span></span><span aria-hidden="true"></span></p>
   <button class="ui ui--mute" id="ui-mute" aria-label="Silenciar sonido" aria-pressed="false" hidden>
@@ -196,9 +212,10 @@
   </button>
 </div>
 
-<script src="js/fichas.js?v=11"></script>
-<script src="js/secciones.js?v=6"></script>
-<script src="js/app.js?v=21"></script>
+<script src="js/fichas.js?v=12"></script>
+<script src="js/secciones.js?v=12"></script>
+<script src="js/app.js?v=22"></script>
+<script src="js/monedas.js?v=2"></script>
 <script src="js/menu.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>

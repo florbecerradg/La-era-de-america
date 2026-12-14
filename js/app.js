@@ -89,7 +89,7 @@
       }
       return propias[d.pista].audio;
     }
-    if (introIds.indexOf(id) !== -1 || id === "titulo" || id === "login" || id === "menu") return music;
+    if (introIds.indexOf(id) !== -1 || id === "titulo" || id === "login" || id === "menu" || id === "moneda") return music;
     if (id === "sur" || id === "imperios" || (byId[id] && byId[id].dataset.group === "ficha")) return mapa;
     return null;
   }

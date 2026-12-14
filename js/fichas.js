@@ -9,6 +9,7 @@
   var TEMAS = {
     aldeas: ["aldeas", "Aldeas y viviendas"],
     ciudades: ["aldeas", "Ciudades y viviendas"],
+    mantos: ["aldeas", "Mantos y refugios"],
     riego: ["riego", "Cultivos y riego"],
     cria: ["cria", "Cultivos y cría de animales"],
     pesca: ["pesca", "Cultivos y pesca"],
@@ -44,7 +45,7 @@
     { id: "tehuelches", n: "Tehuelches", zona: "Patagonia, del río Negro al estrecho de Magallanes", territorio: "Meseta patagónica",
       estilo: "Nómade, con caza y recolección", periodo: DESDE_ANTES, botones: "caza organizacion hoy" },
     { id: "selknam", n: "Selk’nam", zona: "Isla Grande de Tierra del Fuego", territorio: "Interior de la isla",
-      estilo: "Nómade, con caza de guanacos y zorros", periodo: DESDE_ANTES, botones: "caza aldeas hoy" },
+      estilo: "Nómade, con caza de guanacos y zorros", periodo: DESDE_ANTES, botones: "caza mantos hoy" },
     { id: "yamanas", n: "Yámanas", zona: "Tierra del Fuego y canal Beagle", territorio: "Costas e islas del extremo sur",
       estilo: "Desplazamientos en canoa, caza marina y recolección",
       periodo: "Presencia documentada antes de la llegada europea", botones: "vida transporte caza hoy" }

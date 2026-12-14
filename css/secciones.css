@@ -24,7 +24,7 @@
 .sec__titulo { position: absolute; left: 294px; top: 244px; width: 470px; margin: 0; font: 700 28px/34px var(--serif); color: #fff; }
 .sec__texto { position: absolute; left: 294px; top: 290px; width: 440px; margin: 0; font: 400 21px/29px var(--serif-text); color: var(--ink);
   text-shadow: 0 1px 4px rgba(0, 0, 0, .9); }
-.sec__volver { right: var(--margen); width: 210px; }
+.sec__volver { left: var(--margen); top: 96px; width: 210px; }
 
 /* flechas entre secciones: la primera no tiene "anterior" y la última no tiene "siguiente" */
 .sec__flecha { position: absolute; top: 429px; width: 48px; height: 62px; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -66,21 +66,39 @@
 .sec__lineas line { stroke: var(--pc); stroke-width: 3px; opacity: 0; transition: opacity .25s; }
 .sec__lineas line.abierto { opacity: 1; }
 
-/* galería de "Su vida hoy" */
-.sec__foto { position: absolute; width: 450px; height: 285px; margin: 0; display: grid; place-items: center; overflow: hidden;
+/* "Su vida hoy": una foto por vez a la derecha, con flechas a los lados y el texto desplegándose debajo */
+.carro { position: absolute; left: 965px; top: 170px; width: 690px; height: 620px; }
+.carro__paso { position: absolute; inset: 0; margin: 0; visibility: hidden; opacity: 0; transition: opacity .4s, visibility 0s .4s; }
+.carro__paso.visible { visibility: visible; opacity: 1; transition: opacity .4s; }
+.carro__foto { position: relative; display: grid; place-items: center; width: 690px; height: 455px; box-sizing: border-box; overflow: hidden;
   border: 3px solid var(--pc); background: #16100c; box-shadow: 0 10px 24px rgba(0, 0, 0, .6); }
-.sec__foto span { font: italic 400 20px/1 var(--serif-text); color: var(--ink-soft); }
-.sec__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-.sec__foto figcaption { position: absolute; left: 0; bottom: 0; padding: 2px 8px; font: 400 11px/14px var(--serif-text); color: #fff; background: rgba(3, 3, 3, .7); }
+.carro__foto span { font: italic 400 20px/1 var(--serif-text); color: var(--ink-soft); }
+.carro__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.carro__foto small { position: absolute; left: 0; bottom: 0; padding: 2px 8px; font: 400 11px/14px var(--serif-text); color: #fff; background: rgba(3, 3, 3, .7); }
+.carro__texto { margin-top: 14px; text-align: center; clip-path: inset(0 0 100% 0); transition: clip-path .3s; }
+.carro__paso.visible .carro__texto { clip-path: inset(0); transition: clip-path .6s var(--ease) .35s; }
+.carro__texto h4 { margin: 0; font: 400 28px/32px var(--serif); color: var(--pc); text-shadow: 0 1px 4px #000; }
+.carro__texto p { margin: 4px 0 0; font: 400 19px/26px var(--serif-text); color: #fff; text-wrap: balance; text-shadow: 0 1px 4px #000; }
+.carro__flecha { position: absolute; top: 203px; width: 48px; height: 48px; padding: 9px; border-radius: 50%; cursor: pointer; outline: none;
+  border: 3px solid var(--pc); background: rgba(3, 3, 3, .82); box-shadow: 0 3px 8px rgba(0, 0, 0, .55); transition: background .25s, scale .25s var(--ease); }
+.carro__flecha svg { display: block; width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 3.5px; stroke-linecap: round; stroke-linejoin: round; }
+.carro__flecha:hover, .carro__flecha:focus-visible { background: var(--pc); scale: 1.12; }
+.carro__flecha--ant { left: -72px; }
+.carro__flecha--sig { right: -72px; }
+.carro__puntos { position: absolute; right: 12px; top: 425px; display: flex; gap: 8px; }
+.carro__puntos i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .5); box-shadow: 0 0 4px #000; }
+.carro__puntos i.on { background: var(--pc); outline: 2px solid #fff; }
 
 /* después del fundido a negro aparecen la foto, los textos y los botones */
 .screen--seccion.is-active .sec > * { animation: sec-entra .6s var(--ease) .35s both; }
-.screen--seccion.is-active .sec__punto, .screen--seccion.is-active .sec__foto { animation: sec-aparece .5s ease .8s both; }
+.screen--seccion.is-active .sec__punto { animation: sec-aparece .5s ease .8s both; }
 @keyframes sec-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes sec-aparece { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .screen--seccion.is-active .sec > *, .screen--seccion.is-active .sec__punto, .screen--seccion.is-active .sec__foto { animation-duration: .01s !important; animation-delay: 0s !important; }
+  .screen--seccion.is-active .sec > *, .screen--seccion.is-active .sec__punto { animation-duration: .01s !important; animation-delay: 0s !important; }
   .sec__punto::after { animation: none; }
 }
+
+/* crédito de la foto de fondo */
+.sec__credito { position: absolute; right: var(--margen); bottom: 6px; max-width: 900px; font: 400 11px/14px var(--serif-text); color: rgba(255, 255, 255, .85); text-align: right; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
