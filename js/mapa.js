@@ -245,6 +245,38 @@ window.mapaInteractivo = function (cfg) {
     Object.keys(atributos).forEach(function (k) { t.attr(k, atributos[k]); });
   }
 
+  /* cuadrícula de carta geográfica detrás del continente; se esfuma donde hay textos */
+  function cuadricula(defs) {
+    var LADO = 90, ARRIBA = -SANGRE, BAJO = ALTO + SANGRE, d = "", x, y;
+    for (x = 189 % LADO; x < 1920; x += LADO) d += "M" + x + " " + ARRIBA + "V" + BAJO;
+    for (y = -LADO; y < BAJO; y += LADO) d += "M0 " + y + "H1920";
+    var borroso = defs.append("filter").attr("id", P + "-borroso").attr("filterUnits", "userSpaceOnUse")
+      .attr("x", -60).attr("y", ARRIBA - 60).attr("width", 2040).attr("height", BAJO - ARRIBA + 120);
+    borroso.append("feGaussianBlur").attr("stdDeviation", 10);
+    var sinTexto = defs.append("mask").attr("id", P + "-sin-texto").attr("maskUnits", "userSpaceOnUse")
+      .attr("x", 0).attr("y", ARRIBA).attr("width", 1920).attr("height", BAJO - ARRIBA);
+    sinTexto.append("rect").attr("x", 0).attr("y", ARRIBA).attr("width", 1920).attr("height", BAJO - ARRIBA).attr("fill", "#fff");
+    var huecos = sinTexto.append("g").attr("filter", "url(#" + P + "-borroso)").attr("fill", "#000");
+    function hueco(x, y, ancho, alto) {
+      huecos.append("rect").attr("x", x - 14).attr("y", y - 12).attr("width", ancho + 28).attr("height", alto + 24).attr("rx", 16);
+    }
+    /* columna de la izquierda: volver, título, consigna y botones, sonido */
+    hueco(189, 29, 130, 32);
+    hueco(189, 165, 282, 85);
+    hueco(189, 300, 282, 400);
+    hueco(189, 805, 34, 30);
+    /* rótulos del mapa (ancho aproximado según la cantidad de letras) */
+    function rotulado(texto, lonlat, letra) {
+      var p = proj(lonlat), ancho = texto.length * letra;
+      hueco(p[0] - ancho / 2, p[1] - 14, ancho, 18);
+    }
+    cfg.paises.forEach(function (t) { rotulado(t[0], [t[1], t[2]], 10.5); });
+    (cfg.mares || []).forEach(function (t) { rotulado(t[0], [t[1], t[2]], 6.6); });
+    if (cfg.nota) hueco(X1 - 6 - cfg.nota.length * 6.4, ALTO - 36, cfg.nota.length * 6.4, 18);
+    svg.append("g").style("pointer-events", "none").attr("mask", "url(#" + P + "-sin-texto)")
+      .append("path").attr("d", d).attr("fill", "none").attr("stroke", "#fad078").attr("stroke-opacity", 0.3).attr("stroke-width", 0.7);
+  }
+
   function armar(mundo, provincias) {
     limpiar(mundo, mundo.objects.countries);
     if (provincias) limpiar(provincias, provincias.objects.arg);
@@ -267,6 +299,7 @@ window.mapaInteractivo = function (cfg) {
     mascara.append("rect").attr("x", X0).attr("y", -SANGRE).attr("width", X1 - X0).attr("height", ALTO + 2 * SANGRE).attr("fill", "#fff");
     trazoMascara = mascara.append("path").attr("fill", "none").attr("stroke", "#000").attr("stroke-width", PINCEL * 2).attr("stroke-linecap", "round");
 
+    cuadricula(defs);
     var mapa = svg.append("g").attr("clip-path", url("marco"));
     mapa.append("path").attr("d", path(paises)).attr("fill", "#17110c");
     capaZonas = mapa.append("g").attr("clip-path", url("tierra"));

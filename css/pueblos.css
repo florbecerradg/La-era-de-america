@@ -88,3 +88,6 @@
 
 /* crédito de la foto, debajo de ella y sin pisar el botón "+" */
 .sur__ficha .sur__credito { margin: 6px 68px 0 0; font: 400 11px/14px var(--serif-text); color: var(--ink-soft); }
+
+/* "Volver" de los mapas: donde estaba el menú hamburguesa */
+.sur .sur__volver { left: var(--margen); top: 29px; width: 130px; }
