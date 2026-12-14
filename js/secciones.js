@@ -137,7 +137,7 @@
     },
     incas: {
       nombre: "Incas", color: "#e8b84a", imperio: true,
-      musica: { archivo: "assets/audio/pueblos/incas.mp3", nombre: "Machu Picchu, música andina por Inkuyo", volumen: 0.05 },
+      musica: { archivo: "assets/audio/pueblos/incas.mp3", nombre: "Machu Picchu, música andina por Inkuyo", volumen: 0.18 },
       lista: [
         {"tema": "aldeas", "titulo": "Ciudades y viviendas", "texto": "Cuzco era la capital del Imperio inca. En los Andes, los incas construyeron viviendas, templos y fortalezas. Tallaban las piedras con tanta precisión que podían encajarlas sin usar mezcla para unirlas. En la imagen ves Machu Picchu.", "puntos": [{"n": "Muro de piedra", "t": "Los incas tallaban cada piedra para que encajara con las demás.", "x": 1390, "y": 900}, {"n": "Construcciones", "t": "Usaban la piedra para levantar viviendas, templos y fortalezas.", "x": 760, "y": 790, "lado": "arriba"}], "foto": true, "credito": "Foto: mark goble from Calgary, Canada (CC BY 2.0), vía Wikimedia Commons"},
         {"tema": "riego", "titulo": "Cultivos y riego", "texto": "¿Cómo cultivaban en montañas tan empinadas? Los incas construían andenes, grandes escalones que dejaban superficies planas para sembrar. También hacían canales para llevar agua hasta las plantas.", "puntos": [{"n": "Andén", "t": "Cada escalón daba un espacio plano para cultivar en la ladera.", "x": 1560, "y": 320}, {"n": "Canal", "t": "Los canales llevaban agua hasta los cultivos.", "x": 1650, "y": 760}, {"n": "Plantas", "t": "Cultivaban papa, maíz y quinoa, según la altura y el clima de cada lugar.", "x": 880, "y": 560, "lado": "der"}], "foto": true, "credito": "Foto: gertrudis2010 (CC BY-SA 3.0), vía Wikimedia Commons"},
@@ -149,13 +149,15 @@
     }
   };
 
+  Object.assign(SECCIONES, window.POBLAMIENTO || {});   /* 1A y 1B del poblamiento (js/poblamiento.js) */
+
   var W = 1920, ALTO = 1080;
 
   function limitar(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
-  function cartel(i, n, t, x, y) {
-    return '<div class="sec__cartel" id="' + i + '" role="tooltip" style="left:' + x + 'px;top:' + y + 'px">' +
-      '<div><h4>' + n + '</h4><p>' + t + '</p></div></div>';
+  function cartel(i, n, t, x, y, img) {
+    return '<div class="sec__cartel' + (img ? " sec__cartel--foto" : "") + '" id="' + i + '" role="tooltip" style="left:' + x + 'px;top:' + y + 'px">' +
+      '<div><h4>' + n + '</h4><p>' + t + '</p>' + (img ? '<img src="' + img + '" alt="">' : "") + '</div></div>';
   }
 
   function punto(i, n, x, y, sonido) {
@@ -174,8 +176,9 @@
         y = p.lado === "abajo" ? p.y + 45 : p.y - 250;
         x2 = p.x; y2 = p.lado === "abajo" ? y : y + 160;
       }
+      if (p.cx !== undefined) { x = p.cx; y = p.cy; x2 = p.lx; y2 = p.ly; }   /* cartel en un lugar fijo */
       lineas += '<line data-k="' + k + '" x1="' + p.x + '" y1="' + p.y + '" x2="' + x2 + '" y2="' + y2 + '"/>';
-      cosas += punto(base + k, p.n, p.x, p.y, p.sonido) + cartel(base + k, p.n, p.t, x, y);
+      cosas += punto(base + k, p.n, p.x, p.y, p.sonido) + cartel(base + k, p.n, p.t, x, y, p.img);
     });
     return '<svg class="sec__lineas" viewBox="0 0 ' + W + ' ' + ALTO + '" aria-hidden="true">' + lineas + '</svg>' + cosas;
   }
@@ -216,7 +219,7 @@
 
   var stage = document.getElementById("stage");
   Object.keys(SECCIONES).forEach(function (id) {
-    var p = SECCIONES[id], menu = (p.imperio ? "i-" : "p-") + id, carpeta = "assets/img/secciones/" + id + "/";
+    var p = SECCIONES[id], menu = p.menu || (p.imperio ? "i-" : "p-") + id, carpeta = p.carpeta || "assets/img/secciones/" + id + "/";
     var ids = p.lista.map(function (s) { return "s-" + id + "-" + s.tema; });
     /* la música suena en el menú del pueblo y en todas sus secciones */
     function conMusica(el) {
@@ -229,17 +232,19 @@
 
     p.lista.forEach(function (sec, k) {
       var s = document.createElement("section"), base = ids[k] + "-c";
-      s.className = "screen screen--seccion";
+      s.className = "screen screen--seccion" + (sec.escena ? " screen--marco" : "") + (p.nivel ? " screen--poblamiento" : "");
+      if (sec.uno) s.dataset.uno = "1";                /* un solo cartel abierto a la vez */
       s.dataset.screen = ids[k];
       s.dataset.group = "ficha";                       /* misma música que los menús */
-      s.dataset.nivel = p.imperio ? "imperios" : "sur";   /* para las monedas */
+      s.dataset.nivel = p.nivel || (p.imperio ? "imperios" : "sur");   /* para las monedas */
       s.style.setProperty("--pc", p.color);
       var icono = "url(assets/icons/temas/" + sec.tema + ".svg?v=3)";
       var nombres = (sec.puntos || []).length ? interactiva(base, sec.puntos) : "";
       s.innerHTML =
         '<div class="sec__escena"><div class="sec__fondo" data-fondo="' +
-          (sec.foto ? carpeta + sec.tema + ".jpg" : "assets/img/menus/" + id + ".jpg") + '"></div></div>' +
+          (sec.foto ? carpeta + sec.tema + ".jpg" : p.fondo || "assets/img/menus/" + id + ".jpg") + '"></div></div>' +
         '<div class="sec__velo' + (sec.galeria ? " sec__velo--galeria" : "") + '"></div>' +
+        (sec.escena ? '<div class="sec__escena">' + sec.escena + '</div>' : "") +
         '<div class="sec__escena sec__escena--puntos">' + nombres + '</div>' +
         '<div class="sec">' +
           '<h2 class="sec__pueblo">' + p.nombre + '</h2>' +
@@ -282,6 +287,8 @@
   Array.prototype.forEach.call(document.querySelectorAll(".sec__punto"), function (b) {
     b.addEventListener("click", function () {
       var si = !b.classList.contains("fijo");
+      var pantalla = b.closest(".screen");
+      if (si && pantalla.dataset.uno) Array.prototype.forEach.call(pantalla.querySelectorAll(".sec__punto.fijo"), function (o) { fijar(o, false); });
       fijar(b, si);
       if (b.dataset.sonido) tocar(si ? b.dataset.sonido : null);
     });

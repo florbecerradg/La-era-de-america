@@ -124,6 +124,34 @@
     ui.mute.setAttribute("aria-pressed", muted);
     ui.mute.setAttribute("aria-label", sinMusica ? "Esta pantalla no tiene música" : muted ? "Activar sonido" : "Silenciar sonido");
     nombreDelTema(id);
+    if (!musicaPropia(id)) abrirVolumen(false);
+  }
+
+  /* ---------- regulador de volumen (solo donde hay música propia) ---------- */
+  var volumen = document.getElementById("ui-volumen");
+  var barra = document.getElementById("ui-volumen-barra");
+  var relojVolumen;
+  function musicaPropia(id) { return byId[id] && byId[id].dataset.pista; }
+  /* la barra va con curva: así se nota el cambio también cuando está bajito */
+  function marcar(v) {
+    barra.value = v;
+    barra.style.setProperty("--v", v + "%");
+    barra.setAttribute("aria-valuetext", v + " por ciento");
+  }
+  function abrirVolumen(si) {
+    clearTimeout(relojVolumen);
+    if (si && musicaPropia(current)) {
+      pista(current);
+      marcar(Math.round(Math.sqrt(propias[musicaPropia(current)].volumen) * 100));
+      volumen.classList.add("abierto");
+    } else volumen.classList.remove("abierto");
+  }
+  function cerrarVolumenLuego() {
+    clearTimeout(relojVolumen);
+    relojVolumen = setTimeout(function () {
+      if (document.activeElement === barra && barra.matches(":focus-visible, :active")) return;
+      abrirVolumen(false);
+    }, 450);
   }
 
   /* al lado del botón de sonido, el nombre de lo que suena pasa como en una lista de reproducción */
@@ -265,6 +293,23 @@
     muted = !muted;
     updateMusic(current);
     if (muted && !whoosh.paused) fade(whoosh, 0, FADE_OUT);
+  });
+
+  [ui.mute, volumen].forEach(function (el) {
+    el.addEventListener("pointerenter", function () { abrirVolumen(true); });
+    el.addEventListener("pointerleave", cerrarVolumenLuego);
+    el.addEventListener("focusin", function () { if (!volumen.classList.contains("abierto")) abrirVolumen(true); });
+    el.addEventListener("focusout", cerrarVolumenLuego);
+  });
+  barra.addEventListener("input", function () {
+    var k = musicaPropia(current);
+    if (!k) return;
+    var v = +barra.value;
+    marcar(v);
+    propias[k].volumen = v * v / 10000;
+    if (muted) { muted = false; updateMusic(current); }
+    clearInterval(propias[k].audio.fadeTimer);
+    propias[k].audio.volume = propias[k].volumen;
   });
 
   /* clic en la imagen de la intro también avanza */

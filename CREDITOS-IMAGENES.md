@@ -73,3 +73,16 @@ Para cambiar una, reemplazá el archivo en `assets/img/secciones/` con el mismo 
 | yamanas/h2 | Yahgan basket.jpg | Jim Cadwell (CC BY-SA 3.0) | https://commons.wikimedia.org/wiki/File:Yahgan_basket.jpg |
 | yamanas/h3 | Ushuaia - Costa del Canal de Beagle 2.JPG | Ayi.funes (CC BY-SA 4.0) | https://commons.wikimedia.org/wiki/File:Ushuaia_-_Costa_del_Canal_de_Beagle_2.JPG |
 | yamanas/transporte | Chile, Yaghan (Yamana) canoe, model in the Vatican Museums.jpg | Autor desconocido (dominio público) | https://commons.wikimedia.org/wiki/File:Chile,_Yaghan_(Yamana)_canoe,_model_in_the_Vatican_Museums.jpg |
+
+## Poblamiento
+
+- poblamiento/trampa.jpg: File:ETH-BIB-Mammut Jagd-Dia 247-02454.tif, Leo Wehrli (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:ETH-BIB-Mammut_Jagd-Dia_247-02454.tif
+- poblamiento/manada.jpg: File:Woolly mammoths by Knight.jpg, Charles R. Knight (Public domain) https://commons.wikimedia.org/wiki/File:Woolly_mammoths_by_Knight.jpg
+- poblamiento/aldea.jpg: File:Habitation néolithique 1.jpg, Véronique PAGNIER (CC BY-SA 3.0) https://commons.wikimedia.org/wiki/File:Habitation_n%C3%A9olithique_1.jpg
+- poblamiento/cultivo.jpg: File:Indigenous people and their influence of crops and land.jpg, Thank You (22.5 Millions+) views from Los Angeles, USA (CC BY 2.0) https://commons.wikimedia.org/wiki/File:Indigenous_people_and_their_influence_of_crops_and_land.jpg
+- poblamiento/llamas.jpg: File:Llamas-alpacas-ocra-chinchaypujio-herding-corrall.jpg, Tobias Deml (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Llamas-alpacas-ocra-chinchaypujio-herding-corrall.jpg
+- poblamiento/excavacion.jpg: File:Archaeologists of Hazara University, Chakast Site Excavations (Singoor-Chitral) - panoramio.jpg, Junaid Ahmad (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Archaeologists_of_Hazara_University,_Chakast_Site_Excavations_(Singoor-Chitral)_-_panoramio.jpg
+- poblamiento/piedras.jpg: File:Pone.0219812.g002 L.png, Keith M. Prufer et al. (CC BY 4.0) https://commons.wikimedia.org/wiki/File:Pone.0219812.g002_L.png
+- poblamiento/rupestre.jpg: File:Cueva de las Manos Argentina - panoramio (7).jpg, Hiroki Ogawa (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Cueva_de_las_Manos_Argentina_-_panoramio_(7).jpg
+- poblamiento/fosil.jpg: File:Museum of Natural History Mammuthus meridionalis.jpg, Shadowgate from Novara, ITALY (CC BY 2.0) https://commons.wikimedia.org/wiki/File:Museum_of_Natural_History_Mammuthus_meridionalis.jpg
+- campamento, beringia, pacifico y fuego: imágenes provistas por la alumna.

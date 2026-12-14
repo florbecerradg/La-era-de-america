@@ -42,6 +42,7 @@
   function nivelDe(s) {
     var id = s.dataset.screen;
     if (s.dataset.nivel) return s.dataset.nivel;
+    if (id === "poblamiento" || id.indexOf("m-") === 0) return "poblamiento";
     if (id === "sur" || id.indexOf("p-") === 0) return "sur";
     if (id === "imperios" || id.indexOf("i-") === 0) return "imperios";
     return null;

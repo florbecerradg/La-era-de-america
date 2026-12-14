@@ -102,3 +102,61 @@
 
 /* crédito de la foto de fondo */
 .sec__credito { position: absolute; right: var(--margen); bottom: 6px; max-width: 900px; font: 400 11px/14px var(--serif-text); color: rgba(255, 255, 255, .85); text-align: right; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
+
+/* ============ POBLAMIENTO: fotos enmarcadas, mapa del recorrido y cadena ============ */
+.screen--marco .sec__velo, .screen--poblamiento .sec__velo { background: rgba(3, 3, 3, .86); }
+.screen--poblamiento .sec__velo--galeria { background: rgba(3, 3, 3, .82); }
+.screen--poblamiento .sec__pueblo { font-size: 58px; }
+.screen--poblamiento .sec__titulo { width: 300px; font-size: 26px; line-height: 31px; }
+.screen--poblamiento .sec__texto { left: 270px; top: 334px; width: 320px; font-size: 19px; line-height: 27px; }
+.marco { position: absolute; margin: 0; box-sizing: border-box; border: 3px solid var(--pc); background: #16100c; box-shadow: 0 10px 24px rgba(0, 0, 0, .6); }
+.marco img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.marco small { position: absolute; left: 0; bottom: 0; padding: 2px 8px; font: 400 11px/14px var(--serif-text); color: #fff; background: rgba(3, 3, 3, .7); }
+.screen--seccion.is-active .marco, .screen--seccion.is-active .eslabon { animation: sec-entra .7s var(--ease) .45s both; }
+
+.marco--mapa { border-color: var(--oro); background: #0d0b09; overflow: hidden; }
+.marco--mapa svg { display: block; width: 100%; height: 100%; }
+.mapa__rejilla { fill: none; stroke: #fad078; stroke-width: .7; stroke-opacity: .2; }
+.mapa__tierra { fill: #a57c45; }
+.marco--mapa text { fill: #fbf0da; font: 700 17px var(--serif-text); letter-spacing: .06em; paint-order: stroke; stroke: rgba(20, 12, 4, .85); stroke-width: 4px; }
+.marco--mapa text.mar { fill: #e2b266; font: italic 400 20px var(--serif-text); }
+.ruta { fill: none; stroke: #ffd37a; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(0, 0, 0, .8)); stroke-dasharray: 1; }
+.ruta__punta { fill: #ffd37a; stroke: #3a2508; stroke-width: 1; }
+.screen--seccion.is-active .ruta { animation: ruta-avanza 3.2s ease-in-out .8s both; }
+@keyframes ruta-avanza { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.screen--seccion.is-active .ruta__punta { animation: sec-aparece .6s ease 3.6s both; }
+
+.sec__cartel--foto { width: 440px; z-index: 3; }
+.sec__cartel--foto p { padding-bottom: 12px; clip-path: none; }
+.sec__cartel--foto img { display: block; box-sizing: border-box; width: 100%; height: 232px; object-fit: cover; padding: 0 14px 14px; background: rgba(12, 8, 6, .94);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 19px), calc(100% - 19px) 100%, 19px 100%, 0 calc(100% - 19px)); }
+
+.eslabon { position: absolute; width: 230px; height: 220px; box-sizing: border-box; padding: 18px 16px; text-align: center;
+  border: 2px solid var(--pc); background: rgba(12, 8, 6, .92); box-shadow: 0 10px 24px rgba(0, 0, 0, .6); }
+.screen--seccion.is-active .eslabon { animation-delay: calc(.5s + var(--i) * .45s); }
+.eslabon b { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--oro); color: #1d140a; font: 700 22px/1 var(--serif); }
+.eslabon h4 { margin: 12px 0 6px; font: 400 26px/30px var(--serif); color: var(--pc); }
+.eslabon p { margin: 0; font: 400 18px/23px var(--serif-text); color: #fff; }
+.eslabon__flecha { position: absolute; width: 28px; height: 28px; fill: none; stroke: var(--oro); stroke-width: 3; }
+.screen--seccion.is-active .eslabon__flecha { animation: sec-aparece .5s ease calc(.9s + var(--i) * .45s) both; }
+
+/* menús del poblamiento */
+.screen--pob .pob__volver { left: var(--margen); top: 96px; width: 130px; }
+.pob__titulo { position: absolute; left: 0; right: 0; top: 150px; margin: 0; text-align: center; font: 400 76px/90px var(--serif);
+  background: linear-gradient(175deg, #f3d491 20%, #c89443 80%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, .9)) drop-shadow(0 3px 4px rgba(0, 0, 0, .6)); }
+.screen--pob .pob__velo { height: 100%; background: rgba(3, 3, 3, .55); }
+.caminos { position: absolute; left: 0; right: 0; top: 310px; display: flex; justify-content: center; gap: 80px; }
+.camino { position: relative; width: 520px; height: 420px; padding: 0; overflow: hidden; cursor: pointer; border: 3px solid var(--c-poblamiento); background: #0b0807;
+  clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 34px, 100% calc(100% - 34px), calc(100% - 34px) 100%, 34px 100%, 0 calc(100% - 34px), 0 34px);
+  text-align: left; transition: translate .25s var(--ease), filter .25s; }
+.camino:hover, .camino:focus-visible { translate: 0 -10px; filter: brightness(1.2); }
+.camino__foto { position: absolute; inset: 0; background: center / cover no-repeat; }
+.camino::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(3, 3, 3, .92)); }
+.camino__num { position: absolute; left: 30px; bottom: 112px; z-index: 1; font: 700 56px/1 var(--serif); color: #c9a8f5; }
+.camino__nombre { position: absolute; left: 30px; bottom: 28px; z-index: 1; font: 700 30px/36px var(--serif-text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen--seccion.is-active .marco, .screen--seccion.is-active .eslabon, .screen--seccion.is-active .eslabon__flecha,
+  .screen--seccion.is-active .ruta, .screen--seccion.is-active .ruta__punta { animation: none; }
+}

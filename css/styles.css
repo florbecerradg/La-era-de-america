@@ -270,3 +270,23 @@ body { font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: ant
 .ui-tema span { flex: none; padding-right: 48px; animation: tema-pasa 14s linear infinite; }
 @keyframes tema-pasa { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) { .ui-tema span { animation: none; } .ui-tema span + span { display: none; } }
+
+/* regulador vertical de volumen, sobre el botón de sonido */
+.volumen { position: absolute; left: 181px; bottom: 120px; z-index: 11; width: 48px; height: 204px;
+  opacity: 0; visibility: hidden; translate: 0 10px; transition: opacity .25s, translate .25s var(--ease), visibility 0s .25s; }
+.volumen.abierto { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .25s, translate .25s var(--ease); }
+.volumen::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }   /* puente hasta el botón */
+.volumen__marco { position: absolute; inset: 0; width: 100%; height: 100%; }
+.volumen__marco path { fill: rgba(11, 8, 7, .94); stroke: var(--oro); stroke-width: 2.5px; }
+.volumen__signo { position: absolute; left: 0; width: 100%; top: 9px; text-align: center; font: 700 22px/22px var(--serif-text); color: var(--oro); }
+.volumen__signo--menos { top: auto; bottom: 10px; }
+.volumen__barra { -webkit-appearance: none; appearance: none; position: absolute; left: -46px; top: 87px; width: 140px; height: 30px;
+  margin: 0; background: transparent; rotate: -90deg; cursor: pointer; touch-action: none; outline: none; }
+.volumen__barra::-webkit-slider-runnable-track { height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--oro) var(--v, 50%), rgba(250, 208, 120, .22) var(--v, 50%)); }
+.volumen__barra::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%;
+  background: var(--oro); border: 3px solid #0b0807; box-shadow: 0 0 0 2px var(--oro); }
+.volumen__barra::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(250, 208, 120, .22); }
+.volumen__barra::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--oro); }
+.volumen__barra::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--oro); border: 3px solid #0b0807; box-shadow: 0 0 0 2px var(--oro); }
+.volumen__barra:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--oro), 0 0 10px 4px var(--oro); }
