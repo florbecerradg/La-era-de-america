@@ -86,3 +86,11 @@ Para cambiar una, reemplazá el archivo en `assets/img/secciones/` con el mismo 
 - poblamiento/rupestre.jpg: File:Cueva de las Manos Argentina - panoramio (7).jpg, Hiroki Ogawa (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Cueva_de_las_Manos_Argentina_-_panoramio_(7).jpg
 - poblamiento/fosil.jpg: File:Museum of Natural History Mammuthus meridionalis.jpg, Shadowgate from Novara, ITALY (CC BY 2.0) https://commons.wikimedia.org/wiki/File:Museum_of_Natural_History_Mammuthus_meridionalis.jpg
 - campamento, beringia, pacifico y fuego: imágenes provistas por la alumna.
+
+## Actividades · Reto 1
+
+- img1: mapa de Beringia dibujado para este proyecto (datos de Natural Earth, vía world-atlas).
+- img2: imagen provista por la alumna.
+- img3: "Chinampa grid hd.jpg", Thomas Kole (CC BY 4.0), recortada. https://commons.wikimedia.org/wiki/File:Chinampa_grid_hd.jpg
+- img4: hain3, imagen provista por la alumna.
+- img5: "Familia Yagán en canoa.jpg" (dominio público). https://commons.wikimedia.org/wiki/File:Familia_Yag%C3%A1n_en_canoa.jpg

@@ -1,0 +1,98 @@
+/* Actividades. Medidas tomadas del boceto "actividades introducción" sobre el lienzo de 1920 x 905 */
+.screen--actividades { background: #000; overflow: hidden; }
+.acti { position: absolute; left: 0; top: var(--off); width: 1920px; height: 905px; }
+
+.acti__titulo { position: absolute; margin: 0; white-space: nowrap; font: 700 76px/96px var(--serif-text);
+  background: linear-gradient(175deg, #f7dc9a 25%, #d0a454 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* paso 1 */
+.acti__p1 { position: absolute; inset: 0; z-index: 1; transition: opacity .25s; }
+.acti__p1 .acti__titulo { left: var(--margen); top: 175px; }
+.acti__txt { position: absolute; left: var(--margen); top: 287px; margin: 0; font: 400 26px/31px var(--serif-text); color: var(--ink); }
+.screen--actividades.is-active .acti__p1 .acti__titulo,
+.screen--actividades.is-active .acti__txt { animation: acti-fundido 1.4s ease .3s both; }
+.acti__moneda { position: absolute; top: 406px; width: 172px; height: 172px; perspective: 900px; }
+.acti__moneda:nth-child(1) { left: 190px; }
+.acti__moneda:nth-child(2) { left: 400px; }
+.acti__moneda:nth-child(3) { left: 613px; }
+.acti__giro { position: absolute; inset: 0; transform-style: preserve-3d; }
+.acti__giro i, .acti__giro b { position: absolute; border-radius: 50%; }
+.acti__giro i { inset: 5.6%; background: repeating-conic-gradient(#8a6121 0 2deg, #e3b65a 2deg 4deg); }
+.acti__giro b { inset: 0; background: center / contain no-repeat; backface-visibility: hidden; transform: translateZ(9.5px); }
+.acti__giro b.dorso { transform: rotateY(180deg) translateZ(9.5px); }
+/* entran grandes, una detrás de otra de izquierda a derecha, girando, y quedan girando */
+.screen--actividades.is-active .acti__moneda { animation: acti-moneda 1.1s cubic-bezier(.25, .8, .35, 1) both; }
+.screen--actividades.is-active .acti__moneda:nth-child(1) { animation-delay: 1s; }
+.screen--actividades.is-active .acti__moneda:nth-child(2) { animation-delay: 1.45s; }
+.screen--actividades.is-active .acti__moneda:nth-child(3) { animation-delay: 1.9s; }
+.screen--actividades.is-active .acti__giro { animation: acti-gira 3.6s linear infinite; }
+@keyframes acti-moneda { from { opacity: 0; scale: 3.2; } 35% { opacity: 1; } to { opacity: 1; scale: 1; } }
+@keyframes acti-gira { from { transform: rotateX(-8deg) rotateY(0); } to { transform: rotateX(-8deg) rotateY(360deg); } }
+@keyframes acti-fundido { from { opacity: 0; } to { opacity: 1; } }
+
+/* la piedra: asoma a la derecha; al seguir cruza la pantalla y queda a la izquierda, tapando lo anterior */
+.acti__piedra { position: absolute; left: 1131px; top: -300px; width: 1612px; z-index: 2; pointer-events: none;
+  transform-origin: 789px 755px; }                    /* el centro del disco */
+.screen--actividades.is-active .acti__piedra { animation: acti-piedra 2.2s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes acti-piedra { from { opacity: 0; transform: translateX(150px); } to { opacity: 1; transform: none; } }
+/* cruza de derecha a izquierda y, al pasar por el medio, crece un poco (como si se acercara) */
+.screen--actividades.paso2 .acti__piedra { animation: acti-cruza 2.4s cubic-bezier(.65, 0, .35, 1) both, acti-crece 2.4s ease-in-out both; }
+@keyframes acti-cruza { from { translate: 0 0; } to { translate: -1920px 0; } }
+@keyframes acti-crece { 0%, 100% { scale: 1; } 50% { scale: 1.18; } }
+.paso2 .acti__p1 { opacity: 0; transition-delay: 1.1s; pointer-events: none; }
+
+/* flecha que brilla y empuja hacia la derecha */
+.acti__sigue { position: absolute; left: 1166px; top: 414px; z-index: 3; width: 44px; height: 58px; padding: 0; border: 0; background: none; cursor: pointer; }
+.acti__sigue svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.acti__sigue path { fill: rgba(3, 3, 3, .4); stroke: #f7dc9a; stroke-width: 2.5px; stroke-linejoin: round; transition: fill .25s; }
+.acti__sigue:hover path, .acti__sigue:focus-visible path { fill: #f7dc9a; }
+.screen--actividades.is-active .acti__sigue { animation: acti-fundido .8s ease 2.8s both, acti-empuja 1.5s ease-in-out 3.6s infinite; }
+@keyframes acti-empuja {
+  0%, 100% { translate: 0 0; filter: drop-shadow(0 0 4px rgba(250, 208, 120, .5)); }
+  50% { translate: 12px 0; filter: drop-shadow(0 0 16px rgba(250, 208, 120, 1)); }
+}
+.screen--actividades.paso2 .acti__sigue { animation: none; opacity: 0; pointer-events: none; transition: opacity .25s; }
+
+/* paso 2: aparece escalonado, a velocidad de lectura */
+.acti__p2 { position: absolute; inset: 0; z-index: 3; visibility: hidden; pointer-events: none; }
+.paso2 .acti__p2 { visibility: visible; }
+.acti__titulo--retos { left: 924px; top: 222px; font-size: 64px; }
+.acti__lista { position: absolute; left: 924px; top: 327px; margin: 0; padding: 0; list-style: none; font: 700 28px/48px var(--serif-text); color: #fff; white-space: nowrap; }
+.acti__lista li { position: relative; padding-left: 36px; }
+.acti__lista li::before { content: ""; position: absolute; left: 0; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: #f5ab69; }
+.acti__aviso { position: absolute; left: 924px; top: 500px; width: 545px; margin: 0; font: 700 28px/35px var(--serif-text); color: #fff; }
+.acti__acepto { position: absolute; left: 924px; top: 639px; width: 388px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+.acti__acepto svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.acti__caja { fill: rgba(3, 3, 3, .6); stroke: #f0c875; stroke-width: 3px; transition: fill .25s; }
+.acti__acepto text { fill: #fff; font: 700 25px var(--serif-text); }
+.acti__acepto polyline { fill: none; stroke: #f0c875; stroke-width: 4px; }
+.acti__acepto:hover .acti__caja, .acti__acepto:focus-visible .acti__caja { fill: #f0c875; }
+.acti__acepto:hover text, .acti__acepto:focus-visible text { fill: #14100c; }
+.acti__acepto:hover polyline, .acti__acepto:focus-visible polyline { stroke: #14100c; }
+.paso2 .acti__p2 > *, .paso2 .acti__lista li { animation: acti-entra .8s ease both; }
+.paso2 .acti__lista { animation: none; }
+.paso2 .acti__titulo--retos { animation-delay: 1.7s; }
+.paso2 .acti__lista li:nth-child(1) { animation-delay: 2.9s; }
+.paso2 .acti__lista li:nth-child(2) { animation-delay: 4.3s; }
+.paso2 .acti__lista li:nth-child(3) { animation-delay: 5.7s; }
+.paso2 .acti__aviso { animation-delay: 7.4s; }
+/* el botón llega cuando ya se leyó el aviso y late, impaciente */
+.paso2 .acti__acepto { animation: acti-entra .6s ease 10.6s both, acti-late 2.8s ease-in-out 11.3s infinite; }
+@keyframes acti-entra { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes acti-late {                                /* lento y parejo, como una respiración */
+  0%, 100% { scale: 1; filter: drop-shadow(0 0 3px rgba(250, 208, 120, .3)); }
+  50% { scale: 1.055; filter: drop-shadow(0 0 16px rgba(250, 208, 120, .85)); }
+}
+
+/* reto: el reloj arriba a la derecha */
+.acti__reloj { position: absolute; right: var(--margen); top: 29px; display: flex; align-items: center; gap: 14px; margin: 0; font: 700 34px/1 var(--serif-text); color: #f7dc9a; font-variant-numeric: tabular-nums; }
+.acti__reloj img { width: 46px; height: 46px; }
+.acti__titulo--centro { left: 0; right: 0; top: 320px; text-align: center; font-size: 64px; }
+.acti__pronto { position: absolute; left: 0; right: 0; top: 430px; margin: 0; text-align: center; font: italic 400 30px var(--serif-text); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen--actividades.is-active * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}
+
+/* la hamburguesa queda siempre legible, también cuando la piedra pasa por debajo */
+#stage:has(.screen--actividades.is-active) .ui--burger { filter: drop-shadow(0 0 4px #000) drop-shadow(0 0 8px #000) drop-shadow(0 0 14px #000); }

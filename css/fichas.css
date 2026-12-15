@@ -12,7 +12,7 @@
 /* anterior y volver al mapa apilados a la izquierda, siguiente a la derecha; la hamburguesa va arriba */
 .fm__nav { position: absolute; top: 102px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; outline: none; z-index: 2; }
 .fm__ant { left: var(--margen); width: 156px; }
-.fm__volver { left: var(--margen); top: 145px; width: 210px; }
+.fm__volver { left: var(--margen); top: 106px; width: 210px; }
 .fm__sig { right: var(--margen); width: 156px; }
 .fm__nav svg { display: block; width: 100%; height: 100%; }
 .fm__caja { fill: rgba(3, 3, 3, .85); stroke: var(--oro); stroke-width: 2px; transition: fill .25s; }

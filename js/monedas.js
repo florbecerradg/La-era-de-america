@@ -10,6 +10,7 @@
     sur: { nombre: "de los Pueblos del Sur", moneda: "pueblos-del-sur" }
   };
   var TOTAL = 3;
+  var INVITADO_VE_ACTIVIDADES = true;                  /* para probarlas sin jugar todo; poner false al terminar */
 
   var menu = document.querySelector('[data-screen="menu"]');
   var pantallas = Array.prototype.slice.call(document.querySelectorAll(".screen"));
@@ -172,11 +173,13 @@
       pintarMenu.reloj = setTimeout(terminar, IMPACTO + 700);   /* sube después del golpe */
     } else terminar();
 
-    act.setAttribute("aria-disabled", !lleno);
-    if (lleno) { act.dataset.go = "actividades"; navAct.dataset.go = "actividades"; }
+    var abierto = lleno || (INVITADO_VE_ACTIVIDADES && invitado());
+    act.setAttribute("aria-disabled", !abierto);
+    if (abierto) { act.dataset.go = "actividades"; navAct.dataset.go = "actividades"; }
     else { delete act.dataset.go; delete navAct.dataset.go; }
-    navAct.setAttribute("aria-disabled", !lleno);
-    navAct.querySelector("small").textContent = lleno ? "¡Ya podés entrar!" : "Se abren con las 3 monedas";
+    navAct.setAttribute("aria-disabled", !abierto);
+    navAct.querySelector("small").textContent = abierto ? "¡Ya podés entrar!" : "Se abren con las 3 monedas";
+    act.querySelector(".menu__act-nota").textContent = abierto ? "¡Ya podés entrar!" : "Se abren con las 3 monedas";
   }
 
   /* ---------- eventos ---------- */

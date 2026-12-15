@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fad078;
+        stroke-miterlimit: 10;
+        stroke-width: 11px;
+      }
+
+      .cls-2 {
+        fill: #fad078;
+      }
+    </style>
+  </defs>
+  <rect class="cls-2" x="42.69" y="25.7" width="314.61" height="38.73"/>
+  <rect class="cls-2" x="42.69" y="335.56" width="314.61" height="38.73"/>
+  <polyline class="cls-1" points="82.02 59.98 82.02 103.19 178.16 197.56 82.02 295.5 82.02 338.9"/>
+  <polyline class="cls-1" points="317.98 59.98 317.98 103.19 221.84 197.56 317.98 295.5 317.98 338.9"/>
+  <polygon class="cls-2" points="296.39 326.81 108.16 326.81 133.65 288.86 159.31 280.04 170.52 260.28 200.4 242.97 229.72 260.28 256.12 275.8 296.39 326.81"/>
+</svg>

@@ -343,9 +343,9 @@ window.mapaInteractivo = function (cfg) {
           .on("pointerenter focus", ver)
           .on("pointerleave", quitar)
           .on("click", function () { elegir(i, p); });
-        g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 12).attr("fill", "#030303").attr("stroke", z.c).attr("stroke-width", 2);
-        g.append("text").attr("x", p[0]).attr("y", p[1] + 5).attr("text-anchor", "middle").attr("font-size", 15).attr("font-weight", 700).attr("fill", z.c).text(i + 1);
-        g.append("path").attr("class", "sur__signo").attr("d", "M" + (p[0] - 7) + " " + p[1] + "h14M" + p[0] + " " + (p[1] - 7) + "v14");
+        g.append("circle").attr("cx", p[0]).attr("cy", p[1]).attr("r", 9).attr("fill", "#030303").attr("stroke", z.c).attr("stroke-width", 2);
+        g.append("text").attr("x", p[0]).attr("y", p[1] + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 700).attr("fill", z.c).text(i + 1);
+        g.append("path").attr("class", "sur__signo").attr("d", "M" + (p[0] - 5) + " " + p[1] + "h10M" + p[0] + " " + (p[1] - 5) + "v10");
       });
     });
 

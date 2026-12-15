@@ -13,18 +13,19 @@
 
 .sec { position: absolute; left: 0; top: var(--off); width: 1920px; height: 905px; pointer-events: none; z-index: 2; }
 .sec button { pointer-events: auto; }
-.sec__pueblo { position: absolute; left: var(--margen); top: 122px; margin: 0; font: 400 80px/96px var(--serif);
+.sec__pueblo { position: absolute; left: var(--margen); top: 163px; margin: 0; font: 400 80px/96px var(--serif);
   background: linear-gradient(175deg, #f3d491 20%, #c89443 80%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 3px rgba(0, 0, 0, .9)) drop-shadow(0 3px 4px rgba(0, 0, 0, .6)); }
-.sec__icono { position: absolute; left: var(--margen); top: 240px; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%;
+.sec__icono { position: absolute; left: var(--margen); top: 281px; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%;
   border: 2px solid transparent; background: linear-gradient(#d7ac5e 28%, #b17f2d) padding-box, linear-gradient(#e9c377, #a87828) border-box;
   box-shadow: inset 0 0 4px 1px rgba(62, 40, 8, .7), 0 4px 10px rgba(0, 0, 0, .55); }
 .sec__icono span { width: 46px; height: 40px; background: #1d140a;
   -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
-.sec__titulo { position: absolute; left: 294px; top: 244px; width: 470px; margin: 0; font: 700 28px/34px var(--serif); color: #fff; }
-.sec__texto { position: absolute; left: 294px; top: 290px; width: 440px; margin: 0; font: 400 21px/29px var(--serif-text); color: var(--ink);
+.sec__bloque { position: absolute; left: 294px; top: 285px; }
+.sec__titulo { width: 470px; margin: 0; font: 700 28px/34px var(--serif); color: #fff; }
+.sec__texto { width: 440px; margin: 12px 0 0; font: 400 21px/29px var(--serif-text); color: var(--ink);
   text-shadow: 0 1px 4px rgba(0, 0, 0, .9); }
-.sec__volver { left: var(--margen); top: 96px; width: 210px; }
+.sec__volver { left: var(--margen); top: 106px; width: 210px; }
 
 /* flechas entre secciones: la primera no tiene "anterior" y la última no tiene "siguiente" */
 .sec__flecha { position: absolute; top: 429px; width: 48px; height: 62px; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -36,18 +37,18 @@
 
 /* punto para descubrir, igual que los marcadores del mapa: círculo oscuro con aro del color del pueblo.
    Al posarse se rellena; al hacer clic queda fijo, con una cruz para cerrarlo */
-.sec__punto { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border-radius: 50%; cursor: pointer; outline: none;
-  pointer-events: auto; border: 3px solid var(--pc); background: rgba(3, 3, 3, .82); box-shadow: 0 3px 8px rgba(0, 0, 0, .55);
+.sec__punto { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border-radius: 50%; cursor: pointer; outline: none;
+  pointer-events: auto; border: 2px solid var(--pc); background: rgba(3, 3, 3, .82); box-shadow: 0 3px 8px rgba(0, 0, 0, .55);
   transition: scale .25s var(--ease), background .25s; }
-.sec__punto::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--pc); animation: sec-latido 2.4s ease-out infinite; }
-.sec__punto span::before, .sec__punto span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px;
-  border-radius: 7px; background: var(--pc); transition: width .25s, height .25s, margin .25s, rotate .25s var(--ease), background .25s; }
+.sec__punto::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--pc); animation: sec-latido 2.4s ease-out infinite; }
+.sec__punto span::before, .sec__punto span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 5px; background: var(--pc); transition: width .25s, height .25s, margin .25s, rotate .25s var(--ease), background .25s; }
 .sec__punto:hover, .sec__punto:focus-visible { scale: 1.15; background: var(--pc); }
 .sec__punto:hover span::before, .sec__punto:hover span::after,
 .sec__punto:focus-visible span::before, .sec__punto:focus-visible span::after { background: #fff; }
 .sec__punto.fijo { background: var(--pc); border-color: #fff; }
 .sec__punto.fijo::after { display: none; }
-.sec__punto.fijo span::before, .sec__punto.fijo span::after { width: 22px; height: 4px; margin: -2px 0 0 -11px; background: #fff; rotate: 45deg; }
+.sec__punto.fijo span::before, .sec__punto.fijo span::after { width: 15px; height: 3px; margin: -1.5px 0 0 -7.5px; background: #fff; rotate: 45deg; }
 .sec__punto.fijo span::after { rotate: -45deg; }
 @keyframes sec-latido { from { scale: 1; opacity: .55; } 70%, to { scale: 1.55; opacity: 0; } }
 
@@ -55,13 +56,14 @@
 .sec__cartel { position: absolute; width: 300px; z-index: 2; opacity: 0; visibility: hidden; translate: 0 12px;
   filter: drop-shadow(0 0 14px var(--pc)); transition: opacity .25s, translate .3s var(--ease), visibility 0s .25s; }
 .sec__cartel.abierto { opacity: 1; visibility: visible; translate: 0 0; pointer-events: auto; transition: opacity .25s, translate .3s var(--ease); }
-.sec__cartel > div { padding: 2px; background: var(--pc);
+/* un solo fondo liso por dentro del marco: título, texto y foto comparten márgenes, sin líneas divisorias */
+.sec__cartel > div { position: relative; isolation: isolate; padding: 2px; background: var(--pc);
   clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px); }
-.sec__cartel h4, .sec__cartel p { margin: 0; background: rgba(12, 8, 6, .94); padding: 0 22px; }
-.sec__cartel h4 { padding-top: 16px; font: 400 26px/30px var(--serif); color: var(--pc);
-  clip-path: polygon(19px 0, calc(100% - 19px) 0, 100% 19px, 100% 100%, 0 100%, 0 19px); }
-.sec__cartel p { padding-top: 6px; padding-bottom: 18px; font: 400 18px/24px var(--serif-text); color: #fff;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 19px), calc(100% - 19px) 100%, 19px 100%, 0 calc(100% - 19px)); }
+.sec__cartel > div::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: #19120c;
+  clip-path: polygon(19px 0, calc(100% - 19px) 0, 100% 19px, 100% calc(100% - 19px), calc(100% - 19px) 100%, 19px 100%, 0 calc(100% - 19px), 0 19px); }
+.sec__cartel h4, .sec__cartel p { margin: 0; padding: 0 22px; }
+.sec__cartel h4 { padding-top: 20px; font: 400 26px/30px var(--serif); color: var(--pc); }
+.sec__cartel p { padding-top: 10px; padding-bottom: 22px; font: 400 18px/24px var(--serif-text); color: #fff; }
 .sec__lineas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
 .sec__lineas line { stroke: var(--pc); stroke-width: 3px; opacity: 0; transition: opacity .25s; }
 .sec__lineas line.abierto { opacity: 1; }
@@ -74,6 +76,7 @@
   border: 3px solid var(--pc); background: #16100c; box-shadow: 0 10px 24px rgba(0, 0, 0, .6); }
 .carro__foto span { font: italic 400 20px/1 var(--serif-text); color: var(--ink-soft); }
 .carro__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.carro__foto--entera img { object-fit: contain; }   /* fotos verticales o cuadradas: se ven completas */
 .carro__foto small { position: absolute; left: 0; bottom: 0; padding: 2px 8px; font: 400 11px/14px var(--serif-text); color: #fff; background: rgba(3, 3, 3, .7); }
 .carro__texto { margin-top: 14px; text-align: center; clip-path: inset(0 0 100% 0); transition: clip-path .3s; }
 .carro__paso.visible .carro__texto { clip-path: inset(0); transition: clip-path .6s var(--ease) .35s; }
@@ -104,32 +107,34 @@
 .sec__credito { position: absolute; right: var(--margen); bottom: 6px; max-width: 900px; font: 400 11px/14px var(--serif-text); color: rgba(255, 255, 255, .85); text-align: right; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
 
 /* ============ POBLAMIENTO: fotos enmarcadas, mapa del recorrido y cadena ============ */
-.screen--marco .sec__velo, .screen--poblamiento .sec__velo { background: rgba(3, 3, 3, .86); }
+.screen--marco .sec__velo { background: rgba(3, 3, 3, .86); }
 .screen--poblamiento .sec__velo--galeria { background: rgba(3, 3, 3, .82); }
 .screen--poblamiento .sec__pueblo { font-size: 58px; }
 .screen--poblamiento .sec__titulo { width: 300px; font-size: 26px; line-height: 31px; }
-.screen--poblamiento .sec__texto { left: 270px; top: 334px; width: 320px; font-size: 19px; line-height: 27px; }
+.screen--poblamiento .sec__texto { width: 300px; font-size: 19px; line-height: 27px; }
 .marco { position: absolute; margin: 0; box-sizing: border-box; border: 3px solid var(--pc); background: #16100c; box-shadow: 0 10px 24px rgba(0, 0, 0, .6); }
 .marco img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .marco small { position: absolute; left: 0; bottom: 0; padding: 2px 8px; font: 400 11px/14px var(--serif-text); color: #fff; background: rgba(3, 3, 3, .7); }
 .screen--seccion.is-active .marco, .screen--seccion.is-active .eslabon { animation: sec-entra .7s var(--ease) .45s both; }
 
-.marco--mapa { border-color: var(--oro); background: #0d0b09; overflow: hidden; }
+.marco--mapa { left: 0; top: 0; width: 1920px; height: 1080px; border: 0; background: #030303; box-shadow: none; }
 .marco--mapa svg { display: block; width: 100%; height: 100%; }
-.mapa__rejilla { fill: none; stroke: #fad078; stroke-width: .7; stroke-opacity: .2; }
-.mapa__tierra { fill: #a57c45; }
-.marco--mapa text { fill: #fbf0da; font: 700 17px var(--serif-text); letter-spacing: .06em; paint-order: stroke; stroke: rgba(20, 12, 4, .85); stroke-width: 4px; }
-.marco--mapa text.mar { fill: #e2b266; font: italic 400 20px var(--serif-text); }
+.screen--seccion.is-active .marco--mapa { animation: sec-aparece .7s ease .2s both; }
+.mapa__rejilla { fill: none; stroke: #fad078; stroke-width: .7; stroke-opacity: .3; }
+.mapa__tierra { fill: url(#grano-pob); stroke: #fad078; stroke-opacity: .55; stroke-width: .9; }
+.mapa__fronteras { fill: none; stroke: #f4dfc8; stroke-opacity: .35; stroke-width: .7; }
+.marco--mapa text { fill: #e0cbb0; font: 400 15px var(--serif-text); letter-spacing: .14em; paint-order: stroke; stroke: rgba(20, 12, 4, .8); stroke-width: 3px; }
+.marco--mapa text.mar { fill: #8d7b66; font: italic 400 18px var(--serif-text); letter-spacing: .04em; }
 .ruta { fill: none; stroke: #ffd37a; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(0, 0, 0, .8)); stroke-dasharray: 1; }
 .ruta__punta { fill: #ffd37a; stroke: #3a2508; stroke-width: 1; }
 .screen--seccion.is-active .ruta { animation: ruta-avanza 3.2s ease-in-out .8s both; }
 @keyframes ruta-avanza { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .screen--seccion.is-active .ruta__punta { animation: sec-aparece .6s ease 3.6s both; }
 
-.sec__cartel--foto { width: 440px; z-index: 3; }
-.sec__cartel--foto p { padding-bottom: 12px; clip-path: none; }
-.sec__cartel--foto img { display: block; box-sizing: border-box; width: 100%; height: 232px; object-fit: cover; padding: 0 14px 14px; background: rgba(12, 8, 6, .94);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 19px), calc(100% - 19px) 100%, 19px 100%, 0 calc(100% - 19px)); }
+.sec__cartel--foto { width: 340px; z-index: 3; }
+.sec__cartel--foto p { padding-bottom: 14px; }
+.sec__cartel--foto img { display: block; box-sizing: border-box; width: calc(100% - 44px); height: 170px; margin: 0 22px; object-fit: cover; }
+.sec__cartel--foto > div { padding-bottom: 24px; }
 
 .eslabon { position: absolute; width: 230px; height: 220px; box-sizing: border-box; padding: 18px 16px; text-align: center;
   border: 2px solid var(--pc); background: rgba(12, 8, 6, .92); box-shadow: 0 10px 24px rgba(0, 0, 0, .6); }
@@ -141,7 +146,7 @@
 .screen--seccion.is-active .eslabon__flecha { animation: sec-aparece .5s ease calc(.9s + var(--i) * .45s) both; }
 
 /* menús del poblamiento */
-.screen--pob .pob__volver { left: var(--margen); top: 96px; width: 130px; }
+.screen--pob .pob__volver { left: var(--margen); top: 106px; width: 130px; }
 .pob__titulo { position: absolute; left: 0; right: 0; top: 150px; margin: 0; text-align: center; font: 400 76px/90px var(--serif);
   background: linear-gradient(175deg, #f3d491 20%, #c89443 80%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 3px rgba(0, 0, 0, .9)) drop-shadow(0 3px 4px rgba(0, 0, 0, .6)); }
@@ -160,3 +165,25 @@
   .screen--seccion.is-active .marco, .screen--seccion.is-active .eslabon, .screen--seccion.is-active .eslabon__flecha,
   .screen--seccion.is-active .ruta, .screen--seccion.is-active .ruta__punta { animation: none; }
 }
+
+/* cazadores y recolectores: título en dos renglones */
+.screen--campamento .sec__pueblo, .screen--recorrido .sec__pueblo, .screen--caza .sec__pueblo { width: 420px; font-size: 42px; line-height: 48px; }
+/* campamento: sombra suave solo en la esquina de arriba a la izquierda, donde van los textos */
+.screen--campamento .sec__velo { background: radial-gradient(1300px 1150px at 0 0, rgba(3, 3, 3, .92), rgba(3, 3, 3, .84) 35%, rgba(3, 3, 3, .55) 58%, rgba(3, 3, 3, .2) 78%, transparent 92%); }
+.screen--campamento .sec__titulo, .screen--campamento .sec__texto { color: #fff; text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 14px rgba(0, 0, 0, .95); }
+.screen--campamento .sec__pueblo { filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 8px rgba(0, 0, 0, .95)); }
+/* la flecha al mapa aparece cuando ya se abrieron todos los puntos */
+.screen--seccion[data-candado]:not(.abierta) .sec__flecha--sig { visibility: hidden; }
+.screen--seccion.is-active.abierta[data-candado] .sec .sec__flecha--sig { animation: sec-entra .6s var(--ease) both, flecha-lista 1.6s ease-in-out .6s infinite; }
+@keyframes flecha-lista { 0%, 100% { scale: 1; filter: drop-shadow(0 0 4px rgba(250, 208, 120, .5)); } 50% { scale: 1.18; filter: drop-shadow(0 0 16px rgba(250, 208, 120, 1)); } }
+@media (prefers-reduced-motion: reduce) { .screen--seccion.is-active.abierta[data-candado] .sec .sec__flecha--sig { animation: none; } }
+/* tarjeta de la elección: se ve el campamento, no solo el río */
+.caminos .camino:first-child .camino__foto { background-position: 85% 85%; }
+/* cadena: ventanas del ancho de cada eslabón, para verlas todas juntas */
+.screen--cadena .sec__cartel { width: 229px; }
+.screen--cadena .sec__cartel h4 { padding: 14px 16px 0; font-size: 22px; line-height: 26px; }
+.screen--cadena .sec__cartel p { padding-left: 16px; padding-right: 16px; font-size: 17px; line-height: 22px; }
+/* puntos amarillo y blanco: el signo va oscuro para que se vea al rellenarse */
+.sec__punto.sec__punto--claro.fijo span::before, .sec__punto.sec__punto--claro.fijo span::after,
+.sec__punto.sec__punto--claro:hover span::before, .sec__punto.sec__punto--claro:hover span::after,
+.sec__punto.sec__punto--claro:focus-visible span::before, .sec__punto.sec__punto--claro:focus-visible span::after { background: #1d140a; }

@@ -101,6 +101,7 @@
       lista: [
         {"tema": "caza", "titulo": "Caza y recolección", "texto": "Los selk’nam vivían en el interior de la Isla Grande de Tierra del Fuego. Cazaban guanacos y zorros con arcos y flechas. El guanaco les daba alimento y su piel les servía para abrigarse.", "puntos": [{"n": "Guanaco", "t": "Del guanaco aprovechaban la carne para comer y la piel para hacer mantos y refugios.", "x": 1080, "y": 690, "lado": "der"}, {"n": "Arco y flechas", "t": "Los usaban para cazar animales como el guanaco y el zorro.", "x": 1650, "y": 885}], "foto": true, "credito": "Foto: amanderson2 (CC BY 2.0), vía Wikimedia Commons"},
         {"tema": "aldeas", "titulo": "Mantos y refugios", "texto": "Los selk’nam se movían por la isla en grupos de varias familias. Para protegerse del frío, armaban toldos y refugios con pieles de guanaco. Con esas mismas pieles también hacían grandes mantos.", "puntos": [{"n": "Refugio", "t": "Usaban pieles de guanaco para cubrir sus refugios y resguardarse del frío.", "x": 1030, "y": 730, "lado": "abajo"}, {"n": "Manto", "t": "Con las pieles también hacían grandes mantos que se ponían sobre los hombros para abrigarse.", "x": 1470, "y": 730, "lado": "abajo"}], "foto": true, "credito": "Foto: Autor desconocido (dominio público), vía Wikimedia Commons"},
+        {"tema": "creencias", "titulo": "Creencias: el Hain", "texto": "El Hain era una ceremonia selk’nam que marcaba el paso de los muchachos a la vida adulta. Algunos participantes usaban máscaras y se pintaban el cuerpo de rojo, blanco y negro para representar a espíritus, algunos vinculados con la naturaleza. Con sus apariciones, ponían a prueba la valentía de los jóvenes.", "galeria": [{"n": "Máscaras", "archivo": "hain1", "entera": true, "t": "Máscaras del Hain: cada diseño, con sus formas y sus colores, era distinto."}, {"n": "Cuerpos pintados", "archivo": "hain2b", "entera": true, "t": "Un grupo de hombres selk’nam con el cuerpo pintado para la ceremonia."}, {"n": "Los espíritus", "archivo": "hain3", "entera": true, "t": "Con pintura y máscaras, los participantes se transformaban en distintos espíritus."}, {"n": "Capucha y manto", "archivo": "hain4", "entera": true, "t": "Un participante de espaldas, con una capucha en punta y un manto pintado."}]},
         {"tema": "hoy", "titulo": "Su vida hoy", "texto": "El pueblo selk’nam sigue presente. Hoy hay personas que se reconocen como parte de este pueblo. Como otros pueblos originarios, tienen derecho a mantener sus costumbres y a recibir una educación que respete su cultura y su lengua.", "galeria": [{"n": "Museo", "archivo": "h1", "credito": "© MuseoFCR (CC0) · Wikimedia Commons", "t": "Los museos de Tierra del Fuego guardan objetos que ayudan a conocer la historia selk’nam."}, {"n": "Arco y flechas", "archivo": "h2", "credito": "© Francesco Bini (CC BY-SA 4.0) · Wikimedia Commons", "t": "Arco, flechas y un tocado de piel selk’nam, conservados en un museo."}, {"n": "Cesto", "archivo": "h3", "credito": "© Museo Municipal Virginia Choquin… (CC BY-SA 4.0) · Wikimedia Commons", "t": "La cestería es uno de los saberes que se quieren mantener vivos."}]}
       ]
     },
@@ -155,13 +156,13 @@
 
   function limitar(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
-  function cartel(i, n, t, x, y, img) {
-    return '<div class="sec__cartel' + (img ? " sec__cartel--foto" : "") + '" id="' + i + '" role="tooltip" style="left:' + x + 'px;top:' + y + 'px">' +
+  function cartel(i, n, t, x, y, img, color) {
+    return '<div class="sec__cartel' + (img ? " sec__cartel--foto" : "") + '" id="' + i + '" role="tooltip" style="left:' + x + 'px;top:' + y + 'px' + (color ? ";--pc:" + color : "") + '">' +
       '<div><h4>' + n + '</h4><p>' + t + '</p>' + (img ? '<img src="' + img + '" alt="">' : "") + '</div></div>';
   }
 
-  function punto(i, n, x, y, sonido) {
-    return '<button type="button" class="sec__punto"' + (sonido ? ' data-sonido="' + sonido + '"' : "") + ' style="left:' + x + 'px;top:' + y + 'px" aria-label="' + n +
+  function punto(i, n, x, y, sonido, color) {
+    return '<button type="button" class="sec__punto' + (color ? " sec__punto--claro" : "") + '"' + (sonido ? ' data-sonido="' + sonido + '"' : "") + ' style="left:' + x + 'px;top:' + y + 'px' + (color ? ";--pc:" + color : "") + '" aria-label="' + n +
       '" aria-describedby="' + i + '" aria-expanded="false"><span></span></button>';
   }
 
@@ -177,8 +178,8 @@
         x2 = p.x; y2 = p.lado === "abajo" ? y : y + 160;
       }
       if (p.cx !== undefined) { x = p.cx; y = p.cy; x2 = p.lx; y2 = p.ly; }   /* cartel en un lugar fijo */
-      lineas += '<line data-k="' + k + '" x1="' + p.x + '" y1="' + p.y + '" x2="' + x2 + '" y2="' + y2 + '"/>';
-      cosas += punto(base + k, p.n, p.x, p.y, p.sonido) + cartel(base + k, p.n, p.t, x, y, p.img);
+      lineas += '<line data-k="' + k + '"' + (p.color ? ' style="--pc:' + p.color + '"' : "") + ' x1="' + p.x + '" y1="' + p.y + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+      cosas += punto(base + k, p.n, p.x, p.y, p.sonido, p.color) + cartel(base + k, p.n, p.t, x, y, p.img, p.color);
     });
     return '<svg class="sec__lineas" viewBox="0 0 ' + W + ' ' + ALTO + '" aria-hidden="true">' + lineas + '</svg>' + cosas;
   }
@@ -186,7 +187,7 @@
   /* "Su vida hoy": las fotos de a una, a la derecha, con flechas; debajo se despliega su texto */
   function galeria(carpeta, fotos) {
     var pasos = fotos.map(function (f, k) {
-      return '<figure class="carro__paso' + (k ? "" : " visible") + '"><div class="carro__foto"><span>' + f.archivo + '</span>' +
+      return '<figure class="carro__paso' + (k ? "" : " visible") + '"><div class="carro__foto' + (f.entera ? " carro__foto--entera" : "") + '"><span>' + f.archivo + '</span>' +
         '<img src="' + carpeta + f.archivo + '.jpg" alt="' + f.n + '" onerror="this.remove()">' +
         (f.credito ? '<small>' + f.credito + '</small>' : "") + '</div>' +
         '<figcaption class="carro__texto"><div><h4>' + f.n + '</h4><p>' + f.t + '</p></div></figcaption></figure>';
@@ -232,7 +233,8 @@
 
     p.lista.forEach(function (sec, k) {
       var s = document.createElement("section"), base = ids[k] + "-c";
-      s.className = "screen screen--seccion" + (sec.escena ? " screen--marco" : "") + (p.nivel ? " screen--poblamiento" : "");
+      s.className = "screen screen--seccion" + (sec.escena ? " screen--marco" : "") + (p.nivel ? " screen--poblamiento" : "") + (sec.clase ? " " + sec.clase : "");
+      if (sec.candado) s.dataset.candado = "1";         /* la flecha se habilita al abrir todos los puntos */
       if (sec.uno) s.dataset.uno = "1";                /* un solo cartel abierto a la vez */
       s.dataset.screen = ids[k];
       s.dataset.group = "ficha";                       /* misma música que los menús */
@@ -242,15 +244,15 @@
       var nombres = (sec.puntos || []).length ? interactiva(base, sec.puntos) : "";
       s.innerHTML =
         '<div class="sec__escena"><div class="sec__fondo" data-fondo="' +
-          (sec.foto ? carpeta + sec.tema + ".jpg" : p.fondo || "assets/img/menus/" + id + ".jpg") + '"></div></div>' +
+          (sec.imagen ? carpeta + sec.imagen + ".jpg" : sec.foto ? carpeta + sec.tema + ".jpg" : p.fondo || "assets/img/menus/" + id + ".jpg") + '"></div></div>' +
         '<div class="sec__velo' + (sec.galeria ? " sec__velo--galeria" : "") + '"></div>' +
         (sec.escena ? '<div class="sec__escena">' + sec.escena + '</div>' : "") +
         '<div class="sec__escena sec__escena--puntos">' + nombres + '</div>' +
         '<div class="sec">' +
           '<h2 class="sec__pueblo">' + p.nombre + '</h2>' +
           '<span class="sec__icono" aria-hidden="true"><span style="-webkit-mask-image:' + icono + ';mask-image:' + icono + '"></span></span>' +
-          '<h3 class="sec__titulo">' + sec.titulo + '</h3>' +
-          '<p class="sec__texto">' + sec.texto + '</p>' +
+          '<div class="sec__bloque"><h3 class="sec__titulo">' + sec.titulo + '</h3>' +
+          '<p class="sec__texto">' + sec.texto + '</p></div>' +
           (sec.galeria ? galeria(carpeta, sec.galeria) : "") +
           (sec.credito ? '<small class="sec__credito">' + sec.credito + '</small>' : "") +
           (sec.tema === "hoy" ? otro(id) : "") +
@@ -290,6 +292,11 @@
       var pantalla = b.closest(".screen");
       if (si && pantalla.dataset.uno) Array.prototype.forEach.call(pantalla.querySelectorAll(".sec__punto.fijo"), function (o) { fijar(o, false); });
       fijar(b, si);
+      if (pantalla.dataset.candado) {
+        b.dataset.leido = "1";
+        var faltan = pantalla.querySelectorAll(".sec__punto:not([data-leido])").length;
+        if (!faltan) pantalla.classList.add("abierta");
+      }
       if (b.dataset.sonido) tocar(si ? b.dataset.sonido : null);
     });
   });

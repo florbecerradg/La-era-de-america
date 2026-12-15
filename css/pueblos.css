@@ -24,8 +24,8 @@
 /* al posarse, el número se transforma en un "+" */
 .sur__marca circle { transition: fill .25s, r .25s var(--ease); }
 .sur__marca text, .sur__signo { transform-box: fill-box; transform-origin: center; transition: opacity .25s, rotate .35s var(--ease), scale .35s var(--ease); }
-.sur__signo { fill: none; stroke: #030303; stroke-width: 3.5px; stroke-linecap: round; opacity: 0; rotate: -90deg; scale: .3; pointer-events: none; }
-.sur__marca.mas circle { fill: var(--c); r: 16px; }
+.sur__signo { fill: none; stroke: #030303; stroke-width: 2.5px; stroke-linecap: round; opacity: 0; rotate: -90deg; scale: .3; pointer-events: none; }
+.sur__marca.mas circle { fill: var(--c); r: 12px; }
 .sur__marca.mas text { opacity: 0; rotate: 90deg; scale: .3; }
 .sur__marca.mas .sur__signo { opacity: 1; rotate: 0deg; scale: 1; }
 
@@ -90,4 +90,4 @@
 .sur__ficha .sur__credito { margin: 6px 68px 0 0; font: 400 11px/14px var(--serif-text); color: var(--ink-soft); }
 
 /* "Volver" de los mapas: donde estaba el menú hamburguesa */
-.sur .sur__volver { left: var(--margen); top: 29px; width: 130px; }
+.sur .sur__volver { left: var(--margen); top: 106px; width: 130px; }
