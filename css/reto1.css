@@ -1,9 +1,9 @@
 /* Reto 1. Medidas tomadas del boceto "RETO1-02" sobre el lienzo de 1920 x 905 */
 .screen--reto1 { background: #fff; overflow: hidden; }
-.r1 { position: absolute; left: 0; top: var(--off); width: 1920px; height: 905px; color: #14100c; font-family: var(--serif-text); }
+.r1 { position: absolute; left: 0; top: calc(var(--off) + 36px); width: 1920px; height: 905px; color: #14100c; font-family: var(--serif-text); }
 .r1 > * { position: absolute; margin: 0; }
-/* la hamburguesa se corre al margen para no pisar "RETO 1" */
-#stage:has(.screen--reto1.is-active) .ui--burger { left: 100px; }
+/* la hamburguesa queda en la grilla, arriba del título; sobre el fondo blanco el sonido va en negro */
+#stage:has(.screen--reto1.is-active):has(#r1-portada[hidden]) .ui--mute img { filter: brightness(0); }
 
 /* 1.º el título, 2.º la bajada, después la línea que se abre de izquierda a derecha */
 .r1__titulo { left: var(--margen); top: 37px; font: 700 52px/62px var(--serif-text); color: #d9a93f; animation: r1-aparece .5s ease .1s both; }
@@ -59,7 +59,7 @@
 /* la correcta sube y abajo aparece la explicación */
 .resuelta .r1__op:not(.sube) { opacity: 0; pointer-events: none; }
 .r1__op.sube { translate: 0 var(--sube); }
-.r1__explica { left: 1031px; top: 494px; width: 655px; font: 700 25px/33px var(--serif-text); opacity: 0; transition: opacity .5s ease .5s; }
+.r1__explica { left: 1031px; top: 494px; width: 655px; font: 300 25px/33px "ITC Garamond", var(--serif-text); opacity: 0; transition: opacity .5s ease .5s; }
 .resuelta .r1__explica { opacity: 1; }
 
 .r1__n { left: 910px; width: 100px; top: 781px; text-align: center; font: 700 46px/56px var(--serif-text); color: #f5a15c; animation: r1-aparece .5s ease 1.3s both; }
@@ -98,6 +98,24 @@
 .lista .r2__num { color: #008f55; border-color: #008f55; box-shadow: none; font-size: 27px; }
 .r2__txt { font: 700 23px/28px var(--serif-text); }
 .r2__txt em { font-style: normal; color: #008f55; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- reto 3: verdadero o falso (boceto "RETO 3 diseño") ---------- */
+.r3 .r1__marco, .r3 .r1__dentro { --p: 19px; }
+.r3 .r1__marco { left: 609px; top: 178px; width: 702px; height: 268px; }
+.r3 .r1__foto { object-fit: cover; }
+.r3__caja { left: 609px; top: 475px; width: 702px; min-height: 80px; box-sizing: border-box; padding: 11px 56px; display: flex; align-items: center; background: #f5eee0;
+  clip-path: polygon(19px 0, calc(100% - 19px) 0, 100% 19px, 100% calc(100% - 19px), calc(100% - 19px) 100%, 19px 100%, 0 calc(100% - 19px), 0 19px);
+  animation: r1-aparece .7s ease 1.9s both; }
+.r3__frase { margin: 0; font: 700 25px/28px var(--serif-text); transition: opacity .35s; }
+.r3__frase.explica { font: 300 21px/25px "ITC Garamond", var(--serif-text); }
+.r3__frase.cambia { opacity: 0; }
+.r3__frase em { font-style: italic; }
+.r3 .r1__opciones { left: 614px; top: 587px; width: 692px; }
+.r3 .r1__op { top: 0; left: calc(var(--i) * 381px); width: 311px; min-height: 72px; justify-content: center; font-size: 34px; background: #f0c86f;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px); }
+.r3 .r1__op::before { inset: 3px; clip-path: polygon(12.5px 0, calc(100% - 12.5px) 0, 100% 12.5px, 100% calc(100% - 12.5px), calc(100% - 12.5px) 100%, 12.5px 100%, 0 calc(100% - 12.5px), 0 12.5px); }
+.r3 .r1__op.ok { background: #008f55; }
+.r3 .r1__op.mal { background: #cf1f2e; }
 
 /* cierre */
 .r1--fin > * { left: 0; right: 0; text-align: center; animation: r1-aparece .7s ease both; }

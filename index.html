@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="css/secciones.css?v=1434">
 <link rel="stylesheet" href="css/monedas.css?v=2">
 <link rel="stylesheet" href="css/actividades.css?v=3">
-<link rel="stylesheet" href="css/reto1.css?v=3">
+<link rel="stylesheet" href="css/reto1.css?v=6">
+<link rel="stylesheet" href="css/final.css?v=8">
 </head>
 <body>
 
@@ -165,7 +166,7 @@
     </div>
   </section>
   <!-- ACTIVIDADES: introducción en dos pasos, sobre la misma pantalla (la piedra se desliza) -->
-  <section class="screen screen--actividades" data-screen="actividades">
+  <section class="screen screen--actividades" data-screen="actividades" data-pista="assets/audio/mistica.mp3" data-volumen="0.3" data-reiniciar="1">
     <div class="acti">
       <div class="acti__p1">
         <h2 class="acti__titulo">¡Lo lograste!</h2>
@@ -193,8 +194,33 @@
       </div>
     </div>
   </section>
+  <!-- final del desafío: el tumi, la frase y los créditos (js/final.js) -->
+  <section class="screen screen--final" data-screen="final" data-pista="assets/audio/mistica-final.mp3?v=2" data-volumen="0.5" data-loop="no" data-siempre="1" data-reiniciar="1">
+    <div class="fin" id="fin">
+      <div class="fin__cierre">
+        <div class="fin__figura"><img src="assets/img/actividades/inti.webp" alt="Tumi: cuchillo ceremonial de oro con una figura con tocado"></div>
+        <div class="fin__texto">
+          <h2>¡Lo lograste!</h2>
+          <p class="fin__datos" id="fin-datos">Contestaste <span id="fin-aciertos">8</span> respuestas correctas<br>en <span id="fin-tiempo">02:47</span> minutos</p>
+          <p>Los pueblos indígenas son parte de nuestro pasado y también de nuestro presente.</p>
+          <p>Aunque el esplendor de sus grandes imperios haya<br> terminado, su historia sigue viva, en lo que comemos, en<br> palabras que decimos todos los días y en las personas que<br> hoy cuidan su cultura.</p>
+          <p class="fin__clave">Recordalos y aprendé de ellos. Mientras alguien cuente su historia, no van a desaparecer.</p>
+        </div>
+      </div>
+      <div class="fin__creditos">
+        <div class="fin__rollo">
+          <h2>La Era de América</h2>
+          <p><span>Final de la materia:</span>Taller de Diseño para la Educación</p>
+          <p><span>Profesora:</span>Mara Tornini</p>
+          <p><span>Alumna y diseñadora:</span>Florencia A. Becerra C.</p>
+        </div>
+      </div>
+      <div class="fin__negro"></div>
+    </div>
+  </section>
+
   <!-- RETO 1: preguntas (las arma js/reto1.js) -->
-  <section class="screen screen--reto1" data-screen="reto-1">
+  <section class="screen screen--reto1" data-screen="reto-1" data-pista="assets/audio/actividades.mp3" data-volumen="0.1225" data-reiniciar="1">
     <div class="r1" id="r1"></div>
     <div class="portada" id="r1-portada" hidden></div>
   </section>
@@ -262,10 +288,10 @@
 <script src="js/fichas.js?v=13"></script>
 <script src="js/poblamiento.js?v=62131"></script>
 <script src="js/secciones.js?v=20"></script>
-<script src="js/app.js?v=26"></script>
+<script src="js/app.js?v=29"></script>
 <script src="js/monedas.js?v=4"></script>
-<script src="js/actividades.js?v=2"></script>
-<script src="js/reto1.js?v=5"></script>
+<script src="js/actividades.js?v=3"></script>
+<script src="js/reto1.js?v=9"></script>
 <script src="js/menu.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>

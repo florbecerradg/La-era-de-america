@@ -83,7 +83,7 @@
     if (d && d.pista) {
       if (!propias[d.pista]) {
         var a = new Audio(d.pista);
-        a.loop = true;
+        a.loop = d.loop !== "no";
         a.volume = 0;
         propias[d.pista] = { audio: a, volumen: +d.volumen };
       }
@@ -96,15 +96,17 @@
 
   function updateMusic(id) {
     var toca = pista(id);
+    var calla = muted && !(byId[id] && byId[id].dataset.siempre);   /* en el final suena aunque esté silenciado */
     var todas = [[music, 0.6], [mapa, 0.12]].concat(Object.keys(propias).map(function (k) {
       return [propias[k].audio, propias[k].volumen];
     }));
     todas.forEach(function (par) {
       var audio = par[0];
-      if (audio !== toca || muted) {
+      if (audio !== toca || calla) {
         if (!audio.paused) fade(audio, 0, FADE_OUT);   /* al volver retoma donde estaba */
         return;
       }
+      if (audio.ended) return;                         /* la del final suena una sola vez */
       if (audio.paused) {                              /* sigue sin cortarse entre pantallas */
         audio.volume = 0;
         var p = audio.play();
@@ -189,6 +191,8 @@
     current = id;
     cargarFondo(id);
     byId[id].classList.add("is-active");
+    var d = byId[id].dataset;
+    if (d.reiniciar && propias[d.pista]) propias[d.pista].audio.currentTime = 0;
     updateMusic(id);
     updateSfx(id);
     updateUI(id);
@@ -310,6 +314,15 @@
     if (muted) { muted = false; updateMusic(current); }
     clearInterval(propias[k].audio.fadeTimer);
     propias[k].audio.volume = propias[k].volumen;
+  });
+
+  /* el final no tiene menú: cuando terminaron los créditos, un clic vuelve al menú principal */
+  var finalDesde = 0;
+  new MutationObserver(function () {
+    finalDesde = byId.final.classList.contains("is-active") ? finalDesde || Date.now() : 0;
+  }).observe(byId.final, { attributes: true, attributeFilter: ["class"] });
+  byId.final.addEventListener("click", function () {
+    if (finalDesde && Date.now() - finalDesde > 67000) fadeTo("menu");
   });
 
   /* clic en la imagen de la intro también avanza */

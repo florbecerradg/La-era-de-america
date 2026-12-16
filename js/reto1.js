@@ -1,4 +1,4 @@
-/* Retos 1 (cinco preguntas con imagen) y 2 (sopa de letras), uno atrás del otro y con el mismo cronómetro. Las imágenes van en assets/img/actividades/reto1/img1.jpg … img5.jpg */
+/* Retos 1 (cinco preguntas con imagen), 2 (sopa de letras) y 3 (verdadero o falso), uno atrás del otro y con el mismo cronómetro. Las imágenes van en assets/img/actividades/reto1/img1.jpg … img5.jpg */
 (function () {
   "use strict";
 
@@ -21,6 +21,23 @@
       o: ["Los yámanas", "Los diaguitas", "Los huarpes"], bien: 0,
       e: "Los yámanas usaban sus canoas para trasladarse entre las costas y las islas y buscar alimento." }
   ];
+  var VF = ["Verdadero", "Falso"];
+  var AFIRMACIONES = [
+    { p: "En una casa guaraní podían vivir varias familias bajo el mismo techo.", o: VF, bien: 0,
+      e: "Esas casas eran grandes y se llamaban <em>malocas</em>." },
+    { p: "Los huarpes regaban sus cultivos solo con agua de lluvia.", o: VF, bien: 1,
+      e: "Construían canales llamados <em>acequias</em> para llevar agua de los ríos y las lagunas hasta sus cultivos." },
+    { p: "Los mayas usaban calendarios para planear sus cosechas y sus fiestas.", o: VF, bien: 0,
+      e: "Observaban el cielo y usaban sus calendarios para organizar esas actividades." },
+    { p: "Los tehuelches usaban boleadoras para cazar animales en la Patagonia.", o: VF, bien: 0,
+      e: "Las boleadoras tenían piedras atadas a cuerdas que podían enredarse en las patas del animal." },
+    { p: "Vivir de forma sedentaria significa mudarse de un lugar a otro para buscar comida.", o: VF, bien: 1,
+      e: "Vivir de forma sedentaria significa quedarse en un mismo lugar. Algunos grupos formaron aldeas donde podían cultivar y criar animales." }
+  ];
+  var lista = PREGUNTAS, reto = 1, aciertos3 = 0;
+  /* imágenes de referencia del reto 3: acompañan sin dar pista */
+  var FOTOS3 = ["assets/img/menus/guaranies.jpg", "assets/img/menus/huarpes.jpg", "assets/img/menus/mayas.jpg",
+                "assets/img/menus/tehuelches.jpg", "assets/img/secciones/poblamiento/rupestre.jpg"];
   var FOTOS = "assets/img/actividades/reto1/img";
   var RETOS = { 1: "Respondé las preguntas", 2: "Resolvé la sopa de letras", 3: "¿Verdadero o falso?" };
   var PORTADA_MS = 3600, LEER_MS = 6500;
@@ -56,42 +73,62 @@
 
   /* ---------- una pregunta ---------- */
   function mostrar() {
-    luego(3700, correr);                               /* arranca cuando ya están las opciones */
-    var q = PREGUNTAS[n], foto = FOTOS + (n + 1) + ".jpg?v=2";
-    caja.className = "r1";
-    caja.innerHTML =
-      '<h2 class="r1__titulo">RETO 1</h2><p class="r1__sub">Contestá correctamente:</p><span class="r1__linea"></span>' +
-      '<p class="r1__reloj" id="r1-reloj">' + texto() + '</p>' +
-      '<div class="r1__marco"><div class="r1__dentro"><span class="r1__falta">img' + (n + 1) + ' reto1</span>' +
-      '<img class="r1__difusa" src="' + foto + '" alt="" onerror="this.remove()"><img class="r1__foto" src="' + foto + '" alt="" onerror="this.remove()"></div></div>' +
+    var sigue = n > 0, ADELANTO = 1100;                /* entre pregunta y pregunta el encabezado se queda quieto */
+    luego(sigue ? 3700 - ADELANTO : 3700, correr);     /* arranca cuando ya están las opciones */
+    var q = lista[n], vf = reto === 3, foto = vf ? FOTOS3[n] : FOTOS + (n + 1) + ".jpg?v=2";
+    caja.className = "r1" + (vf ? " r3" : "");
+    var reloj = document.getElementById("r1-reloj");
+    if (sigue) while (reloj.nextSibling) reloj.nextSibling.remove();   /* se cambia solo lo de abajo de la línea */
+    else caja.innerHTML =
+      '<h2 class="r1__titulo">RETO ' + reto + '</h2><p class="r1__sub">' + (vf ? 'Distinguí entre lo falso y lo verdadero' : 'Contestá correctamente:') + '</p><span class="r1__linea"></span>' +
+      '<p class="r1__reloj" id="r1-reloj">' + texto() + '</p>';
+    reloj = document.getElementById("r1-reloj");
+    reloj.insertAdjacentHTML("afterend",
+      '<div class="r1__marco"><div class="r1__dentro">' +
+        '<img class="r1__difusa" src="' + foto + '" alt=""><img class="r1__foto" src="' + foto + '" alt="">' +
+      '</div></div>' +
       (q.credito ? '<small class="r1__credito">' + q.credito + '</small>' : '') +
-      '<h3 class="r1__pregunta">' + q.p + '</h3>' +
+      (vf ? '<div class="r3__caja"><p class="r3__frase">' + q.p + '</p></div>' : '<h3 class="r1__pregunta">' + q.p + '</h3>') +
       '<div class="r1__opciones">' + q.o.map(function (t, i) {
-        return '<button type="button" class="r1__op" data-i="' + i + '" style="--i:' + i + '"><span><b>' + "ABC"[i] + '.</b> ' + t + '</span></button>';
+        return '<button type="button" class="r1__op" data-i="' + i + '" style="--i:' + i + '"><span>' + (vf ? '' : '<b>' + "ABC"[i] + '.</b> ') + t + '</span></button>';
       }).join("") + '</div>' +
       '<p class="r1__explica"></p>' +
-      '<p class="r1__n">' + (n + 1) + '/' + PREGUNTAS.length + '</p>';
+      '<p class="r1__n">' + (n + 1) + '/' + lista.length + '</p>');
+    if (sigue && caja.getAnimations) caja.getAnimations({ subtree: true }).forEach(function (a) {
+      var t = a.effect && a.effect.target;
+      if (a.animationName && t && (reloj.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) a.currentTime = ADELANTO;
+    });
   }
 
   function responder(b) {
     frenar();
-    var q = PREGUNTAS[n], bien = Number(b.dataset.i) === q.bien;
+    var q = lista[n], bien = Number(b.dataset.i) === q.bien;
     var correcta = caja.querySelector('.r1__op[data-i="' + q.bien + '"]');
     caja.classList.add("contestada");
     b.classList.add(bien ? "ok" : "mal");
     caja.classList.add(bien ? "acierto" : "error");
-    if (bien) aciertos++;
+    if (bien) { if (reto === 3) aciertos3++; else aciertos++; }
     else luego(450, function () { correcta.classList.add("ok"); });
+    if (reto === 3) {                                  /* bien: pasa a la siguiente; mal: la frase cambia por la explicación */
+      if (!bien) luego(900, function () {
+        var f = caja.querySelector(".r3__frase");
+        f.classList.add("cambia");
+        luego(350, function () { f.innerHTML = q.e; f.classList.add("explica"); f.classList.remove("cambia"); });
+      });
+      luego(bien ? 1900 : 1250 + LEER_MS, seguir);
+      return;
+    }
     luego(1900, function () {
       correcta.classList.add("sube");
       correcta.style.setProperty("--sube", -(q.bien * 80 + 22) + "px");
       caja.classList.add("resuelta");
-      caja.querySelector(".r1__explica").textContent = (bien ? "¡Así es! " : "") + q.e;
+      caja.querySelector(".r1__explica").innerHTML = (bien ? "¡Así es! " : "") + q.e;
     });
-    luego(1900 + LEER_MS, function () {
-      n++;
-      if (n < PREGUNTAS.length) mostrar(); else conPortada(2, sopa);
-    });
+    luego(1900 + LEER_MS, seguir);
+  }
+  function seguir() {
+    n++;
+    if (n < lista.length) mostrar(); else if (reto === 1) conPortada(2, sopa); else final();
   }
 
   /* ---------- reto 2: sopa de letras ---------- */
@@ -190,17 +227,23 @@
     if (halladas === PISTAS.length) {
       frenar();
       caja.classList.add("completa");
-      luego(3500, final);
+      luego(3500, function () { conPortada(3, verdaderoFalso); });
     }
   });
 
+  /* ---------- reto 3: verdadero o falso (mismo armado que el reto 1) ---------- */
+  function verdaderoFalso() {
+    reto = 3; lista = AFIRMACIONES; n = 0;
+    mostrar();
+  }
+
+  /* terminó todo: pasa a la pantalla del tumi y los créditos */
   function final() {
     frenar();
-    caja.className = "r1 r1--fin";
-    caja.innerHTML = '<h2 class="r1__fin">¡Terminaste el reto 2!</h2>' +
-      '<p class="r1__puntos">' + aciertos + ' de ' + PREGUNTAS.length + ' respuestas correctas · ' + PISTAS.length + ' palabras encontradas · ' + texto() + '</p>' +
-      '<p class="r1__pronto">El reto 3 está en preparación.</p>' +
-      '<button type="button" class="r1__menu" data-fade="menu">VOLVER AL MENÚ</button>';
+    /* sin haber jugado (atajo ?reto=final) se muestran números de ejemplo */
+    document.getElementById("fin-aciertos").textContent = sumado ? aciertos + aciertos3 : 8;
+    document.getElementById("fin-tiempo").textContent = sumado ? texto() : "02:47";
+    window.eraIr("final");
   }
 
   caja.addEventListener("click", function (e) {
@@ -220,10 +263,12 @@
   }
 
   function empezar() {
-    n = 0; aciertos = 0; sumado = 0; desde = null; trazo = null;
+    n = 0; reto = 1; lista = PREGUNTAS; aciertos = 0; aciertos3 = 0; sumado = 0; desde = null; trazo = null;
     portada.hidden = true;
     void portada.offsetWidth;
     if (/[?&]reto=2/.test(location.search)) conPortada(2, sopa);   /* atajo para probar el 2 solo */
+    else if (/[?&]reto=final/.test(location.search)) luego(1500, final);   /* atajo para ver el final */
+    else if (/[?&]reto=3/.test(location.search)) conPortada(3, verdaderoFalso);
     else conPortada(1, mostrar);
   }
 

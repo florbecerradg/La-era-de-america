@@ -94,3 +94,5 @@ Para cambiar una, reemplazá el archivo en `assets/img/secciones/` con el mismo 
 - img3: "Chinampa grid hd.jpg", Thomas Kole (CC BY 4.0), recortada. https://commons.wikimedia.org/wiki/File:Chinampa_grid_hd.jpg
 - img4: hain3, imagen provista por la alumna.
 - img5: "Familia Yagán en canoa.jpg" (dominio público). https://commons.wikimedia.org/wiki/File:Familia_Yag%C3%A1n_en_canoa.jpg
+- Reto 3: se usan imágenes que ya están en el sitio (menús de guaraníes, huarpes, mayas y tehuelches, y poblamiento/rupestre).
+- Final: inti.webp, imagen provista por la alumna.

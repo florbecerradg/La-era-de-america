@@ -1,0 +1,61 @@
+/* Final del desafío: 1) el tumi emerge de la oscuridad con la frase, 2) créditos, 3) negro */
+.screen--final { background: #000; overflow: hidden; }
+.fin, .fin > * { position: absolute; inset: 0; }
+/* acá no van ni la hamburguesa ni el sonido */
+#stage:has(.screen--final.is-active) :is(.ui--burger, .ui--mute, .volumen, #ui-tema) { display: none !important; }
+
+.fin__cierre { opacity: 0; }
+.is-active .fin__cierre { animation: fin-cierre 38s ease both; }
+@keyframes fin-cierre { 0%, 94% { opacity: 1; } 100% { opacity: 0; } }
+
+.fin__figura { position: absolute; left: 508px; top: calc(var(--off) + 95px); height: 634px; }  /* medidas del boceto, sobre la grilla */
+.fin__figura img { display: block; height: 100%; }
+/* primero todo negro; después viene desde atrás, envuelto en humo que se va disipando */
+.is-active .fin__figura img { animation: fin-emerge 9s cubic-bezier(.3, 0, .2, 1) both; }
+@keyframes fin-emerge {
+  0%, 12% { opacity: 0; scale: .48; filter: brightness(0) blur(18px); }
+  38%     { opacity: .75; filter: brightness(.16) blur(11px); }
+  65%     { opacity: 1; filter: brightness(.55) blur(4px); }
+  100%    { opacity: 1; scale: 1; filter: brightness(1.05) blur(0) drop-shadow(0 0 42px rgba(240, 190, 80, .42)); }
+}
+.fin__figura::before, .fin__figura::after { content: ""; position: absolute; inset: -130px -330px; z-index: 1; pointer-events: none; opacity: 0; background: center / 100% 100% no-repeat; -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 96%); mask-image: radial-gradient(closest-side, #000 35%, transparent 96%); }
+.fin__figura::before { background-image: url("../assets/img/actividades/humo-negro.webp"); }
+.fin__figura::after { background-image: url("../assets/img/actividades/humo-claro.webp"); mix-blend-mode: screen; }
+.is-active .fin__figura::before { animation: fin-humo-negro 9.5s ease-in-out both; }
+.is-active .fin__figura::after { animation: fin-humo-claro 12s ease-in-out both; }
+@keyframes fin-humo-negro {
+  0%, 15% { opacity: 1; scale: .9; translate: 0 30px; rotate: -4deg; }
+  55%     { opacity: .7; }
+  100%    { opacity: 0; scale: 1.55; translate: -50px -90px; rotate: 8deg; }
+}
+@keyframes fin-humo-claro {
+  0%, 10% { opacity: 0; scale: .75; translate: 0 90px; rotate: 6deg; }
+  42%     { opacity: .42; }
+  100%    { opacity: 0; scale: 1.5; translate: 40px -170px; rotate: -10deg; }
+}
+
+.fin__texto { position: absolute; left: 924px; top: calc(var(--off) + 177px); width: 604px; color: #f4f0e8; font: 400 25.8px/27px var(--serif-text); }
+.fin__texto > * { margin: 0 0 27px; opacity: 0; }
+.fin__texto h2 { font: 700 78px/90px var(--serif-text); color: #f7dc9a; margin-bottom: 30px; }
+.fin__clave { font-weight: 700; color: #f7dc9a; }
+.fin__texto .fin__datos { margin-bottom: 63px; font: 700 25.8px/25px var(--serif-text); color: #f7dc9a; font-variant-numeric: lining-nums tabular-nums; }
+.is-active .fin__texto > * { animation: fin-entra 1.6s ease both; }
+.is-active .fin__texto > :nth-child(1) { animation-delay: 5.8s; }
+.is-active .fin__texto > :nth-child(2) { animation-delay: 7.6s; }
+.is-active .fin__texto > :nth-child(3) { animation-delay: 10.4s; }
+.is-active .fin__texto > :nth-child(4) { animation-delay: 14.6s; }
+.is-active .fin__texto > :nth-child(5) { animation-delay: 18s; }
+@keyframes fin-entra { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+
+.fin__creditos { opacity: 0; overflow: hidden; background: linear-gradient(rgba(0, 0, 0, .52), rgba(0, 0, 0, .52)), url("../assets/img/menus/huarpes.jpg") center / cover; }
+.is-active .fin__creditos { animation: fin-fondo 2.5s ease 38s both; }
+@keyframes fin-fondo { to { opacity: 1; } }
+.fin__rollo { position: absolute; left: 0; right: 0; top: 100%; text-align: center; color: #fff; text-shadow: 0 2px 10px #000, 0 0 3px #000; }
+.is-active .fin__rollo { animation: fin-sube 27s linear 39s both; }
+@keyframes fin-sube { from { top: 100%; translate: 0 0; } to { top: 0; translate: 0 -100%; } }
+.fin__rollo h2 { margin: 0 0 170px; font: 700 118px/136px var(--serif-text); }
+.fin__rollo p { margin: 0 0 120px; font: 700 52px/66px var(--serif-text); }
+.fin__rollo span { display: block; margin-bottom: 10px; font: 400 34px/44px var(--serif-text); letter-spacing: .06em; }
+
+.fin__negro { background: #000; opacity: 0; pointer-events: none; }
+.is-active .fin__negro { animation: fin-fondo 3s ease 66s both; }

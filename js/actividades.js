@@ -21,12 +21,23 @@
     });
   });
 
-  document.getElementById("acti-sigue").addEventListener("click", function () { intro.classList.add("paso2"); });
+  /* mientras la piedra cruza suena el mismo whoosh del título */
+  var whoosh = new Audio("assets/audio/sfx/whoosh-titulo.mp3");
+  whoosh.preload = "auto";
+  whoosh.volume = 0.9;
+  document.getElementById("acti-sigue").addEventListener("click", function () {
+    if (intro.classList.contains("paso2")) return;
+    intro.classList.add("paso2");
+    if (document.getElementById("ui-mute").getAttribute("aria-pressed") === "true") return;
+    whoosh.currentTime = 0;
+    var p = whoosh.play();
+    if (p && p.catch) p.catch(function () {});
+  });
 
   document.getElementById("acti-acepto").addEventListener("click", function () { window.eraIr("reto-1"); });
 
   /* al salir, la introducción vuelve a empezar */
   new MutationObserver(function () {
-    if (!intro.classList.contains("is-active") && intro.classList.contains("paso2")) intro.classList.remove("paso2");
+    if (!intro.classList.contains("is-active") && intro.classList.contains("paso2")) { intro.classList.remove("paso2"); whoosh.pause(); }
   }).observe(intro, { attributes: true, attributeFilter: ["class"] });
 })();
