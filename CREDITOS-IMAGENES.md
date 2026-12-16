@@ -104,3 +104,6 @@ Para cambiar una, reemplazá el archivo en `assets/img/secciones/` con el mismo 
 - mayas/saberes-numeros: aportada por la alumna.
 - mayas/juego-pelota.webp: ilustración de Chase Stone (firmada en la imagen), aportada por la alumna.
 - aztecas/serpiente-emplumada: aportada por la alumna.
+- mayas/ciudad-tikal.jpg: File:Tikal mayan ruins 2009.jpg, chensiyuan (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Tikal_mayan_ruins_2009.jpg
+- mayas/ciudad-copan.jpg: File:Ball Court Copán 01.jpg, Nosferattus (CC0) https://commons.wikimedia.org/wiki/File:Ball_Court_Cop%C3%A1n_01.jpg
+- mayas/ciudad-palenque.jpg: File:The Palace from the top of Temple of the Cross - Palenque Maya Site, Feb 2020.jpg, Bernard DUPONT (CC BY-SA 2.0) https://commons.wikimedia.org/wiki/File:The_Palace_from_the_top_of_Temple_of_the_Cross_-_Palenque_Maya_Site,_Feb_2020.jpg

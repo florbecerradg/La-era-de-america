@@ -117,7 +117,14 @@
     mayas: {
       nombre: "Mayas", color: "#86bd3f", imperio: true,
       lista: [
-        {"tema": "aldeas", "titulo": "Ciudades y viviendas", "texto": "Los mayas construyeron grandes ciudades como Tikal y Chichén Itzá. En ellas levantaron templos y pirámides. Muchas familias campesinas vivían fuera de las ciudades, más cerca de las tierras que cultivaban.", "puntos": [{"n": "Templo", "t": "Los mayas construían templos y pirámides para honrar a sus dioses.", "x": 1000, "y": 420, "lado": "der"}, {"n": "Alrededores", "t": "Muchas familias campesinas vivían fuera de la ciudad y trabajaban la tierra.", "x": 1580, "y": 850}], "foto": true, "credito": "Foto: Charles J. Sharp (CC BY-SA 4.0), vía Wikimedia Commons"},
+        { tema: "aldeas", titulo: "Ciudades en la selva", foto: true, clase: "screen--dioses", claro: true,
+          credito: "Foto de fondo: Charles J. Sharp (CC BY-SA 4.0), vía Wikimedia Commons",
+          texto: "Los mayas vivieron en la península de Yucatán y sus alrededores, en ciudades gobernadas por reyes y sacerdotes, entre los años 300 y 1000.<br><br>En el centro estaban las pirámides, los templos y los palacios, donde vivían las familias más ricas y poderosas. Alrededor, miles de personas ocupaban casas más sencillas: la mayoría eran campesinos y otros eran artesanos.<br><br>Sus ciudades más importantes fueron Tikal, Copán y Palenque.",
+          galeria: [
+            { n: "Tikal", archivo: "ciudad-tikal", credito: "© chensiyuan (CC BY-SA 4.0) · Wikimedia Commons", t: "Fue una de las ciudades mayas más grandes. Está en la selva de Guatemala y sus templos se levantan en la cima de altas pirámides." },
+            { n: "Copán", archivo: "ciudad-copan", credito: "© Nosferattus (CC0) · Wikimedia Commons", t: "Está en la actual Honduras. Es famosa por sus esculturas, sus inscripciones y su cancha para el juego de pelota, que ves en la foto." },
+            { n: "Palenque", archivo: "ciudad-palenque", credito: "© Bernard DUPONT (CC BY-SA 2.0) · Wikimedia Commons", t: "Está en México y la llamaban “el gran reino del sudoeste donde se pone el sol”. Tuvo su mayor esplendor hacia el año 700. En la foto, su palacio." }
+          ] },
         {"tema": "riego", "titulo": "Cultivos y riego", "texto": "El maíz era el cultivo principal de los mayas. También sembraban porotos, zapallo y cacao. Para preparar un terreno en la selva, cortaban y quemaban parte de la vegetación. Esta técnica se llamaba roza.", "puntos": [{"n": "Claro en la selva", "t": "Después de cultivar un terreno, lo dejaban descansar y sembraban en otro lugar.", "x": 1730, "y": 320}, {"n": "Maíz", "t": "Era uno de sus alimentos más importantes.", "x": 1600, "y": 880}, {"n": "Cenote", "t": "Los mayas aprovechaban los cenotes, depósitos naturales de agua, y también usaban canales y acequias.", "x": 900, "y": 690, "lado": "abajo"}], "foto": true, "credito": "Foto: Bernard DUPONT (CC BY-SA 2.0), vía Wikimedia Commons"},
         { tema: "organizacion", titulo: "Sociedad y economía", foto: true, clase: "screen--piramide",
           credito: "Foto: Murray Foubister (CC BY-SA 2.0), vía Wikimedia Commons",
@@ -133,8 +140,8 @@
           credito: "Foto: Jeff Hart (CC BY 2.0), vía Wikimedia Commons · Ilustración: Chase Stone",
           texto: "Descansar del trabajo diario es algo que la gente necesitó en todas las épocas. ¿Qué hacían los mayas?<br><br>Practicaban un juego sagrado, llamado pok ta pok. Tenían que pasar una pelota por un aro de piedra.<br><br>Podían tocarla con la espalda, la rodilla, los codos o la cadera, ¡pero no con la cabeza!",
           lamina: { src: "juego-pelota.webp", n: "El juego de pelota", t: "Los jugadores intentaban que la pelota pasara por el aro de piedra que sobresalía de la pared de la cancha." } },
-        { tema: "saberes", titulo: "Saberes y creaciones", foto: true, clase: "screen--dioses", claro: true,
-          credito: "Foto: Autor desconocido (CC0), vía Wikimedia Commons · Glifos y códice: de un manual de Kapelusz editora",
+        { tema: "saberes", titulo: "Saberes y creaciones", clase: "screen--dioses screen--liso", claro: true,
+          credito: "Glifos y códice: a partir de un manual de Kapelusz editora",
           texto: "Los mayas sabían mucho de arquitectura y de astronomía. Construían observatorios, edificios desde donde miraban los astros para calcular el paso del tiempo.<br><br>Con esos conocimientos crearon calendarios, una escritura hecha de dibujos y su propio sistema de números.",
           galeria: [
             { n: "Dos calendarios", archivo: "saberes-calendario", entera: true, t: "Usaban uno para las ceremonias religiosas y otro para la vida cotidiana y los tiempos de siembra y cosecha. Estaban formados por signos como estos." },

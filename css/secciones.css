@@ -219,3 +219,4 @@
 .sec__piramide h4 { margin: 0; font: 400 28px/31px var(--serif); color: var(--pc); }
 .sec__piramide p { margin: 3px 0 0; font: 400 18px/22px var(--serif-text); color: #fff; text-wrap: balance; }
 .screen--pintura.screen--verde .sec__lamina h4 { color: var(--pc); }
+.screen--liso .sec__fondo { background-image: none !important; background-color: #070605; }
