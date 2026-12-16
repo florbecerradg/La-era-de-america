@@ -100,3 +100,6 @@ Para cambiar una, reemplazá el archivo en `assets/img/secciones/` con el mismo 
 - incas/viracocha.webp: dibujo de Viracocha (Portal del Sol) tomado de un manual escolar aportado por la alumna. Completar título y editorial del manual.
 - aztecas/huitzilopochtli, quetzalcoatl y chalchiuhtlicue: dibujos aportados por la alumna, a partir de un manual de Editorial Puerto de Palos S.A.
 - aztecas/chinampas.webp: ilustración aportada por la alumna, a partir de un manual escolar.
+- mayas/calendario y codice: fotos de un manual de Kapelusz editora S.A., aportadas por la alumna.
+- mayas/numeros: dibujado para este proyecto.
+- mayas/juego-pelota.webp: ilustración de Chase Stone (firmada en la imagen), aportada por la alumna.

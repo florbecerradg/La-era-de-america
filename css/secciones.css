@@ -207,3 +207,15 @@
 .screen--pintura .sec__lamina img { padding: 0; }
 .screen--pintura .sec__lamina figcaption { padding: 10px 16px 12px; background: rgba(3, 3, 3, .72); }
 .screen--pintura .sec__lamina h4 { color: #ff9a7d; }
+
+/* pirámide social: un escalón por grupo, de mayor a menor poder */
+.screen--piramide .sec__texto { text-shadow: 0 1px 3px #000, 0 0 10px rgba(0, 0, 0, .9); }
+.sec__piramide { position: absolute; left: 826px; top: 138px; width: 800px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.sec__piramide li { box-sizing: border-box; width: calc(400px + var(--i) * 100px); height: 118px; padding: 8px 22px; display: flex; flex-direction: column; justify-content: center; text-align: center;
+  background: linear-gradient(var(--pc), var(--pc)) top / 100% 3px no-repeat, rgba(6, 9, 4, .8);
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px); }
+.screen.is-active .sec__piramide li { animation: sec-escalon .6s var(--ease) calc(.35s + var(--i) * .22s) both; }
+@keyframes sec-escalon { from { opacity: 0; translate: 0 18px; } }
+.sec__piramide h4 { margin: 0; font: 400 28px/31px var(--serif); color: var(--pc); }
+.sec__piramide p { margin: 3px 0 0; font: 400 18px/22px var(--serif-text); color: #fff; text-wrap: balance; }
+.screen--pintura.screen--verde .sec__lamina h4 { color: var(--pc); }
