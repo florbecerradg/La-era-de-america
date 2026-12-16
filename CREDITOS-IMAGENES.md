@@ -96,3 +96,7 @@ Para cambiar una, reemplazá el archivo en `assets/img/secciones/` con el mismo 
 - img5: "Familia Yagán en canoa.jpg" (dominio público). https://commons.wikimedia.org/wiki/File:Familia_Yag%C3%A1n_en_canoa.jpg
 - Reto 3: se usan imágenes que ya están en el sitio (menús de guaraníes, huarpes, mayas y tehuelches, y poblamiento/rupestre).
 - Final: inti.webp, imagen provista por la alumna.
+
+- incas/viracocha.webp: dibujo de Viracocha (Portal del Sol) tomado de un manual escolar aportado por la alumna. Completar título y editorial del manual.
+- aztecas/huitzilopochtli, quetzalcoatl y chalchiuhtlicue: dibujos aportados por la alumna, a partir de un manual de Editorial Puerto de Palos S.A.
+- aztecas/chinampas.webp: ilustración aportada por la alumna, a partir de un manual escolar.

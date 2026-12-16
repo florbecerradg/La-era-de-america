@@ -187,3 +187,23 @@
 .sec__punto.sec__punto--claro.fijo span::before, .sec__punto.sec__punto--claro.fijo span::after,
 .sec__punto.sec__punto--claro:hover span::before, .sec__punto.sec__punto--claro:hover span::after,
 .sec__punto.sec__punto--claro:focus-visible span::before, .sec__punto.sec__punto--claro:focus-visible span::after { background: #1d140a; }
+
+/* lámina: texto a la izquierda y dibujo en un cuadro a la derecha, con su epígrafe */
+.screen--lamina .sec__texto { text-shadow: 0 1px 3px #000, 0 0 10px rgba(0, 0, 0, .9); }
+.screen--lamina .sec__texto { width: 520px; }
+.sec__lamina { position: absolute; left: 1101px; top: 118px; width: 525px; margin: 0; text-align: center; }
+.sec__lamina img { display: block; width: 100%; box-sizing: border-box; padding: 28px; background: #fff; border: 3px solid var(--pc);
+  clip-path: polygon(19px 0, calc(100% - 19px) 0, 100% 19px, 100% calc(100% - 19px), calc(100% - 19px) 100%, 19px 100%, 0 calc(100% - 19px), 0 19px); }
+.sec__lamina figcaption { margin-top: 14px; }
+.sec__lamina h4 { margin: 0; font: 400 28px/32px var(--serif); color: var(--pc); text-shadow: 0 1px 4px #000; }
+.sec__lamina p { margin: 4px 0 0; font: 400 19px/26px var(--serif-text); color: #fff; text-wrap: balance; text-shadow: 0 1px 4px #000; }
+
+/* dioses aztecas: galería sobre la foto sin oscurecer */
+.screen--dioses .sec__texto { text-shadow: 0 1px 3px #000, 0 0 10px rgba(0, 0, 0, .9); }
+.screen--dioses .carro { left: 936px; top: 130px; }
+.screen--dioses .carro__foto { background: rgb(253, 250, 244); }
+.screen--dioses .carro__texto { padding: 10px 16px 12px; background: rgba(3, 3, 3, .72); }
+.screen--pintura .sec__lamina { left: 1051px; top: 118px; width: 575px; }
+.screen--pintura .sec__lamina img { padding: 0; }
+.screen--pintura .sec__lamina figcaption { padding: 10px 16px 12px; background: rgba(3, 3, 3, .72); }
+.screen--pintura .sec__lamina h4 { color: #ff9a7d; }
