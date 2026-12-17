@@ -316,14 +316,15 @@
     propias[k].audio.volume = propias[k].volumen;
   });
 
-  /* el final no tiene menú: cuando terminaron los créditos, un clic vuelve al menú principal */
-  var finalDesde = 0;
+  /* el final no tiene menú: terminados los créditos y unos segundos de oscuridad, vuelve solo al menú principal */
+  var finalEstaba = false, finalReloj = null;
   new MutationObserver(function () {
-    finalDesde = byId.final.classList.contains("is-active") ? finalDesde || Date.now() : 0;
+    var esta = byId.final.classList.contains("is-active");
+    if (esta === finalEstaba) return;
+    finalEstaba = esta;
+    clearTimeout(finalReloj);
+    if (esta) finalReloj = setTimeout(function () { fadeTo("menu"); }, 72500);
   }).observe(byId.final, { attributes: true, attributeFilter: ["class"] });
-  byId.final.addEventListener("click", function () {
-    if (finalDesde && Date.now() - finalDesde > 67000) fadeTo("menu");
-  });
 
   /* clic en la imagen de la intro también avanza */
   document.querySelectorAll(".screen--intro").forEach(function (s) { s.addEventListener("click", next); });

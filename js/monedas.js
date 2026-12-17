@@ -1,4 +1,4 @@
-/* Monedas: cada nivel se completa viendo todo lo que tienen sus secciones (pantallas, puntos y fotos).
+/* Monedas: cada nivel se completa pasando por todas sus pantallas, en cualquier orden (no hace falta abrir puntos ni ver todas las fotos).
    Al completarlo aparece una flecha que lleva a la pantalla de la moneda; con las 3 se abren las actividades.
    Va después de secciones.js y app.js. */
 (function () {
@@ -25,18 +25,9 @@
   function invitado() { return menu.classList.contains("is-guest"); }
   function activa() { return document.querySelector(".screen.is-active"); }
 
-  function claves(s) {                                 /* todo lo que hay para ver en una sección */
-    var id = s.dataset.screen, lista = [id];
-    Array.prototype.forEach.call(s.querySelectorAll(".sec__punto"), function (p, k) { lista.push(id + "#" + k); });
-    Array.prototype.forEach.call(s.querySelectorAll(".carro__paso"), function (p, k) { lista.push(id + "@" + k); });
-    return lista;
-  }
-
   function completo(nivel) {
     var deEse = secciones.filter(function (s) { return s.dataset.nivel === nivel; });
-    return deEse.length > 0 && deEse.every(function (s) {
-      return claves(s).every(function (c) { return estado.vistos[c]; });
-    });
+    return deEse.length > 0 && deEse.every(function (s) { return estado.vistos[s.dataset.screen]; });
   }
 
   /* a qué nivel pertenece la pantalla en la que se está */
@@ -59,14 +50,7 @@
   function anotar() {
     var s = activa();
     if (!s || !s.classList.contains("screen--seccion")) return revisar();
-    var id = s.dataset.screen;
-    estado.vistos[id] = 1;
-    Array.prototype.forEach.call(s.querySelectorAll(".sec__punto"), function (p, k) {
-      if (p.classList.contains("fijo")) estado.vistos[id + "#" + k] = 1;
-    });
-    Array.prototype.forEach.call(s.querySelectorAll(".carro__paso"), function (p, k) {
-      if (p.classList.contains("visible")) estado.vistos[id + "@" + k] = 1;
-    });
+    estado.vistos[s.dataset.screen] = 1;
     guardar();
     revisar();
   }
@@ -194,10 +178,6 @@
       if (s === menu) pintarMenu();
     }).observe(s, { attributes: true, attributeFilter: ["class"] });
   });
-  document.addEventListener("click", function (e) {
-    if (e.target.closest(".sec__punto, .carro__flecha")) anotar();
-  });
-
   /* si entra otra persona, empieza de cero */
   function quien(apodo) {
     if (estado.apodo === apodo) return;
