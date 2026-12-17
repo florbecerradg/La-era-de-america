@@ -182,31 +182,30 @@
       ]
     },
     sedentarismo: {
-      nombre: "Sedentarismo", color: "#b08be0", nivel: "poblamiento", menu: "m-sedentarismo", carpeta: C, fondo: C + "aldea.jpg",
+      nombre: "Cambiando al sedentarismo", color: "#b08be0", nivel: "poblamiento", menu: "poblamiento", carpeta: C, fondo: C + "brotes.jpg",
       lista: [
-        { tema: "aldeas", titulo: "El cambio",
-          texto: "Pasar de nómade a sedentario significa dejar de mudarse todo el tiempo y quedarse a vivir en un lugar. No ocurrió de un día para el otro: fue un proceso muy lento.",
-          escena: marco(aldea, "aldea", "Reconstrucción de una casa de una aldea antigua", CREDITO.aldea),
-          puntos: sobre(aldea, [
-            ["Primero", "Fueron seminómades: cambiaban de lugar según las estaciones del año.", 0.18, 0.78, "abajo"],
-            ["Después", "Levantaron aldeas permanentes, con casas resistentes para vivir todo el año.", 0.6, 0.55, "izq"]
-          ]) },
-        { tema: "riego", titulo: "Agricultura y ganadería",
-          texto: "¿Por qué se quedaron? Hace 7.000 a 10.000 años, en Mesoamérica y en los Andes, aprendieron a cultivar plantas y a criar animales.",
-          escena: marco(cultivo, "cultivo", "Maqueta de una mujer cultivando", CREDITO.cultivo) + marco(llamas, "llamas", "Un rebaño de llamas", CREDITO.llamas),
-          puntos: sobre(cultivo, [["Plantas", "Observando las semillas, aprendieron a sembrarlas y a cuidar los cultivos.", 0.45, 0.62, "abajo"]])
-            .concat(sobre(llamas, [["Animales", "Encerraron animales en corrales: les daban carne y cuero, y servían para transportar cargas.", 0.5, 0.6, "abajo"]])) },
-        { tema: "organizacion", titulo: "Lo que cambió",
-          texto: "Tener comida de sobra cambió la forma de organizarse. Tocá los puntos en orden para seguir la cadena.",
-          escena: cadenaHtml, puntos: cadenaPuntos, clase: "screen--cadena" },
-        { tema: "saberes", titulo: "¿Cómo sabemos todo esto?",
-          texto: "Arqueólogos, paleontólogos y botánicos estudian los restos que quedaron de esas épocas. Son como detectives del pasado.",
+        { tema: "cambio", icono: "aldeas", titulo: "De nómades a sedentarios", clase: "screen--sedent",
+          texto: "Al principio, los pueblos eran nómades. Con el tiempo, algunos aprendieron a cultivar y a criar animales, y eso les cambió la vida: cada vez se quedaban más tiempo en un lugar. Compará cómo vivía cada grupo.",
+          tabla: { cols: [["Nómades", "cazadores-recolectores"], ["Semisedentarios", "pequeños agricultores"], ["Sedentarios", "agricultores y ganaderos"]],
+            filas: [
+              ["¿Cómo se movían?", "Cambiaban de lugar cada vez que se acababan los recursos de la zona.", "Se quedaban en un lugar solo por algunos años y después se mudaban.", "Vivían todo el año en el mismo lugar."],
+              ["¿De qué vivían?", "De la caza, la pesca y la recolección de frutos y raíces.", "De la caza, la recolección y la pesca, y de algunas técnicas de cultivo.", "De la agricultura y la ganadería. También guardaban alimentos."],
+              ["¿Dónde vivían?", "En cuevas o en toldos livianos de cuero y pieles, fáciles de transportar.", "Cerca de las tierras que cultivaban, hasta que el suelo se agotaba.", "En aldeas de unas veinte casas, con tierras de cultivo alrededor."],
+              ["¿Por qué ese modo de vida?", "Seguían a los animales y a los frutos: así conseguían su comida.", "Probaron cultivar para comer más variado, pero el cultivo agotaba el suelo.", "Cultivar y criar animales exigía quedarse: había que cuidarlos."]
+            ] } },
+        { tema: "domesticacion", icono: "riego", titulo: "Domesticar plantas y animales", clase: "screen--lamina screen--mapa screen--sedent",
+          texto: "Algunos grupos recolectores notaron que, donde tiraban semillas, al año siguiente crecían plantas nuevas. Probaron hacerlo ellos mismos y descubrieron las primeras técnicas de cultivo.<br><br>Con los animales pasó algo parecido: capturaban animales vivos y los guardaban un tiempo para comerlos después. De a poco, empezaron a criarlos.<br><br>La teoría más aceptada dice que la agricultura surgió en la Cordillera de los Andes.",
+          lamina: { src: "mapa-agricultura.jpg", n: "Primeras actividades agrícolas", t: "Los primeros cultivos aparecieron en Mesoamérica (naranja) y en la región andina (verde)." },
+          credito: "Mapa: manual escolar" },
+        { tema: "pasos", icono: "cria", titulo: "Paso a paso: el trabajo en la aldea", clase: "screen--sedent",
+          texto: "Cultivar y criar animales eran trabajos con muchos pasos. Mirá la secuencia, desde preparar el suelo hasta la vida en la aldea.",
           galeria: [
-            { n: "Excavación", archivo: "excavacion", credito: CREDITO.excavacion, t: "Los arqueólogos excavan con mucho cuidado y anotan dónde aparece cada objeto." },
-            { n: "Herramientas", archivo: "piedras", credito: CREDITO.piedras, t: "Las puntas de piedra muestran cómo cazaban y trabajaban." },
-            { n: "Cerámica", archivo: "ceramica", credito: CREDITO.ceramica, t: "Las vasijas cuentan qué guardaban y cómo cocinaban." },
-            { n: "Pinturas rupestres", archivo: "rupestre", credito: CREDITO.rupestre, t: "En la Cueva de las Manos, en Santa Cruz, dejaron sus manos pintadas en la roca." },
-            { n: "Fósiles", archivo: "fosil", credito: CREDITO.fosil, t: "Los huesos fósiles nos dicen qué animales vivían entonces, como los mamuts y sus parientes." }
+            { n: "1. Preparar el suelo", archivo: "paso-roza", entera: true, credito: "Ilustración de un manual escolar", t: "Los guaraníes usaban la roza: cortaban los árboles de un sector, quemaban los troncos y la maleza y usaban las cenizas para fertilizar el suelo." },
+            { n: "2. Sembrar", archivo: "paso-siembra", entera: true, credito: "Ilustración de un manual escolar", t: "Con el palo cavador abrían surcos en el suelo y ahí ponían las semillas." },
+            { n: "3. Criar animales", archivo: "paso-ganado", entera: true, credito: "Ilustración de un manual escolar", t: "Criaban animales como ganado. Servían de transporte, con su lana hacían tejidos y su carne era alimento." },
+            { n: "4. Moler y cocinar", archivo: "paso-cocina", entera: true, credito: "Ilustración de un manual escolar", t: "Molían los granos para hacer harina y cocinar tortillas de maíz. La harina dura mucho tiempo, y así guardaban comida para cuando escaseaba." },
+            { n: "5. Fabricar herramientas", archivo: "paso-herramientas", entera: true, credito: "Ilustración de un manual escolar", t: "Con el trabajo del campo más tranquilo, fabricaban vasijas, vestidos y herramientas para la agricultura, la ganadería y la construcción." },
+            { n: "6. La aldea", archivo: "paso-aldea", entera: true, credito: "Ilustración de un manual escolar", t: "Todo ocurría en aldeas cerca de ríos o arroyos y de bosques, con tierras de cultivo y de pastoreo alrededor de las casas." }
           ] }
       ]
     }
@@ -235,28 +234,5 @@
   insertar('<div class="fm">' + volver("menu", "Volver al menú principal") +
     '<h2 class="pob__titulo">El poblamiento del continente</h2>' +
     '<div class="caminos">' + camino("s-cazadores-vida", "Cazadores y<br>recolectores", "campamento2") +
-    camino("m-sedentarismo", "Sedentarismo", "aldea") + '</div></div>', "poblamiento");
-
-  var BOTONES = {
-    "m-sedentarismo": ["Sedentarismo", "aldea", [["aldeas", "El cambio"], ["riego", "Agricultura y ganadería"], ["organizacion", "Lo que cambió"], ["saberes", "Cómo lo sabemos"]]]
-  };
-  Object.keys(BOTONES).forEach(function (id) {
-    var m = BOTONES[id], n = m[2].length, paso = n > 3 ? 310 : 340;
-    var p = m[2].map(function (b, i) {
-      var t = (i / (n - 1)) * 2 - 1;
-      return { x: 960 + (i - (n - 1) / 2) * paso, y: Math.round(480 + 110 * (1 - t * t)) };
-    });
-    var d = "M" + p.map(function (q) { return q.x + " " + q.y; }).join("L");
-    var html = '<div class="fm__fondo" data-fondo="' + C + m[1] + '.jpg"></div><div class="fm__velo pob__velo"></div><div class="fm">' +
-      volver("poblamiento", "Volver al poblamiento") + '<h2 class="pob__titulo">' + m[0] + '</h2>' +
-      '<svg class="fm__linea" viewBox="0 0 1920 905" aria-hidden="true"><path pathLength="1" d="' + d + '" style="animation-delay:.85s;animation-duration:' + (0.35 * (n - 1)) + 's"/></svg>';
-    m[2].forEach(function (b, i) {
-      var espera = 0.5 + i * 0.35, icono = "url(assets/icons/temas/" + b[0] + ".svg?v=3)";
-      html += '<div class="fm__nodo" style="left:' + (p[i].x - 69) + 'px;top:' + (p[i].y - 69) + 'px">' +
-        '<button type="button" class="fm__circulo" style="animation-delay:' + espera + 's" aria-label="' + b[1] + '">' +
-        '<span data-icono="' + b[0] + '" style="-webkit-mask-image:' + icono + ';mask-image:' + icono + '"></span></button>' +
-        '<p class="fm__nombre" style="animation-delay:' + (espera + 0.4) + 's">' + b[1] + '</p></div>';
-    });
-    insertar(html + '</div>', id);
-  });
+    camino("s-sedentarismo-cambio", "Cambiando al<br>sedentarismo", "huerto") + '</div></div>', "poblamiento");
 })();

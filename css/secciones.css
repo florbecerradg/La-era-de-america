@@ -152,12 +152,16 @@
   filter: drop-shadow(0 0 3px rgba(0, 0, 0, .9)) drop-shadow(0 3px 4px rgba(0, 0, 0, .6)); }
 .screen--pob .pob__velo { height: 100%; background: rgba(3, 3, 3, .55); }
 .caminos { position: absolute; left: 0; right: 0; top: 310px; display: flex; justify-content: center; gap: 80px; }
-.camino { position: relative; width: 520px; height: 420px; padding: 0; overflow: hidden; cursor: pointer; border: 3px solid var(--c-poblamiento); background: #0b0807;
+.camino { position: relative; width: 520px; height: 420px; padding: 0; overflow: hidden; cursor: pointer; border: 0; background: #0b0807;
   clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 34px, 100% calc(100% - 34px), calc(100% - 34px) 100%, 34px 100%, 0 calc(100% - 34px), 0 34px);
   text-align: left; transition: translate .25s var(--ease), filter .25s; }
 .camino:hover, .camino:focus-visible { translate: 0 -10px; filter: brightness(1.2); }
 .camino__foto { position: absolute; inset: 0; background: center / cover no-repeat; }
 .camino::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(3, 3, 3, .92)); }
+/* marco de 3px que sigue también las esquinas cortadas */
+.camino::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--c-poblamiento);
+  clip-path: polygon(evenodd, 34px 0, calc(100% - 34px) 0, 100% 34px, 100% calc(100% - 34px), calc(100% - 34px) 100%, 34px 100%, 0 calc(100% - 34px), 0 34px,
+    34px 0, 35.24px 3px, calc(100% - 35.24px) 3px, calc(100% - 3px) 35.24px, calc(100% - 3px) calc(100% - 35.24px), calc(100% - 35.24px) calc(100% - 3px), 35.24px calc(100% - 3px), 3px calc(100% - 35.24px), 3px 35.24px, 35.24px 3px); }
 .camino__num { position: absolute; left: 30px; bottom: 112px; z-index: 1; font: 700 56px/1 var(--serif); color: #c9a8f5; }
 .camino__nombre { position: absolute; left: 30px; bottom: 28px; z-index: 1; font: 700 30px/36px var(--serif-text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 
@@ -192,8 +196,12 @@
 .screen--lamina .sec__texto { text-shadow: 0 1px 3px #000, 0 0 10px rgba(0, 0, 0, .9); }
 .screen--lamina .sec__texto { width: 520px; }
 .sec__lamina { position: absolute; left: 1101px; top: 118px; width: 525px; margin: 0; text-align: center; }
-.sec__lamina img { display: block; width: 100%; box-sizing: border-box; padding: 28px; background: #fff; border: 3px solid var(--pc);
+.sec__marco { display: block; position: relative; box-sizing: border-box; padding: 28px; background: #fff;
   clip-path: polygon(19px 0, calc(100% - 19px) 0, 100% 19px, 100% calc(100% - 19px), calc(100% - 19px) 100%, 19px 100%, 0 calc(100% - 19px), 0 19px); }
+.sec__marco::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--pc);   /* trazo de 3px, también en las esquinas cortadas */
+  clip-path: polygon(evenodd, 19px 0, calc(100% - 19px) 0, 100% 19px, 100% calc(100% - 19px), calc(100% - 19px) 100%, 19px 100%, 0 calc(100% - 19px), 0 19px,
+    19px 0, 20.24px 3px, calc(100% - 20.24px) 3px, calc(100% - 3px) 20.24px, calc(100% - 3px) calc(100% - 20.24px), calc(100% - 20.24px) calc(100% - 3px), 20.24px calc(100% - 3px), 3px calc(100% - 20.24px), 3px 20.24px, 20.24px 3px); }
+.sec__marco img { display: block; width: 100%; }
 .sec__lamina figcaption { margin-top: 14px; }
 .sec__lamina h4 { margin: 0; font: 400 28px/32px var(--serif); color: var(--pc); text-shadow: 0 1px 4px #000; }
 .sec__lamina p { margin: 4px 0 0; font: 400 19px/26px var(--serif-text); color: #fff; text-wrap: balance; text-shadow: 0 1px 4px #000; }
@@ -204,7 +212,7 @@
 .screen--dioses .carro__foto { background: rgb(253, 250, 244); }
 .screen--dioses .carro__texto { padding: 10px 16px 12px; background: rgba(3, 3, 3, .72); }
 .screen--pintura .sec__lamina { left: 1051px; top: 118px; width: 575px; }
-.screen--pintura .sec__lamina img { padding: 0; }
+.screen--pintura .sec__marco { padding: 0; }
 .screen--pintura .sec__lamina figcaption { padding: 10px 16px 12px; background: rgba(3, 3, 3, .72); }
 .screen--pintura .sec__lamina h4 { color: #ff9a7d; }
 
@@ -220,3 +228,17 @@
 .sec__piramide p { margin: 3px 0 0; font: 400 18px/22px var(--serif-text); color: #fff; text-wrap: balance; }
 .screen--pintura.screen--verde .sec__lamina h4 { color: var(--pc); }
 .screen--liso .sec__fondo { background-image: none !important; background-color: #070605; }
+
+/* cambiando al sedentarismo */
+.screen--sedent .sec__pueblo { width: 420px; font-size: 42px; line-height: 48px; }
+.sec__tabla { position: absolute; left: 626px; top: 120px; width: 1000px; border-collapse: separate; border-spacing: 8px; table-layout: fixed; }
+.sec__tabla th, .sec__tabla td { box-sizing: border-box; padding: 12px 16px; text-align: left; background: rgba(3, 3, 3, .74); border: 1.5px solid var(--pc); }
+.sec__tabla thead td { background: none; border: 0; }
+.sec__tabla thead th { text-align: center; font: 400 30px/34px var(--serif); color: var(--pc); background: rgba(3, 3, 3, .86); }
+.sec__tabla thead small { display: block; margin-top: 2px; font: 400 17px/21px var(--serif-text); color: #fff; }
+.sec__tabla tbody th { width: 150px; font: 700 19px/24px var(--serif-text); color: var(--pc); background: rgba(3, 3, 3, .86); }
+.sec__tabla tbody td { font: 400 18px/24px var(--serif-text); color: #fff; }
+.screen.is-active .sec__tabla tbody tr { animation: sec-escalon .6s var(--ease) calc(.35s + var(--i) * .2s) both; }
+.screen--mapa .sec__lamina { left: 1186px; top: 96px; width: 440px; }
+.screen--mapa .sec__marco { padding: 14px; }
+.screen--sedent .sec__velo:not(.sec__velo--galeria) { background: linear-gradient(90deg, rgba(3, 3, 3, .8), rgba(3, 3, 3, .62) 45%, rgba(3, 3, 3, .38)); }

@@ -242,6 +242,14 @@
       '<div class="carro__puntos" aria-hidden="true">' + fotos.map(function (f, k) { return '<i' + (k ? "" : ' class="on"') + '></i>'; }).join("") + '</div></div>';
   }
 
+  /* cuadro comparativo: una columna por grupo y una fila por pregunta */
+  function tablaHtml(t) {
+    return '<table class="sec__tabla"><thead><tr><td></td>' + t.cols.map(function (c) { return '<th scope="col">' + c[0] + '<small>' + c[1] + '</small></th>'; }).join("") + '</tr></thead><tbody>' +
+      t.filas.map(function (f, i) {
+        return '<tr style="--i:' + i + '"><th scope="row">' + f[0] + '</th>' + f.slice(1).map(function (x) { return '<td>' + x + '</td>'; }).join("") + '</tr>';
+      }).join("") + '</tbody></table>';
+  }
+
   function flecha(clase, destino, etiqueta, d) {
     return '<button type="button" class="sec__flecha ' + clase + '" data-fade="' + destino + '" aria-label="' + etiqueta + '">' +
       '<svg viewBox="0 0 48 62" aria-hidden="true"><path d="' + d + '"/></svg></button>';
@@ -294,8 +302,9 @@
           '<div class="sec__bloque"><h3 class="sec__titulo">' + sec.titulo + '</h3>' +
           '<p class="sec__texto">' + sec.texto + '</p></div>' +
           (sec.galeria ? galeria(carpeta, sec.galeria) : "") +
+          (sec.tabla ? tablaHtml(sec.tabla) : "") +
           (sec.piramide ? '<ol class="sec__piramide">' + sec.piramide.map(function (e, q) { return '<li style="--i:' + q + '"><h4>' + e.n + '</h4><p>' + e.t + '</p></li>'; }).join("") + '</ol>' : "") +
-          (sec.lamina ? '<figure class="sec__lamina"><img src="' + carpeta + sec.lamina.src + '" alt="' + sec.lamina.n + '"><figcaption><h4>' + sec.lamina.n + '</h4><p>' + sec.lamina.t + '</p></figcaption></figure>' : "") +
+          (sec.lamina ? '<figure class="sec__lamina"><span class="sec__marco"><img src="' + carpeta + sec.lamina.src + '" alt="' + sec.lamina.n + '"></span><figcaption><h4>' + sec.lamina.n + '</h4><p>' + sec.lamina.t + '</p></figcaption></figure>' : "") +
           (sec.credito ? '<small class="sec__credito">' + sec.credito + '</small>' : "") +
           (sec.tema === "hoy" ? otro(id) : "") +
           '<button type="button" class="fm__nav sec__volver" data-fade="' + menu + '" aria-label="Volver al menú de ' + p.nombre + '">' +
