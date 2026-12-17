@@ -154,26 +154,30 @@ body { font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: ant
 @property --revelar { syntax: "<percentage>"; inherits: false; initial-value: 130%; }
 @property --onda    { syntax: "<length>";     inherits: false; initial-value: 0px; }
 
-.titulo__main {
-  font: 700 132px/.95 var(--serif); letter-spacing: .06em; text-transform: uppercase;
-  padding: .18em .2em .08em;                       /* aire para que no se corte la tilde de la É */
-  color: transparent;
+.titulo__main { width: 880px; max-width: 86%; }
+/* el título es un dibujo: su silueta recorta el degradé y encima va su relieve */
+.titulo__arte {
+  display: block; position: relative; isolation: isolate; aspect-ratio: 1725 / 800;
   background-image: repeating-radial-gradient(circle at 50% 55%,
     #fff3df calc(var(--onda) + 0px),
     #f2b65a calc(var(--onda) + 110px),
     #c4572e calc(var(--onda) + 220px),
     #f2b65a calc(var(--onda) + 330px),
     #fff3df calc(var(--onda) + 440px));
-  -webkit-background-clip: text; background-clip: text;   /* sin sombra: con la máscara dibujaba un rectángulo */
+  -webkit-mask: url("../assets/img/titulo.webp") center / 100% 100% no-repeat;
+          mask: url("../assets/img/titulo.webp") center / 100% 100% no-repeat;
 }
+.titulo__arte::after { content: ""; position: absolute; inset: 0; background: url("../assets/img/titulo.webp") center / 100% 100% no-repeat;
+  filter: grayscale(1) contrast(1.2); mix-blend-mode: hard-light; opacity: .75; }
 .screen--titulo.is-active .titulo__main {
   -webkit-mask-image: radial-gradient(ellipse at 50% 55%, #000 var(--revelar), transparent calc(var(--revelar) + 22%));
           mask-image: radial-gradient(ellipse at 50% 55%, #000 var(--revelar), transparent calc(var(--revelar) + 22%));
-  animation: titulo-aparece 2.4s var(--ease) both, titulo-onda 5s linear infinite;
+  animation: titulo-aparece 2.4s var(--ease) both;
 }
+.screen--titulo.is-active .titulo__arte { animation: titulo-onda 5s linear infinite; }
 @keyframes titulo-aparece { from { --revelar: -22%; } to { --revelar: 130%; } }
 @keyframes titulo-onda    { from { --onda: 0px; }    to { --onda: 440px; } }
-.titulo__sub { font: 400 26px/1 var(--serif-text); letter-spacing: .32em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 36px; }
+.titulo__sub { font: 400 21px/1.3 var(--serif-text); letter-spacing: .26em; text-indent: .26em; text-transform: uppercase; color: var(--ink-soft); max-width: 740px; text-wrap: balance; margin-bottom: 36px; }
 
 /* ============ LOGEO ============ */
 .screen--login { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
@@ -257,7 +261,7 @@ body { font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: ant
 
 @media (prefers-reduced-motion: reduce) {
   .screen--login.is-active .login__monedas img { animation: none; opacity: 1; }
-  .screen--titulo.is-active .titulo__main { animation: none; }
+  .screen--titulo.is-active .titulo__main, .screen--titulo.is-active .titulo__arte { animation: none; }
   .screen, .screen.is-active, .intro__img img, .intro__txt { transition-duration: .01s !important; transition-delay: 0s !important; }
 }
 
