@@ -116,5 +116,6 @@ Para cambiar una, reemplazá el archivo en `assets/img/secciones/` con el mismo 
 - Huarpes (`acequias-lamina`, `acequias-fondo`, `aldeas-fondo`, `casa-pozo-1`, `casa-pozo-2`): aportadas por la autora. Completar fuentes.
 - Qom (`pescando`, `grupo`, `familia`, `h4`): aportadas por la autora. Fotografías históricas; completar fuentes.
 - Wichís (`pescador`, `comunidad`, `familias`, `art-chaguar`, `art-talla`, `art-cesteria`, `art-ceramica`) y mapa (`pueblos/wichis1`): aportadas por la autora. Completar fuentes.
-- Tehuelches (`cacique`, `hermanas`, `grupo`, `toldo`, `tolderia`, `mujer-caballo`, `cazando`, `boleadoras`, `h4`, `h5`): aportadas por la autora. Cacique Chumjal(u)wun (Punta Arenas, 1895); hermanas Wtetinkone y Chamksuwun (1896-1899); la hermanas llevan la firma «John Bell Hatcher». Completar fuentes.
+- Tehuelches (`cacique`, `hermanas`, `grupo`, `toldo`, `tolderia`, `mujer-caballo`, `cazando`, `boleadoras`, `h4`, `h5`): aportadas por la autora. Cacique Chumjal(u)wun (Punta Arenas, 1895); hermanas Wtetinkone y Chamksuwun (1896-1899); una de las fotos lleva la firma «John Bell Hatcher». Completar fuentes.
 - Selk’nam (`cazando`, `arqueros`, `arqueros-nieve`, `cazador-retrato`, `canasta`, `refugio`, `grupo-mantos`, `mujeres-mantos`): aportadas por la autora. Completar fuentes.
+- Yámanas (`canoa1`, `canoa2`, `museo`, `choza`, `mujeres`, `nina`, `nino`, `pintura`, `gusinde`) y Selk’nam hain5 (Espíritus del Kina): aportadas por la autora. Fotos de Martin Gusinde (1919-1924) en `nina`, `nino`, `kina`. Completar fuentes.

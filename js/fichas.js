@@ -48,7 +48,7 @@
       estilo: "Nómade, con caza de guanacos y zorros", periodo: DESDE_ANTES, botones: "caza mantos creencias hoy" },
     { id: "yamanas", n: "Yámanas", zona: "Tierra del Fuego y canal Beagle", territorio: "Costas e islas del extremo sur",
       estilo: "Desplazamientos en canoa, caza marina y recolección",
-      periodo: "Presencia documentada antes de la llegada europea", botones: "vida transporte caza hoy" }
+      periodo: "Presencia documentada antes de la llegada europea", botones: "vida transporte caza creencias hoy" }
   ];
 
   var IMPERIOS = [
