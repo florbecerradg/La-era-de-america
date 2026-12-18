@@ -30,7 +30,7 @@
 
   var PUEBLOS = [
     { id: "diaguitas", n: "Diaguitas", zona: "Noroeste argentino", territorio: "Valles y laderas de cerros",
-      estilo: "Sedentario, con agricultura y pastoreo", periodo: DESDE_ANTES, botones: "aldeas riego organizacion creencias artesanias hoy" },
+      estilo: "Sedentario, con agricultura y pastoreo", periodo: DESDE_ANTES, botones: "aldeas riego artesanias hoy" },
     { id: "huarpes", n: "Huarpes", zona: "Cuyo (Mendoza, San Juan y San Luis)", territorio: "Zonas áridas cercanas a ríos y lagunas",
       estilo: "Sedentario y agrícola", periodo: DESDE_ANTES,
       botones: "riego aldeas hoy" },

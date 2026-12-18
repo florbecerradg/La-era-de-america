@@ -110,3 +110,11 @@ Para cambiar una, reemplazá el archivo en `assets/img/secciones/` con el mismo 
 
 ## Cambiando al sedentarismo (Poblamiento)
 - `paso-roza`, `paso-siembra`, `paso-ganado`, `paso-cocina`, `paso-herramientas`, `paso-aldea` y `mapa-agricultura`: recortes de ilustraciones y del mapa de manuales escolares (Kapelusz) fotografiados por la autora. Pendiente: pedir permiso o citar la edición completa.
+
+## Pueblos del sur: imágenes aportadas por la autora
+- Guaraníes (`roza`, `canoa`, `malocas`, `aldea-casa`, `h3`–`h6`): aportadas por la autora. `roza`: ilustración de un manual escolar (completar título y editorial). `h4`: © Ianti Gerbase / Survival International, pendiente confirmar licencia.
+- Huarpes (`acequias-lamina`, `acequias-fondo`, `aldeas-fondo`, `casa-pozo-1`, `casa-pozo-2`): aportadas por la autora. Completar fuentes.
+- Qom (`pescando`, `grupo`, `familia`, `h4`): aportadas por la autora. Fotografías históricas; completar fuentes.
+- Wichís (`pescador`, `comunidad`, `familias`, `art-chaguar`, `art-talla`, `art-cesteria`, `art-ceramica`) y mapa (`pueblos/wichis1`): aportadas por la autora. Completar fuentes.
+- Tehuelches (`cacique`, `hermanas`, `grupo`, `toldo`, `tolderia`, `mujer-caballo`, `cazando`, `boleadoras`, `h4`, `h5`): aportadas por la autora. Cacique Chumjal(u)wun (Punta Arenas, 1895); hermanas Wtetinkone y Chamksuwun (1896-1899); la hermanas llevan la firma «John Bell Hatcher». Completar fuentes.
+- Selk’nam (`cazando`, `arqueros`, `arqueros-nieve`, `cazador-retrato`, `canasta`, `refugio`, `grupo-mantos`, `mujeres-mantos`): aportadas por la autora. Completar fuentes.

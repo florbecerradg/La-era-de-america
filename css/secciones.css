@@ -242,3 +242,7 @@
 .screen--mapa .sec__lamina { left: 1186px; top: 96px; width: 440px; }
 .screen--mapa .sec__marco { padding: 14px; }
 .screen--sedent .sec__velo:not(.sec__velo--galeria) { background: linear-gradient(90deg, rgba(3, 3, 3, .8), rgba(3, 3, 3, .62) 45%, rgba(3, 3, 3, .38)); }
+.screen--acequias .sec__lamina figcaption { padding: 10px 16px 12px; background: rgba(3, 3, 3, .72); }
+/* galería sobre una foto de fondo muy cargada: el texto va en una caja oscura */
+.screen--cajatexto .carro__texto { padding: 10px 16px 12px; background: rgba(3, 3, 3, .72); }
+.screen--cajatexto .sec__lamina figcaption { padding: 10px 16px 12px; background: rgba(3, 3, 3, .72); }
