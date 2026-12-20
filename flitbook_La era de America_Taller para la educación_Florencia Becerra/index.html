@@ -24,11 +24,20 @@
   .pagina.der::after { left: 0; background: linear-gradient(to left, rgba(0,0,0,0), rgba(0,0,0,.14) 55%, rgba(0,0,0,.42)); }
   #pista { position: fixed; left: 0; right: 0; bottom: 30px; text-align: center; margin: 0;
     color: #ecdcb8; font-size: 20px; letter-spacing: .14em; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+  #inicio { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: none; align-items: center; gap: 12px;
+    padding: 9px 26px 10px 18px; background: rgba(3, 3, 3, .85); color: #fff; border: 2px solid #e8b94f; border-radius: 6px; cursor: pointer;
+    font: 700 20px/1 "EB Garamond", Georgia, serif; letter-spacing: .06em; text-transform: uppercase; transition: background .25s, color .25s; }
+  #inicio svg { width: 22px; height: 22px; fill: none; stroke: #e8b94f; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .25s, translate .25s; }
+  #inicio:hover, #inicio:focus-visible { background: #e8b94f; color: #0b0806; outline: none; }
+  #inicio:hover svg, #inicio:focus-visible svg { stroke: #0b0806; translate: -4px 0; }
+  body.final #inicio { display: flex; }
+  body.final #pista { display: none; }
 </style>
 </head>
 <body>
   <div id="zona"><div id="libro"></div></div>
   <p id="pista">Arrastrá la página para ver el manual</p>
+  <button id="inicio" type="button" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15,4 7,12 15,20"/></svg>Volver al inicio</button>
 
 <script src="lib/page-flip.browser.js"></script>
 <script>
@@ -78,6 +87,7 @@
     showPageCorners: true, mobileScrollSupport: false, usePortrait: true, startPage: 0
   });
   flip.loadFromHTML(document.querySelectorAll(".pagina"));
+  window.flipbook = flip;
 
   /* con la portada sola, el libro se corre hacia la izquierda para dejarla en el centro */
   function desplazar(indice) {
@@ -86,7 +96,32 @@
     libro.style.transform = "translateX(" + x + "px)";
   }
   desplazar(0);
-  flip.on("flip", function (e) { desplazar(e.data); });
+  /* en la última hoja aparece "Volver al inicio" */
+  var cerrando = false;
+  function chequearFinal(i) {
+    document.body.classList.toggle("final", !cerrando && i >= flip.getPageCount() - 2);
+  }
+  flip.on("flip", function (e) { desplazar(e.data); chequearFinal(e.data); });
+
+  /* al apretarlo, el libro se cierra pasando rápido las hojas, una por una, hasta la portada */
+  var tiempoNormal = flip.getSettings().flippingTime;
+  document.getElementById("inicio").addEventListener("click", function () {
+    if (cerrando) return;
+    cerrando = true;
+    document.body.classList.remove("final");
+    flip.getSettings().flippingTime = 260;
+    function paso() {
+      if (flip.getCurrentPageIndex() <= 0) {
+        flip.getSettings().flippingTime = tiempoNormal;
+        cerrando = false;
+        desplazar(0);
+        return;
+      }
+      flip.flipPrev("top");
+      setTimeout(paso, 150);
+    }
+    paso();
+  });
   /* al soltar la hoja ya se sabe hacia dónde va: el libro empieza a moverse junto con ella */
   flip.on("changeState", function (e) {
     if (e.data !== "flipping") return;
