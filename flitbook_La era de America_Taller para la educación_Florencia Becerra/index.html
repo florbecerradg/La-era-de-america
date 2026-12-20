@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flitbook_La era de America_Taller para la educación_Florencia Becerra</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0806; }
+  body {
+    background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)), url("fondo.jpg") center / cover no-repeat;
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+    -webkit-user-select: none; user-select: none;
+  }
+  /* zona del libro: deja abajo lugar para el texto */
+  #zona { position: fixed; left: 0; right: 0; top: 0; bottom: 84px; display: flex; align-items: center; justify-content: center; }
+  .pagina { background: #faf5ef; overflow: hidden; }
+  .pagina img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+  #pista { position: fixed; left: 0; right: 0; bottom: 30px; text-align: center; margin: 0;
+    color: #ecdcb8; font-size: 20px; letter-spacing: .14em; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+</style>
+</head>
+<body>
+  <div id="zona"><div id="libro"></div></div>
+  <p id="pista">Arrastrá la página para ver el manual</p>
+
+<script src="lib/page-flip.browser.js"></script>
+<script>
+(function () {
+  var TOTAL = 65;                 /* páginas del PDF: la 1 es la portada y la 65 la contratapa */
+  var RELACION = 1400 / 990;      /* ancho / alto de cada página */
+  var libro = document.getElementById("libro");
+
+  var paginas = [];
+  for (var i = 1; i <= TOTAL; i++) paginas.push(i);
+  paginas.forEach(function (n, k) {
+    var d = document.createElement("div");
+    d.className = "pagina";
+    if (k === 0) d.setAttribute("data-density", "hard");
+    var im = new Image();
+    im.alt = "Página " + n;
+    im.draggable = false;
+    im.src = "paginas/" + (n < 10 ? "0" : "") + n + ".jpg";
+    d.appendChild(im);
+    libro.appendChild(d);
+  });
+
+  /* tamaño: el libro abierto (dos páginas) entra en pantalla; en pantallas angostas se ve de a una */
+  function medidas() {
+    var zona = document.getElementById("zona");
+    var W = zona.clientWidth * 0.94, H = zona.clientHeight * 0.94;
+    var vertical = zona.clientWidth < 700;
+    var ancho = vertical ? W : W / 2, alto = ancho / RELACION;
+    if (alto > H) { alto = H; ancho = alto * RELACION; }
+    return { pagina: ancho, alto: alto, total: vertical ? ancho : ancho * 2 };
+  }
+  var m = medidas();
+  libro.style.width = m.total + "px";
+  libro.style.height = m.alto + "px";
+
+  var flip = new St.PageFlip(libro, {
+    width: 1400, height: 990, size: "stretch",
+    minWidth: 150, maxWidth: 4000, minHeight: 100, maxHeight: 3000,
+    showCover: true, maxShadowOpacity: .5, flippingTime: 900,
+    showPageCorners: true, mobileScrollSupport: false, usePortrait: true, startPage: 0
+  });
+  flip.loadFromHTML(document.querySelectorAll(".pagina"));
+
+  /* la librería deja la portada sola en el medio y, al abrirse, corre el libro para mostrar las dos páginas */
+
+  window.addEventListener("resize", function () {
+    var n = medidas();
+    libro.style.width = n.total + "px";
+    libro.style.height = n.alto + "px";
+    flip.update();
+  });
+})();
+</script>
+</body>
+</html>
