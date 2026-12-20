@@ -13,8 +13,14 @@
   }
   /* zona del libro: deja abajo lugar para el texto */
   #zona { position: fixed; left: 0; right: 0; top: 0; bottom: 84px; display: flex; align-items: center; justify-content: center; }
+  #libro { transition: transform .9s cubic-bezier(.45, 0, .2, 1); will-change: transform; }
   .pagina { background: #faf5ef; overflow: hidden; }
+  .pagina.vacia { background: transparent; visibility: hidden; }
   .pagina img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+  /* sombra del lomo: las hojas parecen apenas hundidas por la costura del encuadernado */
+  #lomo { position: absolute; top: 0; bottom: 0; left: 50%; width: 9%; margin-left: -4.5%; pointer-events: none; z-index: 50; opacity: 0; transition: opacity .6s;
+    background: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.10) 22%, rgba(0,0,0,.30) 43%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.30) 57%, rgba(0,0,0,.10) 78%, rgba(0,0,0,0) 100%); }
+  #lomo.on { opacity: 1; }
   #pista { position: fixed; left: 0; right: 0; bottom: 30px; text-align: center; margin: 0;
     color: #ecdcb8; font-size: 20px; letter-spacing: .14em; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
 </style>
@@ -30,17 +36,22 @@
   var RELACION = 1400 / 990;      /* ancho / alto de cada página */
   var libro = document.getElementById("libro");
 
-  var paginas = [];
+  /* una hoja vacía y invisible delante de la portada: así la portada queda sola a la derecha del lomo,
+     el libro se corre para centrarla y las demás páginas se hojean de a dos, siempre pegadas al lomo */
+  var ancho0 = document.getElementById("zona").clientWidth;
+  var dobles = ancho0 >= 700;
+  var paginas = dobles ? [0] : [];
   for (var i = 1; i <= TOTAL; i++) paginas.push(i);
-  paginas.forEach(function (n, k) {
+  paginas.forEach(function (n) {
     var d = document.createElement("div");
-    d.className = "pagina";
-    if (k === 0) d.setAttribute("data-density", "hard");
-    var im = new Image();
-    im.alt = "Página " + n;
-    im.draggable = false;
-    im.src = "paginas/" + (n < 10 ? "0" : "") + n + ".jpg";
-    d.appendChild(im);
+    d.className = "pagina" + (n ? "" : " vacia");
+    if (n) {
+      var im = new Image();
+      im.alt = "Página " + n;
+      im.draggable = false;
+      im.src = "paginas/" + (n < 10 ? "0" : "") + n + ".jpg";
+      d.appendChild(im);
+    }
     libro.appendChild(d);
   });
 
@@ -60,18 +71,37 @@
   var flip = new St.PageFlip(libro, {
     width: 1400, height: 990, size: "stretch",
     minWidth: 150, maxWidth: 4000, minHeight: 100, maxHeight: 3000,
-    showCover: true, maxShadowOpacity: .5, flippingTime: 900,
+    showCover: false, maxShadowOpacity: .5, flippingTime: 900,
     showPageCorners: true, mobileScrollSupport: false, usePortrait: true, startPage: 0
   });
   flip.loadFromHTML(document.querySelectorAll(".pagina"));
 
-  /* la librería deja la portada sola en el medio y, al abrirse, corre el libro para mostrar las dos páginas */
+  /* con la portada sola, el libro se corre hacia la izquierda para dejarla en el centro */
+  function desplazar(indice) {
+    var x = 0;
+    if (dobles && flip.getOrientation() === "landscape" && indice === 0) x = -libro.clientWidth / 4;
+    libro.style.transform = "translateX(" + x + "px)";
+    lomo.classList.toggle("on", dobles && flip.getOrientation() === "landscape" && indice > 0);
+  }
+  var lomo = document.createElement("div");
+  lomo.id = "lomo";
+  libro.appendChild(lomo);
+  desplazar(0);
+  flip.on("flip", function (e) { desplazar(e.data); });
+  /* al soltar la hoja ya se sabe hacia dónde va: el libro empieza a moverse junto con ella */
+  flip.on("changeState", function (e) {
+    if (e.data !== "flipping") return;
+    var idx = flip.getCurrentPageIndex(), dir;
+    try { dir = flip.getFlipController().getCalculation().getDirection(); } catch (err) { return; }
+    desplazar(Math.max(0, idx + (dir === 0 ? 2 : -2)));      /* 0 = hacia adelante */
+  });
 
   window.addEventListener("resize", function () {
     var n = medidas();
     libro.style.width = n.total + "px";
     libro.style.height = n.alto + "px";
     flip.update();
+    desplazar(flip.getCurrentPageIndex());
   });
 })();
 </script>
