@@ -97,7 +97,7 @@
   function updateMusic(id) {
     var toca = pista(id);
     var calla = muted && !(byId[id] && byId[id].dataset.siempre);   /* en el final suena aunque esté silenciado */
-    var todas = [[music, 0.6], [mapa, 0.12]].concat(Object.keys(propias).map(function (k) {
+    var todas = [[recMusic.audio, recMusic.volumen], [recMapa.audio, recMapa.volumen]].concat(Object.keys(propias).map(function (k) {
       return [propias[k].audio, propias[k].volumen];
     }));
     todas.forEach(function (par) {
@@ -126,14 +126,22 @@
     ui.mute.setAttribute("aria-pressed", muted);
     ui.mute.setAttribute("aria-label", sinMusica ? "Esta pantalla no tiene música" : muted ? "Activar sonido" : "Silenciar sonido");
     nombreDelTema(id);
-    if (!musicaPropia(id)) abrirVolumen(false);
+    if (!musicaPropia(id)) abrirVolumen(false);   /* el regulador aparece en toda pantalla con música */
   }
 
-  /* ---------- regulador de volumen (solo donde hay música propia) ---------- */
+  /* ---------- regulador de volumen (en toda pantalla con música) ---------- */
   var volumen = document.getElementById("ui-volumen");
   var barra = document.getElementById("ui-volumen-barra");
   var relojVolumen;
-  function musicaPropia(id) { return byId[id] && byId[id].dataset.pista; }
+  var recMusic = { audio: music, volumen: 0.6 }, recMapa = { audio: mapa, volumen: 0.12 };
+  /* la pista que suena en esa pantalla, con su volumen (la general, la del mapa o la propia de un pueblo) */
+  function musicaPropia(id) {
+    var a = pista(id);
+    if (!a) return null;
+    if (a === music) return recMusic;
+    if (a === mapa) return recMapa;
+    return propias[byId[id].dataset.pista];
+  }
   /* la barra va con curva: así se nota el cambio también cuando está bajito */
   function marcar(v) {
     barra.value = v;
@@ -143,8 +151,7 @@
   function abrirVolumen(si) {
     clearTimeout(relojVolumen);
     if (si && musicaPropia(current)) {
-      pista(current);
-      marcar(Math.round(Math.sqrt(propias[musicaPropia(current)].volumen) * 100));
+      marcar(Math.round(Math.sqrt(musicaPropia(current).volumen) * 100));
       volumen.classList.add("abierto");
     } else volumen.classList.remove("abierto");
   }
@@ -246,7 +253,7 @@
   var nickInput = document.getElementById("nick");
   var player = document.getElementById("menu-player");
   var menu = byId.menu;
-  try { nickInput.value = localStorage.getItem("era-nick") || ""; } catch (err) {}
+  try { localStorage.removeItem("era-nick"); } catch (err) {}   /* el apodo no se recuerda: el espacio arranca limpio */
 
   var stageFade = document.getElementById("fundido");
   var fundiendo = false;
@@ -273,7 +280,6 @@
     e.preventDefault();
     var nick = nickInput.value.trim();
     if (!nick) { nickInput.value = ""; nickInput.reportValidity(); return; }
-    try { localStorage.setItem("era-nick", nick); } catch (err) {}
     enter(nick);
   });
   document.getElementById("login-guest").addEventListener("click", function () { enter(""); });
@@ -310,10 +316,10 @@
     if (!k) return;
     var v = +barra.value;
     marcar(v);
-    propias[k].volumen = v * v / 10000;
+    k.volumen = v * v / 10000;
     if (muted) { muted = false; updateMusic(current); }
-    clearInterval(propias[k].audio.fadeTimer);
-    propias[k].audio.volume = propias[k].volumen;
+    clearInterval(k.audio.fadeTimer);
+    k.audio.volume = k.volumen;
   });
 
   /* el final no tiene menú: terminados los créditos y unos segundos de oscuridad, vuelve solo al menú principal */
