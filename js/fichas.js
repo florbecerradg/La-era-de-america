@@ -103,7 +103,6 @@
   function armar(lista, prefijo, volver) {
     lista.forEach(function (f, k) {
       var sig = lista[(k + 1) % lista.length];
-      var ant = lista[(k + lista.length - 1) % lista.length];
       var botones = f.botones.split(" ").map(function (c) { return TEMAS[c]; }), p = puntos(botones.length);
       var s = document.createElement("section");
       s.className = "screen screen--ficha";
@@ -113,7 +112,6 @@
         '<div class="fm__fondo" data-fondo="assets/img/menus/' + f.id + '.jpg"></div>' +
         '<div class="fm__velo"></div>' +
         '<div class="fm">' +
-        boton("fm__ant", prefijo + ant.id, "Anterior: " + ant.n, 156, "ANTERIOR", "28,10 21,16 28,22", 88) +
         boton("fm__volver", volver, "Volver al mapa", 210, "VOLVER AL MAPA", "28,10 21,16 28,22", 117) +
         boton("fm__sig", prefijo + sig.id, "Siguiente: " + sig.n, 156, "SIGUIENTE", "135,10 142,16 135,22", 68) +
         '<h2 class="fm__titulo">' + f.n + '</h2>' +
