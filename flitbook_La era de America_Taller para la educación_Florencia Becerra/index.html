@@ -17,10 +17,11 @@
   .pagina { background: #faf5ef; overflow: hidden; }
   .pagina.vacia { background: transparent; visibility: hidden; }
   .pagina img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
-  /* sombra del lomo: las hojas parecen apenas hundidas por la costura del encuadernado */
-  #lomo { position: absolute; top: 0; bottom: 0; left: 50%; width: 9%; margin-left: -4.5%; pointer-events: none; z-index: 50; opacity: 0; transition: opacity .6s;
-    background: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.10) 22%, rgba(0,0,0,.30) 43%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.30) 57%, rgba(0,0,0,.10) 78%, rgba(0,0,0,0) 100%); }
-  #lomo.on { opacity: 1; }
+  /* sombra del lomo dentro de cada hoja: viaja con la hoja que se da vuelta y nunca la tapa */
+  .pagina { position: relative; }
+  .pagina.izq::after, .pagina.der::after { content: ""; position: absolute; top: 0; bottom: 0; width: 7%; pointer-events: none; }
+  .pagina.izq::after { right: 0; background: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,.14) 55%, rgba(0,0,0,.42)); }
+  .pagina.der::after { left: 0; background: linear-gradient(to left, rgba(0,0,0,0), rgba(0,0,0,.14) 55%, rgba(0,0,0,.42)); }
   #pista { position: fixed; left: 0; right: 0; bottom: 30px; text-align: center; margin: 0;
     color: #ecdcb8; font-size: 20px; letter-spacing: .14em; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
 </style>
@@ -42,9 +43,11 @@
   var dobles = ancho0 >= 700;
   var paginas = dobles ? [0] : [];
   for (var i = 1; i <= TOTAL; i++) paginas.push(i);
-  paginas.forEach(function (n) {
+  paginas.forEach(function (n, k) {
     var d = document.createElement("div");
-    d.className = "pagina" + (n ? "" : " vacia");
+    var lado = !dobles ? "" : (k % 2 === 0 ? " izq" : " der");      /* con la hoja vacía, las pares quedan a la izquierda */
+    if (n === 1 && dobles) lado = "";                                  /* la portada sola no lleva sombra */
+    d.className = "pagina" + (n ? "" : " vacia") + lado;
     if (n) {
       var im = new Image();
       im.alt = "Página " + n;
@@ -81,11 +84,7 @@
     var x = 0;
     if (dobles && flip.getOrientation() === "landscape" && indice === 0) x = -libro.clientWidth / 4;
     libro.style.transform = "translateX(" + x + "px)";
-    lomo.classList.toggle("on", dobles && flip.getOrientation() === "landscape" && indice > 0);
   }
-  var lomo = document.createElement("div");
-  lomo.id = "lomo";
-  libro.appendChild(lomo);
   desplazar(0);
   flip.on("flip", function (e) { desplazar(e.data); });
   /* al soltar la hoja ya se sabe hacia dónde va: el libro empieza a moverse junto con ella */
